@@ -4,3 +4,4 @@ __pycache__/
 data/raw/
 .env
 logs/
+report/

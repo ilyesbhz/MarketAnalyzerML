@@ -185,7 +185,14 @@ _CI = [
     "Apollo.io", "Lemlist", "Meta Business Suite", "Sales Navigator", "Zendesk", "Freshdesk", "ServiceNow", "Asana",
     "Monday.com", "Zoom", "Mailjet", "Brevo", "Sendinblue", "Semrush", "Ahrefs",
     "Lemlist", "Warmbly", "LinkedIn Campaign Manager", "Meta Ads Manager", "Search Console", "Google Search Console",
-    "Google Sheets", "Miro", "Confluence",
+    "Google Sheets", "Miro", "Confluence", "Pennylane", "Winavocat", "Allplan", "Zend Framework", "Laminas",
+    "Sage X3", "Sage 100", "Qualipro", "TUNEPS", "Tekla Structures", "Navisworks", "EPLAN", "Mastercam", "3ds Max",
+    "V-Ray", "Autodesk Inventor", "DIALux", "Covadis", "Advance Design", "Autofluid", "Bluebeam Revu", "TopSolid",
+    "QGIS", "nginx", "Nagios", "Veeam", "VMware ESXi", "Hyper-V", "OpenShift", "OVHcloud", "3CX", "GitLab CI",
+    "GitHub Actions", "scikit-learn", "TensorFlow", "PyTorch", "NumPy", "pandas", "pytest", "Playwright", "Celery",
+    "Django REST Framework", "ASP.NET Core", "React Native", "WinDev Mobile", "WebDev", "Drupal", "Supabase",
+    "UiPath", "Power Query", "Looker Studio", "Google Analytics", "Google Drive", "VS Code", "Midjourney",
+    "Adobe Firefly",
     "n8n", "Zapier", "OpenAI", "ChatGPT", "LangChain", "LangGraph", "LlamaIndex",
     "HTML", "CSS", "GraphQL", "NestJS", "Express.js", "ReactJS", "React.js", "Java EE", "JBoss", "Struts",
     "MariaDB", "T-SQL", "SSAS", "PySpark",
@@ -193,7 +200,7 @@ _CI = [
     "Assyst CAD", "Orli", "Lectra", "Cisco Packet Tracer", "Solidity", "Ethereum", "Hyperledger Fabric",
 ]
 # ambiguous with ordinary words: matched case-sensitively
-_CS = ["Word", "Sage", "SAP", "Git", "Oracle", "Apache", "Gemini"]
+_CS = ["Word", "Sage", "SAP", "Git", "Oracle", "Apache", "Gemini", "Workday", "Amadeus"]
 
 ALIASES = {"powerbi": "Power BI", "synapse analytics": "Azure Synapse", "pack office": "Microsoft Office", "office 365": "Microsoft Office", "microsoft 365": "Microsoft Office",
            "ms project": "Microsoft Project", "ms access": "Microsoft Access", "ms word": "Word",

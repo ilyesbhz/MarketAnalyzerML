@@ -3,34 +3,41 @@
   "country": "tn",
   "sector": "Administration & Management",
   "tool": "Excel",
-  "jobs": 79,
-  "pct_of_sector_jobs": 10.3
+  "jobs": 84,
+  "pct_of_sector_jobs": 10.2
  },
  {
   "country": "tn",
   "sector": "Administration & Management",
   "tool": "Word",
-  "jobs": 39,
-  "pct_of_sector_jobs": 5.1
+  "jobs": 40,
+  "pct_of_sector_jobs": 4.8
  },
  {
   "country": "tn",
   "sector": "Administration & Management",
   "tool": "Tableau",
   "jobs": 15,
-  "pct_of_sector_jobs": 2
+  "pct_of_sector_jobs": 1.8
  },
  {
   "country": "tn",
   "sector": "Administration & Management",
   "tool": "Outlook",
   "jobs": 9,
-  "pct_of_sector_jobs": 1.2
+  "pct_of_sector_jobs": 1.1
  },
  {
   "country": "tn",
   "sector": "Administration & Management",
   "tool": "PowerPoint",
+  "jobs": 8,
+  "pct_of_sector_jobs": 1
+ },
+ {
+  "country": "tn",
+  "sector": "Administration & Management",
+  "tool": "Google Drive",
   "jobs": 8,
   "pct_of_sector_jobs": 1
  },
@@ -44,44 +51,44 @@
  {
   "country": "tn",
   "sector": "Administration & Management",
-  "tool": "Sage",
+  "tool": "Google Sheets",
   "jobs": 7,
-  "pct_of_sector_jobs": 0.9
+  "pct_of_sector_jobs": 0.8
+ },
+ {
+  "country": "tn",
+  "sector": "Administration & Management",
+  "tool": "Sage X3",
+  "jobs": 6,
+  "pct_of_sector_jobs": 0.7
  },
  {
   "country": "tn",
   "sector": "Administration & Management",
   "tool": "Canva",
   "jobs": 5,
-  "pct_of_sector_jobs": 0.7
- },
- {
-  "country": "tn",
-  "sector": "Administration & Management",
-  "tool": "Google Sheets",
-  "jobs": 5,
-  "pct_of_sector_jobs": 0.7
+  "pct_of_sector_jobs": 0.6
  },
  {
   "country": "tn",
   "sector": "Administration & Management",
   "tool": "Odoo",
   "jobs": 5,
-  "pct_of_sector_jobs": 0.7
+  "pct_of_sector_jobs": 0.6
+ },
+ {
+  "country": "tn",
+  "sector": "Administration & Management",
+  "tool": "Sage",
+  "jobs": 5,
+  "pct_of_sector_jobs": 0.6
  },
  {
   "country": "tn",
   "sector": "Administration & Management",
   "tool": "TUNEPS",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.4
- },
- {
-  "country": "tn",
-  "sector": "Administration & Management",
-  "tool": "Sage X3",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.4
+  "jobs": 5,
+  "pct_of_sector_jobs": 0.6
  },
  {
   "country": "tn",
@@ -92,50 +99,78 @@
  },
  {
   "country": "tn",
+  "sector": "Administration & Management",
+  "tool": "Google Workspace",
+  "jobs": 3,
+  "pct_of_sector_jobs": 0.4
+ },
+ {
+  "country": "tn",
   "sector": "Agriculture & Agri-food",
   "tool": "Excel",
   "jobs": 4,
-  "pct_of_sector_jobs": 1.3
+  "pct_of_sector_jobs": 1.2
+ },
+ {
+  "country": "tn",
+  "sector": "Agriculture & Agri-food",
+  "tool": "Tableau",
+  "jobs": 3,
+  "pct_of_sector_jobs": 0.9
+ },
+ {
+  "country": "tn",
+  "sector": "Agriculture & Agri-food",
+  "tool": "Sage X3",
+  "jobs": 3,
+  "pct_of_sector_jobs": 0.9
  },
  {
   "country": "tn",
   "sector": "Construction & Property",
   "tool": "AutoCAD",
-  "jobs": 36,
-  "pct_of_sector_jobs": 9.3
+  "jobs": 41,
+  "pct_of_sector_jobs": 9.8
  },
  {
   "country": "tn",
   "sector": "Construction & Property",
   "tool": "Revit",
-  "jobs": 26,
+  "jobs": 28,
   "pct_of_sector_jobs": 6.7
  },
  {
   "country": "tn",
   "sector": "Construction & Property",
   "tool": "ArchiCAD",
-  "jobs": 10,
+  "jobs": 11,
   "pct_of_sector_jobs": 2.6
+ },
+ {
+  "country": "tn",
+  "sector": "Construction & Property",
+  "tool": "Excel",
+  "jobs": 7,
+  "pct_of_sector_jobs": 1.7
+ },
+ {
+  "country": "tn",
+  "sector": "Construction & Property",
+  "tool": "SolidWorks",
+  "jobs": 7,
+  "pct_of_sector_jobs": 1.7
  },
  {
   "country": "tn",
   "sector": "Construction & Property",
   "tool": "SketchUp",
   "jobs": 6,
-  "pct_of_sector_jobs": 1.6
+  "pct_of_sector_jobs": 1.4
  },
  {
   "country": "tn",
   "sector": "Construction & Property",
-  "tool": "SolidWorks",
-  "jobs": 6,
-  "pct_of_sector_jobs": 1.6
- },
- {
-  "country": "tn",
-  "sector": "Construction & Property",
-  "tool": "Excel",
+  "tool": "Tekla Structures",
   "jobs": 4,
   "pct_of_sector_jobs": 1
  },
@@ -156,156 +191,135 @@
  {
   "country": "tn",
   "sector": "Construction & Property",
-  "tool": "DAO",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.8
+  "tool": "Word",
+  "jobs": 4,
+  "pct_of_sector_jobs": 1
  },
  {
   "country": "tn",
   "sector": "Construction & Property",
   "tool": "ETABS",
   "jobs": 3,
-  "pct_of_sector_jobs": 0.8
- },
- {
-  "country": "tn",
-  "sector": "Construction & Property",
-  "tool": "Robot",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.8
+  "pct_of_sector_jobs": 0.7
  },
  {
   "country": "tn",
   "sector": "Construction & Property",
   "tool": "Tableau",
   "jobs": 3,
-  "pct_of_sector_jobs": 0.8
+  "pct_of_sector_jobs": 0.7
  },
  {
   "country": "tn",
   "sector": "Consulting & Strategy",
   "tool": "Excel",
-  "jobs": 8,
-  "pct_of_sector_jobs": 10.5
+  "jobs": 9,
+  "pct_of_sector_jobs": 11.1
  },
  {
   "country": "tn",
   "sector": "Consulting & Strategy",
   "tool": "Word",
-  "jobs": 5,
-  "pct_of_sector_jobs": 6.6
+  "jobs": 6,
+  "pct_of_sector_jobs": 7.4
  },
  {
   "country": "tn",
   "sector": "Consulting & Strategy",
   "tool": "PowerPoint",
   "jobs": 4,
-  "pct_of_sector_jobs": 5.3
+  "pct_of_sector_jobs": 4.9
+ },
+ {
+  "country": "tn",
+  "sector": "Consulting & Strategy",
+  "tool": "SQL",
+  "jobs": 4,
+  "pct_of_sector_jobs": 4.9
+ },
+ {
+  "country": "tn",
+  "sector": "Consulting & Strategy",
+  "tool": "Docker",
+  "jobs": 3,
+  "pct_of_sector_jobs": 3.7
  },
  {
   "country": "tn",
   "sector": "Consulting & Strategy",
   "tool": "Git",
   "jobs": 3,
-  "pct_of_sector_jobs": 3.9
- },
- {
-  "country": "tn",
-  "sector": "Consulting & Strategy",
-  "tool": "GitLab",
-  "jobs": 3,
-  "pct_of_sector_jobs": 3.9
- },
- {
-  "country": "tn",
-  "sector": "Consulting & Strategy",
-  "tool": "SQL",
-  "jobs": 3,
-  "pct_of_sector_jobs": 3.9
+  "pct_of_sector_jobs": 3.7
  },
  {
   "country": "tn",
   "sector": "Creative & Design",
   "tool": "Photoshop",
-  "jobs": 19,
-  "pct_of_sector_jobs": 19
+  "jobs": 22,
+  "pct_of_sector_jobs": 18.8
  },
  {
   "country": "tn",
   "sector": "Creative & Design",
   "tool": "Illustrator",
-  "jobs": 18,
-  "pct_of_sector_jobs": 18
+  "jobs": 20,
+  "pct_of_sector_jobs": 17.1
+ },
+ {
+  "country": "tn",
+  "sector": "Creative & Design",
+  "tool": "AutoCAD",
+  "jobs": 7,
+  "pct_of_sector_jobs": 6
+ },
+ {
+  "country": "tn",
+  "sector": "Creative & Design",
+  "tool": "Canva",
+  "jobs": 7,
+  "pct_of_sector_jobs": 6
  },
  {
   "country": "tn",
   "sector": "Creative & Design",
   "tool": "Premiere Pro",
   "jobs": 6,
-  "pct_of_sector_jobs": 6
- },
- {
-  "country": "tn",
-  "sector": "Creative & Design",
-  "tool": "AutoCAD",
-  "jobs": 5,
-  "pct_of_sector_jobs": 5
- },
- {
-  "country": "tn",
-  "sector": "Creative & Design",
-  "tool": "Canva",
-  "jobs": 5,
-  "pct_of_sector_jobs": 5
+  "pct_of_sector_jobs": 5.1
  },
  {
   "country": "tn",
   "sector": "Creative & Design",
   "tool": "CapCut",
   "jobs": 5,
-  "pct_of_sector_jobs": 5
- },
- {
-  "country": "tn",
-  "sector": "Creative & Design",
-  "tool": "Adobe Illustrator",
-  "jobs": 4,
-  "pct_of_sector_jobs": 4
+  "pct_of_sector_jobs": 4.3
  },
  {
   "country": "tn",
   "sector": "Creative & Design",
   "tool": "Meta Ads",
-  "jobs": 3,
-  "pct_of_sector_jobs": 3
+  "jobs": 4,
+  "pct_of_sector_jobs": 3.4
  },
  {
   "country": "tn",
   "sector": "Creative & Design",
-  "tool": "Adobe Photoshop",
-  "jobs": 3,
-  "pct_of_sector_jobs": 3
+  "tool": "SketchUp",
+  "jobs": 4,
+  "pct_of_sector_jobs": 3.4
  },
  {
   "country": "tn",
   "sector": "Creative & Design",
   "tool": "After Effects",
   "jobs": 3,
-  "pct_of_sector_jobs": 3
- },
- {
-  "country": "tn",
-  "sector": "Creative & Design",
-  "tool": "SketchUp",
-  "jobs": 3,
-  "pct_of_sector_jobs": 3
+  "pct_of_sector_jobs": 2.6
  },
  {
   "country": "tn",
   "sector": "Customer Service",
   "tool": "HubSpot",
   "jobs": 5,
-  "pct_of_sector_jobs": 1.2
+  "pct_of_sector_jobs": 1.1
  },
  {
   "country": "tn",
@@ -318,28 +332,42 @@
   "country": "tn",
   "sector": "Education & Training",
   "tool": "Canva",
+  "jobs": 6,
+  "pct_of_sector_jobs": 2.9
+ },
+ {
+  "country": "tn",
+  "sector": "Education & Training",
+  "tool": "Excel",
+  "jobs": 4,
+  "pct_of_sector_jobs": 2
+ },
+ {
+  "country": "tn",
+  "sector": "Education & Training",
+  "tool": "ChatGPT",
   "jobs": 3,
-  "pct_of_sector_jobs": 1.6
+  "pct_of_sector_jobs": 1.5
  },
  {
   "country": "tn",
   "sector": "Education & Training",
   "tool": "Meta Ads",
   "jobs": 3,
-  "pct_of_sector_jobs": 1.6
+  "pct_of_sector_jobs": 1.5
  },
  {
   "country": "tn",
   "sector": "Engineering",
   "tool": "AutoCAD",
-  "jobs": 30,
-  "pct_of_sector_jobs": 7.3
+  "jobs": 31,
+  "pct_of_sector_jobs": 7
  },
  {
   "country": "tn",
   "sector": "Engineering",
   "tool": "Revit",
-  "jobs": 15,
+  "jobs": 16,
   "pct_of_sector_jobs": 3.6
  },
  {
@@ -347,61 +375,82 @@
   "sector": "Engineering",
   "tool": "Excel",
   "jobs": 12,
-  "pct_of_sector_jobs": 2.9
+  "pct_of_sector_jobs": 2.7
+ },
+ {
+  "country": "tn",
+  "sector": "Engineering",
+  "tool": "SolidWorks",
+  "jobs": 7,
+  "pct_of_sector_jobs": 1.6
  },
  {
   "country": "tn",
   "sector": "Engineering",
   "tool": "Word",
   "jobs": 6,
-  "pct_of_sector_jobs": 1.5
- },
- {
-  "country": "tn",
-  "sector": "Engineering",
-  "tool": "Microsoft Office",
-  "jobs": 5,
-  "pct_of_sector_jobs": 1.2
- },
- {
-  "country": "tn",
-  "sector": "Engineering",
-  "tool": "Python",
-  "jobs": 5,
-  "pct_of_sector_jobs": 1.2
- },
- {
-  "country": "tn",
-  "sector": "Engineering",
-  "tool": "SolidWorks",
-  "jobs": 5,
-  "pct_of_sector_jobs": 1.2
+  "pct_of_sector_jobs": 1.4
  },
  {
   "country": "tn",
   "sector": "Engineering",
   "tool": "SQL",
   "jobs": 5,
-  "pct_of_sector_jobs": 1.2
+  "pct_of_sector_jobs": 1.1
+ },
+ {
+  "country": "tn",
+  "sector": "Engineering",
+  "tool": "Microsoft Office",
+  "jobs": 5,
+  "pct_of_sector_jobs": 1.1
+ },
+ {
+  "country": "tn",
+  "sector": "Engineering",
+  "tool": "Python",
+  "jobs": 5,
+  "pct_of_sector_jobs": 1.1
  },
  {
   "country": "tn",
   "sector": "Engineering",
   "tool": "React",
   "jobs": 5,
-  "pct_of_sector_jobs": 1.2
+  "pct_of_sector_jobs": 1.1
+ },
+ {
+  "country": "tn",
+  "sector": "Engineering",
+  "tool": "EPLAN",
+  "jobs": 4,
+  "pct_of_sector_jobs": 0.9
+ },
+ {
+  "country": "tn",
+  "sector": "Engineering",
+  "tool": "TopSolid",
+  "jobs": 4,
+  "pct_of_sector_jobs": 0.9
  },
  {
   "country": "tn",
   "sector": "Engineering",
   "tool": "Git",
   "jobs": 4,
-  "pct_of_sector_jobs": 1
+  "pct_of_sector_jobs": 0.9
  },
  {
   "country": "tn",
   "sector": "Engineering",
-  "tool": "EPLAN",
+  "tool": "JavaScript",
+  "jobs": 3,
+  "pct_of_sector_jobs": 0.7
+ },
+ {
+  "country": "tn",
+  "sector": "Engineering",
+  "tool": "Azure",
   "jobs": 3,
   "pct_of_sector_jobs": 0.7
  },
@@ -414,220 +463,192 @@
  },
  {
   "country": "tn",
-  "sector": "Engineering",
-  "tool": "Azure",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.7
- },
- {
-  "country": "tn",
-  "sector": "Engineering",
-  "tool": "JavaScript",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.7
- },
- {
-  "country": "tn",
-  "sector": "Engineering",
-  "tool": "Arche",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.7
- },
- {
-  "country": "tn",
-  "sector": "Engineering",
-  "tool": "Revit MEP",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.7
- },
- {
-  "country": "tn",
-  "sector": "Engineering",
-  "tool": "Robot",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.7
- },
- {
-  "country": "tn",
   "sector": "Finance & Accounting",
   "tool": "Excel",
-  "jobs": 40,
-  "pct_of_sector_jobs": 7.8
+  "jobs": 43,
+  "pct_of_sector_jobs": 7.7
  },
  {
   "country": "tn",
   "sector": "Finance & Accounting",
   "tool": "Sage",
-  "jobs": 16,
-  "pct_of_sector_jobs": 3.1
+  "jobs": 19,
+  "pct_of_sector_jobs": 3.4
  },
  {
   "country": "tn",
   "sector": "Finance & Accounting",
   "tool": "Word",
   "jobs": 13,
-  "pct_of_sector_jobs": 2.5
+  "pct_of_sector_jobs": 2.3
  },
  {
   "country": "tn",
   "sector": "Finance & Accounting",
   "tool": "SAP",
   "jobs": 11,
-  "pct_of_sector_jobs": 2.1
+  "pct_of_sector_jobs": 2
  },
  {
   "country": "tn",
   "sector": "Finance & Accounting",
   "tool": "Odoo",
-  "jobs": 10,
-  "pct_of_sector_jobs": 1.9
- },
- {
-  "country": "tn",
-  "sector": "Finance & Accounting",
-  "tool": "SQL",
-  "jobs": 5,
-  "pct_of_sector_jobs": 1
+  "jobs": 11,
+  "pct_of_sector_jobs": 2
  },
  {
   "country": "tn",
   "sector": "Finance & Accounting",
   "tool": "Claude",
+  "jobs": 6,
+  "pct_of_sector_jobs": 1.1
+ },
+ {
+  "country": "tn",
+  "sector": "Finance & Accounting",
+  "tool": "Tableau",
   "jobs": 4,
-  "pct_of_sector_jobs": 0.8
+  "pct_of_sector_jobs": 0.7
  },
  {
   "country": "tn",
   "sector": "Finance & Accounting",
   "tool": "Pennylane",
   "jobs": 4,
-  "pct_of_sector_jobs": 0.8
+  "pct_of_sector_jobs": 0.7
  },
  {
   "country": "tn",
   "sector": "Finance & Accounting",
   "tool": "Power BI",
   "jobs": 4,
-  "pct_of_sector_jobs": 0.8
- },
- {
-  "country": "tn",
-  "sector": "Finance & Accounting",
-  "tool": "ChatGPT",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.6
- },
- {
-  "country": "tn",
-  "sector": "Finance & Accounting",
-  "tool": "Azure",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.6
- },
- {
-  "country": "tn",
-  "sector": "Finance & Accounting",
-  "tool": "Excel avancé",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.6
+  "pct_of_sector_jobs": 0.7
  },
  {
   "country": "tn",
   "sector": "Finance & Accounting",
   "tool": "PowerPoint",
   "jobs": 3,
-  "pct_of_sector_jobs": 0.6
+  "pct_of_sector_jobs": 0.5
+ },
+ {
+  "country": "tn",
+  "sector": "Finance & Accounting",
+  "tool": "Microsoft Office",
+  "jobs": 3,
+  "pct_of_sector_jobs": 0.5
+ },
+ {
+  "country": "tn",
+  "sector": "Finance & Accounting",
+  "tool": "ChatGPT",
+  "jobs": 3,
+  "pct_of_sector_jobs": 0.5
  },
  {
   "country": "tn",
   "sector": "Finance & Accounting",
   "tool": "SQL Server",
   "jobs": 3,
-  "pct_of_sector_jobs": 0.6
+  "pct_of_sector_jobs": 0.5
  },
  {
   "country": "tn",
   "sector": "Finance & Accounting",
-  "tool": "Tableau",
+  "tool": "Azure",
   "jobs": 3,
-  "pct_of_sector_jobs": 0.6
+  "pct_of_sector_jobs": 0.5
  },
  {
   "country": "tn",
   "sector": "Healthcare & Pharma",
   "tool": "Excel",
-  "jobs": 3,
-  "pct_of_sector_jobs": 1.5
+  "jobs": 6,
+  "pct_of_sector_jobs": 2.6
+ },
+ {
+  "country": "tn",
+  "sector": "Hospitality, Tourism & Personal Services",
+  "tool": "Amadeus",
+  "jobs": 6,
+  "pct_of_sector_jobs": 2.2
  },
  {
   "country": "tn",
   "sector": "Hospitality, Tourism & Personal Services",
   "tool": "Meta Ads",
   "jobs": 4,
-  "pct_of_sector_jobs": 1.6
- },
- {
-  "country": "tn",
-  "sector": "Hospitality, Tourism & Personal Services",
-  "tool": "Excel",
-  "jobs": 3,
-  "pct_of_sector_jobs": 1.2
- },
- {
-  "country": "tn",
-  "sector": "Hospitality, Tourism & Personal Services",
-  "tool": "Amadeus",
-  "jobs": 3,
-  "pct_of_sector_jobs": 1.2
- },
- {
-  "country": "tn",
-  "sector": "Hospitality, Tourism & Personal Services",
-  "tool": "Canva",
-  "jobs": 3,
-  "pct_of_sector_jobs": 1.2
- },
- {
-  "country": "tn",
-  "sector": "Hospitality, Tourism & Personal Services",
-  "tool": "CapCut",
-  "jobs": 3,
-  "pct_of_sector_jobs": 1.2
+  "pct_of_sector_jobs": 1.5
  },
  {
   "country": "tn",
   "sector": "Hospitality, Tourism & Personal Services",
   "tool": "Google Ads",
   "jobs": 3,
-  "pct_of_sector_jobs": 1.2
+  "pct_of_sector_jobs": 1.1
+ },
+ {
+  "country": "tn",
+  "sector": "Hospitality, Tourism & Personal Services",
+  "tool": "CapCut",
+  "jobs": 3,
+  "pct_of_sector_jobs": 1.1
+ },
+ {
+  "country": "tn",
+  "sector": "Hospitality, Tourism & Personal Services",
+  "tool": "Canva",
+  "jobs": 3,
+  "pct_of_sector_jobs": 1.1
+ },
+ {
+  "country": "tn",
+  "sector": "Hospitality, Tourism & Personal Services",
+  "tool": "Excel",
+  "jobs": 3,
+  "pct_of_sector_jobs": 1.1
  },
  {
   "country": "tn",
   "sector": "Industry & Manufacturing",
   "tool": "Excel",
-  "jobs": 23,
-  "pct_of_sector_jobs": 2.1
+  "jobs": 26,
+  "pct_of_sector_jobs": 2.2
  },
  {
   "country": "tn",
   "sector": "Industry & Manufacturing",
   "tool": "AutoCAD",
-  "jobs": 10,
+  "jobs": 11,
   "pct_of_sector_jobs": 0.9
  },
  {
   "country": "tn",
   "sector": "Industry & Manufacturing",
   "tool": "SolidWorks",
-  "jobs": 10,
+  "jobs": 11,
   "pct_of_sector_jobs": 0.9
  },
  {
   "country": "tn",
   "sector": "Industry & Manufacturing",
   "tool": "Word",
-  "jobs": 9,
+  "jobs": 10,
   "pct_of_sector_jobs": 0.8
+ },
+ {
+  "country": "tn",
+  "sector": "Industry & Manufacturing",
+  "tool": "Lectra",
+  "jobs": 7,
+  "pct_of_sector_jobs": 0.6
+ },
+ {
+  "country": "tn",
+  "sector": "Industry & Manufacturing",
+  "tool": "Tableau",
+  "jobs": 7,
+  "pct_of_sector_jobs": 0.6
  },
  {
   "country": "tn",
@@ -639,14 +660,7 @@
  {
   "country": "tn",
   "sector": "Industry & Manufacturing",
-  "tool": "Lectra",
-  "jobs": 6,
-  "pct_of_sector_jobs": 0.5
- },
- {
-  "country": "tn",
-  "sector": "Industry & Manufacturing",
-  "tool": "Tableau",
+  "tool": "CATIA",
   "jobs": 6,
   "pct_of_sector_jobs": 0.5
  },
@@ -655,146 +669,118 @@
   "sector": "Industry & Manufacturing",
   "tool": "SAP",
   "jobs": 5,
-  "pct_of_sector_jobs": 0.5
- },
- {
-  "country": "tn",
-  "sector": "Industry & Manufacturing",
-  "tool": "CATIA",
-  "jobs": 4,
   "pct_of_sector_jobs": 0.4
- },
- {
-  "country": "tn",
-  "sector": "Industry & Manufacturing",
-  "tool": "Outlook",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.3
- },
- {
-  "country": "tn",
-  "sector": "Industry & Manufacturing",
-  "tool": "GMAO",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.3
- },
- {
-  "country": "tn",
-  "sector": "Industry & Manufacturing",
-  "tool": "ISO 9001",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.3
  },
  {
   "country": "tn",
   "sector": "Industry & Manufacturing",
   "tool": "Odoo",
   "jobs": 3,
-  "pct_of_sector_jobs": 0.3
- },
- {
-  "country": "tn",
-  "sector": "Industry & Manufacturing",
-  "tool": "5S",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.3
+  "pct_of_sector_jobs": 0.2
  },
  {
   "country": "tn",
   "sector": "Industry & Manufacturing",
   "tool": "Sage",
   "jobs": 3,
-  "pct_of_sector_jobs": 0.3
+  "pct_of_sector_jobs": 0.2
  },
  {
   "country": "tn",
   "sector": "Industry & Manufacturing",
-  "tool": "SMED",
+  "tool": "SQL",
   "jobs": 3,
-  "pct_of_sector_jobs": 0.3
+  "pct_of_sector_jobs": 0.2
  },
  {
   "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "SQL",
-  "jobs": 31,
-  "pct_of_sector_jobs": 8
+  "sector": "Industry & Manufacturing",
+  "tool": "SSIS",
+  "jobs": 3,
+  "pct_of_sector_jobs": 0.2
+ },
+ {
+  "country": "tn",
+  "sector": "Industry & Manufacturing",
+  "tool": "Power BI",
+  "jobs": 3,
+  "pct_of_sector_jobs": 0.2
+ },
+ {
+  "country": "tn",
+  "sector": "Industry & Manufacturing",
+  "tool": "Outlook",
+  "jobs": 3,
+  "pct_of_sector_jobs": 0.2
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "tool": "Python",
-  "jobs": 30,
-  "pct_of_sector_jobs": 7.7
+  "jobs": 35,
+  "pct_of_sector_jobs": 8.2
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "tool": "Git",
-  "jobs": 23,
+  "jobs": 27,
+  "pct_of_sector_jobs": 6.4
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "SQL",
+  "jobs": 25,
   "pct_of_sector_jobs": 5.9
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "tool": "Linux",
-  "jobs": 20,
-  "pct_of_sector_jobs": 5.1
+  "jobs": 22,
+  "pct_of_sector_jobs": 5.2
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "tool": "Docker",
-  "jobs": 18,
-  "pct_of_sector_jobs": 4.6
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "React",
-  "jobs": 18,
-  "pct_of_sector_jobs": 4.6
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "Angular",
-  "jobs": 16,
-  "pct_of_sector_jobs": 4.1
+  "jobs": 20,
+  "pct_of_sector_jobs": 4.7
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "tool": "JavaScript",
-  "jobs": 15,
-  "pct_of_sector_jobs": 3.9
+  "jobs": 18,
+  "pct_of_sector_jobs": 4.2
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "Angular",
+  "jobs": 17,
+  "pct_of_sector_jobs": 4
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "tool": "Microsoft Office",
-  "jobs": 14,
-  "pct_of_sector_jobs": 3.6
+  "jobs": 17,
+  "pct_of_sector_jobs": 4
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "React",
+  "jobs": 16,
+  "pct_of_sector_jobs": 3.8
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "tool": "AWS",
   "jobs": 14,
-  "pct_of_sector_jobs": 3.6
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "Spring",
-  "jobs": 13,
-  "pct_of_sector_jobs": 3.3
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": ".NET",
-  "jobs": 13,
   "pct_of_sector_jobs": 3.3
  },
  {
@@ -802,13 +788,27 @@
   "sector": "IT, Data & Telecom",
   "tool": "PostgreSQL",
   "jobs": 13,
-  "pct_of_sector_jobs": 3.3
+  "pct_of_sector_jobs": 3.1
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
-  "tool": "Azure",
-  "jobs": 12,
+  "tool": "Active Directory",
+  "jobs": 13,
+  "pct_of_sector_jobs": 3.1
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "Qualipro",
+  "jobs": 13,
+  "pct_of_sector_jobs": 3.1
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": ".NET",
+  "jobs": 13,
   "pct_of_sector_jobs": 3.1
  },
  {
@@ -816,504 +816,469 @@
   "sector": "IT, Data & Telecom",
   "tool": "Java",
   "jobs": 12,
-  "pct_of_sector_jobs": 3.1
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "Active Directory",
-  "jobs": 12,
-  "pct_of_sector_jobs": 3.1
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "Spring Boot",
-  "jobs": 11,
   "pct_of_sector_jobs": 2.8
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
-  "tool": "Windows Server",
-  "jobs": 10,
+  "tool": "PHP",
+  "jobs": 11,
+  "pct_of_sector_jobs": 2.6
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "Azure",
+  "jobs": 11,
   "pct_of_sector_jobs": 2.6
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "tool": "Google Cloud",
-  "jobs": 10,
+  "jobs": 11,
   "pct_of_sector_jobs": 2.6
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "Windows Server",
+  "jobs": 11,
+  "pct_of_sector_jobs": 2.6
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "Spring Boot",
+  "jobs": 11,
+  "pct_of_sector_jobs": 2.6
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "Odoo",
+  "jobs": 10,
+  "pct_of_sector_jobs": 2.4
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "MySQL",
+  "jobs": 10,
+  "pct_of_sector_jobs": 2.4
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "Laravel",
+  "jobs": 9,
+  "pct_of_sector_jobs": 2.1
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "tool": "C#",
   "jobs": 9,
-  "pct_of_sector_jobs": 2.3
+  "pct_of_sector_jobs": 2.1
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
-  "tool": "PHP",
+  "tool": "TypeScript",
   "jobs": 9,
-  "pct_of_sector_jobs": 2.3
+  "pct_of_sector_jobs": 2.1
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
-  "tool": "MySQL",
-  "jobs": 9,
-  "pct_of_sector_jobs": 2.3
+  "tool": "SQL Server",
+  "jobs": 8,
+  "pct_of_sector_jobs": 1.9
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "tool": "GitHub",
-  "jobs": 9,
-  "pct_of_sector_jobs": 2.3
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "Odoo",
-  "jobs": 9,
-  "pct_of_sector_jobs": 2.3
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "Laravel",
   "jobs": 8,
-  "pct_of_sector_jobs": 2.1
+  "pct_of_sector_jobs": 1.9
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "Flutter",
+  "jobs": 8,
+  "pct_of_sector_jobs": 1.9
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "tool": "Power BI",
   "jobs": 8,
-  "pct_of_sector_jobs": 2.1
+  "pct_of_sector_jobs": 1.9
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "Node.js",
+  "jobs": 7,
+  "pct_of_sector_jobs": 1.6
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "tool": "WordPress",
   "jobs": 7,
-  "pct_of_sector_jobs": 1.8
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "Flutter",
-  "jobs": 7,
-  "pct_of_sector_jobs": 1.8
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "HTML",
-  "jobs": 7,
-  "pct_of_sector_jobs": 1.8
+  "pct_of_sector_jobs": 1.6
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "tool": "Kubernetes",
   "jobs": 7,
-  "pct_of_sector_jobs": 1.8
+  "pct_of_sector_jobs": 1.6
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
-  "tool": "SQL Server",
+  "tool": "HTML",
   "jobs": 7,
-  "pct_of_sector_jobs": 1.8
+  "pct_of_sector_jobs": 1.6
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
-  "tool": "TypeScript",
+  "tool": "Apache",
   "jobs": 7,
-  "pct_of_sector_jobs": 1.8
+  "pct_of_sector_jobs": 1.6
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "tool": "Vue.js",
   "jobs": 7,
-  "pct_of_sector_jobs": 1.8
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "Apache",
-  "jobs": 6,
-  "pct_of_sector_jobs": 1.5
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "VMware",
-  "jobs": 6,
-  "pct_of_sector_jobs": 1.5
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "Node.js",
-  "jobs": 6,
-  "pct_of_sector_jobs": 1.5
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "GitLab",
-  "jobs": 6,
-  "pct_of_sector_jobs": 1.5
+  "pct_of_sector_jobs": 1.6
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "tool": "Jira",
   "jobs": 6,
-  "pct_of_sector_jobs": 1.5
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "C++",
-  "jobs": 5,
-  "pct_of_sector_jobs": 1.3
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "Nginx",
-  "jobs": 5,
-  "pct_of_sector_jobs": 1.3
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "Google Ads",
-  "jobs": 5,
-  "pct_of_sector_jobs": 1.3
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "QUALIPRO",
-  "jobs": 5,
-  "pct_of_sector_jobs": 1.3
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "NestJS",
-  "jobs": 5,
-  "pct_of_sector_jobs": 1.3
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "Django",
-  "jobs": 5,
-  "pct_of_sector_jobs": 1.3
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "Cisco",
-  "jobs": 5,
-  "pct_of_sector_jobs": 1.3
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "CSS",
-  "jobs": 5,
-  "pct_of_sector_jobs": 1.3
+  "pct_of_sector_jobs": 1.4
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "tool": "Terraform",
-  "jobs": 5,
-  "pct_of_sector_jobs": 1.3
+  "jobs": 6,
+  "pct_of_sector_jobs": 1.4
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "tool": "Symfony",
-  "jobs": 5,
-  "pct_of_sector_jobs": 1.3
+  "jobs": 6,
+  "pct_of_sector_jobs": 1.4
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
-  "tool": "Jenkins",
-  "jobs": 5,
-  "pct_of_sector_jobs": 1.3
+  "tool": "Cisco",
+  "jobs": 6,
+  "pct_of_sector_jobs": 1.4
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "Django",
+  "jobs": 6,
+  "pct_of_sector_jobs": 1.4
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "nginx",
+  "jobs": 6,
+  "pct_of_sector_jobs": 1.4
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "tool": "SAP",
   "jobs": 5,
-  "pct_of_sector_jobs": 1.3
+  "pct_of_sector_jobs": 1.2
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
-  "tool": "DNS",
-  "jobs": 4,
-  "pct_of_sector_jobs": 1
+  "tool": "Google Ads",
+  "jobs": 5,
+  "pct_of_sector_jobs": 1.2
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "VMware",
+  "jobs": 5,
+  "pct_of_sector_jobs": 1.2
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "GitLab",
+  "jobs": 5,
+  "pct_of_sector_jobs": 1.2
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "CSS",
+  "jobs": 5,
+  "pct_of_sector_jobs": 1.2
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "Jenkins",
+  "jobs": 5,
+  "pct_of_sector_jobs": 1.2
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "NestJS",
+  "jobs": 5,
+  "pct_of_sector_jobs": 1.2
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "C++",
+  "jobs": 5,
+  "pct_of_sector_jobs": 1.2
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "Excel",
+  "jobs": 5,
+  "pct_of_sector_jobs": 1.2
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "tool": "Next.js",
   "jobs": 4,
-  "pct_of_sector_jobs": 1
+  "pct_of_sector_jobs": 0.9
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
-  "tool": "Ansible",
+  "tool": "FastAPI",
   "jobs": 4,
-  "pct_of_sector_jobs": 1
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "Azure DevOps",
-  "jobs": 4,
-  "pct_of_sector_jobs": 1
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "Claude Opus 5.5",
-  "jobs": 4,
-  "pct_of_sector_jobs": 1
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "MongoDB",
-  "jobs": 4,
-  "pct_of_sector_jobs": 1
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "API REST",
-  "jobs": 4,
-  "pct_of_sector_jobs": 1
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "GCP",
-  "jobs": 4,
-  "pct_of_sector_jobs": 1
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "Power Automate",
-  "jobs": 4,
-  "pct_of_sector_jobs": 1
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "Excel",
-  "jobs": 4,
-  "pct_of_sector_jobs": 1
+  "pct_of_sector_jobs": 0.9
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "tool": "Fortinet",
   "jobs": 4,
-  "pct_of_sector_jobs": 1
+  "pct_of_sector_jobs": 0.9
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
-  "tool": "React.js",
+  "tool": "Hyper-V",
   "jobs": 4,
-  "pct_of_sector_jobs": 1
+  "pct_of_sector_jobs": 0.9
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
-  "tool": "SFTP",
+  "tool": "GitHub Actions",
   "jobs": 4,
-  "pct_of_sector_jobs": 1
+  "pct_of_sector_jobs": 0.9
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
-  "tool": "SSH",
+  "tool": "MariaDB",
   "jobs": 4,
-  "pct_of_sector_jobs": 1
+  "pct_of_sector_jobs": 0.9
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
-  "tool": "Apex",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.8
+  "tool": "Ansible",
+  "jobs": 4,
+  "pct_of_sector_jobs": 0.9
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
-  "tool": "Microsoft 365",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.8
+  "tool": "MongoDB",
+  "jobs": 4,
+  "pct_of_sector_jobs": 0.9
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
-  "tool": "API",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.8
+  "tool": "Google Search Console",
+  "jobs": 4,
+  "pct_of_sector_jobs": 0.9
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
-  "tool": "Sage",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.8
+  "tool": "Power Automate",
+  "jobs": 4,
+  "pct_of_sector_jobs": 0.9
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
-  "tool": "Sage X3",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.8
+  "tool": "React Native",
+  "jobs": 4,
+  "pct_of_sector_jobs": 0.9
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
-  "tool": "Salesforce",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.8
+  "tool": "WebDev",
+  "jobs": 4,
+  "pct_of_sector_jobs": 0.9
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
-  "tool": "LWC",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.8
+  "tool": "WinDev Mobile",
+  "jobs": 4,
+  "pct_of_sector_jobs": 0.9
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "Azure DevOps",
+  "jobs": 4,
+  "pct_of_sector_jobs": 0.9
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "tool": "OVHcloud",
   "jobs": 3,
-  "pct_of_sector_jobs": 0.8
+  "pct_of_sector_jobs": 0.7
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "scikit-learn",
+  "jobs": 3,
+  "pct_of_sector_jobs": 0.7
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "tool": "SharePoint",
   "jobs": 3,
-  "pct_of_sector_jobs": 0.8
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "Dynamics 365",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.8
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "LangChain",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.8
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "FastAPI",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.8
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "GitHub Actions",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.8
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "APIs",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.8
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "Higgsfield",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.8
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "GitLab CI",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.8
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "Grafana",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.8
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "Google Search Console",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.8
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "CI/CD",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.8
- },
- {
-  "country": "tn",
-  "sector": "IT, Data & Telecom",
-  "tool": "n8n",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.8
+  "pct_of_sector_jobs": 0.7
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "tool": "Nagios",
   "jobs": 3,
-  "pct_of_sector_jobs": 0.8
+  "pct_of_sector_jobs": 0.7
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "n8n",
+  "jobs": 3,
+  "pct_of_sector_jobs": 0.7
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "LangChain",
+  "jobs": 3,
+  "pct_of_sector_jobs": 0.7
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "Grafana",
+  "jobs": 3,
+  "pct_of_sector_jobs": 0.7
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "TensorFlow",
+  "jobs": 3,
+  "pct_of_sector_jobs": 0.7
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "dbt",
+  "jobs": 3,
+  "pct_of_sector_jobs": 0.7
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "GitLab CI",
+  "jobs": 3,
+  "pct_of_sector_jobs": 0.7
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "Flask",
+  "jobs": 3,
+  "pct_of_sector_jobs": 0.7
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "Dynamics 365",
+  "jobs": 3,
+  "pct_of_sector_jobs": 0.7
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "Playwright",
+  "jobs": 3,
+  "pct_of_sector_jobs": 0.7
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "Google Analytics",
+  "jobs": 3,
+  "pct_of_sector_jobs": 0.7
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "Sage X3",
+  "jobs": 3,
+  "pct_of_sector_jobs": 0.7
+ },
+ {
+  "country": "tn",
+  "sector": "IT, Data & Telecom",
+  "tool": "Salesforce",
+  "jobs": 3,
+  "pct_of_sector_jobs": 0.7
  },
  {
   "country": "tn",
   "sector": "Logistics, Transport & Supply Chain",
   "tool": "Excel",
   "jobs": 19,
-  "pct_of_sector_jobs": 4.7
+  "pct_of_sector_jobs": 4.4
  },
  {
   "country": "tn",
@@ -1326,133 +1291,126 @@
   "country": "tn",
   "sector": "Logistics, Transport & Supply Chain",
   "tool": "SAP",
-  "jobs": 4,
-  "pct_of_sector_jobs": 1
- },
- {
-  "country": "tn",
-  "sector": "Logistics, Transport & Supply Chain",
-  "tool": "Tableau",
-  "jobs": 4,
-  "pct_of_sector_jobs": 1
+  "jobs": 5,
+  "pct_of_sector_jobs": 1.2
  },
  {
   "country": "tn",
   "sector": "Logistics, Transport & Supply Chain",
   "tool": "Word",
   "jobs": 4,
-  "pct_of_sector_jobs": 1
+  "pct_of_sector_jobs": 0.9
  },
  {
   "country": "tn",
   "sector": "Logistics, Transport & Supply Chain",
-  "tool": "Pack Office",
-  "jobs": 3,
-  "pct_of_sector_jobs": 0.7
+  "tool": "Tableau",
+  "jobs": 4,
+  "pct_of_sector_jobs": 0.9
  },
  {
   "country": "tn",
   "sector": "Marketing & Communication",
   "tool": "Meta Ads",
-  "jobs": 28,
-  "pct_of_sector_jobs": 14.1
+  "jobs": 34,
+  "pct_of_sector_jobs": 15.2
  },
  {
   "country": "tn",
   "sector": "Marketing & Communication",
   "tool": "Canva",
-  "jobs": 22,
-  "pct_of_sector_jobs": 11.1
+  "jobs": 25,
+  "pct_of_sector_jobs": 11.2
  },
  {
   "country": "tn",
   "sector": "Marketing & Communication",
   "tool": "Photoshop",
   "jobs": 17,
-  "pct_of_sector_jobs": 8.5
+  "pct_of_sector_jobs": 7.6
+ },
+ {
+  "country": "tn",
+  "sector": "Marketing & Communication",
+  "tool": "Google Ads",
+  "jobs": 14,
+  "pct_of_sector_jobs": 6.3
+ },
+ {
+  "country": "tn",
+  "sector": "Marketing & Communication",
+  "tool": "CapCut",
+  "jobs": 14,
+  "pct_of_sector_jobs": 6.3
  },
  {
   "country": "tn",
   "sector": "Marketing & Communication",
   "tool": "Illustrator",
   "jobs": 13,
-  "pct_of_sector_jobs": 6.5
- },
- {
-  "country": "tn",
-  "sector": "Marketing & Communication",
-  "tool": "CapCut",
-  "jobs": 12,
-  "pct_of_sector_jobs": 6
- },
- {
-  "country": "tn",
-  "sector": "Marketing & Communication",
-  "tool": "Google Ads",
-  "jobs": 12,
-  "pct_of_sector_jobs": 6
+  "pct_of_sector_jobs": 5.8
  },
  {
   "country": "tn",
   "sector": "Marketing & Communication",
   "tool": "Premiere Pro",
   "jobs": 12,
-  "pct_of_sector_jobs": 6
+  "pct_of_sector_jobs": 5.4
  },
  {
   "country": "tn",
   "sector": "Marketing & Communication",
   "tool": "After Effects",
   "jobs": 10,
-  "pct_of_sector_jobs": 5
+  "pct_of_sector_jobs": 4.5
  },
  {
   "country": "tn",
   "sector": "Marketing & Communication",
   "tool": "Meta Business Suite",
   "jobs": 6,
-  "pct_of_sector_jobs": 3
- },
- {
-  "country": "tn",
-  "sector": "Marketing & Communication",
-  "tool": "Adobe Premiere Pro",
-  "jobs": 5,
-  "pct_of_sector_jobs": 2.5
+  "pct_of_sector_jobs": 2.7
  },
  {
   "country": "tn",
   "sector": "Marketing & Communication",
   "tool": "DaVinci Resolve",
   "jobs": 5,
-  "pct_of_sector_jobs": 2.5
- },
- {
-  "country": "tn",
-  "sector": "Marketing & Communication",
-  "tool": "InDesign",
-  "jobs": 4,
-  "pct_of_sector_jobs": 2
- },
- {
-  "country": "tn",
-  "sector": "Marketing & Communication",
-  "tool": "Adobe Photoshop",
-  "jobs": 4,
-  "pct_of_sector_jobs": 2
+  "pct_of_sector_jobs": 2.2
  },
  {
   "country": "tn",
   "sector": "Marketing & Communication",
   "tool": "Google Analytics",
   "jobs": 4,
-  "pct_of_sector_jobs": 2
+  "pct_of_sector_jobs": 1.8
+ },
+ {
+  "country": "tn",
+  "sector": "Marketing & Communication",
+  "tool": "InDesign",
+  "jobs": 4,
+  "pct_of_sector_jobs": 1.8
+ },
+ {
+  "country": "tn",
+  "sector": "Marketing & Communication",
+  "tool": "Google Search Console",
+  "jobs": 3,
+  "pct_of_sector_jobs": 1.3
+ },
+ {
+  "country": "tn",
+  "sector": "Marketing & Communication",
+  "tool": "ChatGPT",
+  "jobs": 3,
+  "pct_of_sector_jobs": 1.3
  },
  {
   "country": "tn",
   "sector": "Sales & Retail",
   "tool": "Excel",
-  "jobs": 32,
+  "jobs": 34,
   "pct_of_sector_jobs": 3.2
  },
  {
@@ -1460,35 +1418,35 @@
   "sector": "Sales & Retail",
   "tool": "Word",
   "jobs": 16,
-  "pct_of_sector_jobs": 1.6
+  "pct_of_sector_jobs": 1.5
  },
  {
   "country": "tn",
   "sector": "Sales & Retail",
   "tool": "Microsoft Office",
   "jobs": 15,
-  "pct_of_sector_jobs": 1.5
+  "pct_of_sector_jobs": 1.4
+ },
+ {
+  "country": "tn",
+  "sector": "Sales & Retail",
+  "tool": "Meta Ads",
+  "jobs": 12,
+  "pct_of_sector_jobs": 1.1
  },
  {
   "country": "tn",
   "sector": "Sales & Retail",
   "tool": "Outlook",
   "jobs": 10,
-  "pct_of_sector_jobs": 1
- },
- {
-  "country": "tn",
-  "sector": "Sales & Retail",
-  "tool": "Meta Ads",
-  "jobs": 10,
-  "pct_of_sector_jobs": 1
+  "pct_of_sector_jobs": 0.9
  },
  {
   "country": "tn",
   "sector": "Sales & Retail",
   "tool": "Odoo",
-  "jobs": 8,
-  "pct_of_sector_jobs": 0.8
+  "jobs": 9,
+  "pct_of_sector_jobs": 0.9
  },
  {
   "country": "tn",
@@ -1501,6 +1459,20 @@
   "country": "tn",
   "sector": "Sales & Retail",
   "tool": "Google Ads",
+  "jobs": 6,
+  "pct_of_sector_jobs": 0.6
+ },
+ {
+  "country": "tn",
+  "sector": "Sales & Retail",
+  "tool": "HubSpot",
+  "jobs": 5,
+  "pct_of_sector_jobs": 0.5
+ },
+ {
+  "country": "tn",
+  "sector": "Sales & Retail",
+  "tool": "TUNEPS",
   "jobs": 5,
   "pct_of_sector_jobs": 0.5
  },
@@ -1514,14 +1486,7 @@
  {
   "country": "tn",
   "sector": "Sales & Retail",
-  "tool": "HubSpot",
-  "jobs": 5,
-  "pct_of_sector_jobs": 0.5
- },
- {
-  "country": "tn",
-  "sector": "Sales & Retail",
-  "tool": "Sage",
+  "tool": "WooCommerce",
   "jobs": 4,
   "pct_of_sector_jobs": 0.4
  },
@@ -1542,7 +1507,7 @@
  {
   "country": "tn",
   "sector": "Sales & Retail",
-  "tool": "WooCommerce",
+  "tool": "WordPress",
   "jobs": 3,
   "pct_of_sector_jobs": 0.3
  },
@@ -1556,7 +1521,7 @@
  {
   "country": "tn",
   "sector": "Sales & Retail",
-  "tool": "WordPress",
+  "tool": "Google Analytics",
   "jobs": 3,
   "pct_of_sector_jobs": 0.3
  },
@@ -1565,6 +1530,20 @@
   "sector": "Science, Research & Quality",
   "tool": "Excel",
   "jobs": 5,
-  "pct_of_sector_jobs": 3.5
+  "pct_of_sector_jobs": 3.3
+ },
+ {
+  "country": "tn",
+  "sector": "Science, Research & Quality",
+  "tool": "Odoo",
+  "jobs": 3,
+  "pct_of_sector_jobs": 2
+ },
+ {
+  "country": "tn",
+  "sector": "Science, Research & Quality",
+  "tool": "SAP",
+  "jobs": 3,
+  "pct_of_sector_jobs": 2
  }
 ]

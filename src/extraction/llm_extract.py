@@ -1,15 +1,23 @@
-"""Extract seniority, tools, and skills with Ollama and deterministic rules."""
+"""Extract seniority, tools, and skills with Ollama and deterministic rules.
+
+Seniority and tools stored by the pipeline come from the rules: on the fresh test set the LLMs
+tried (qwen2.5:7b, qwen3.5:4b, qwen3.5:9b) scored 0.67-0.71 seniority accuracy against 0.88 for
+the rules, and adding qwen2.5's tools lowered precision from 0.77 to 0.65 (company names,
+standards, methods). Their answers are kept as seniority_llm / tools_llm for comparison; the
+skills come from the LLM. qwen3.5:4b is used: best of the three and fastest on a 6 GB GPU
+(see src.evaluation.compare_llms).
+"""
 import argparse
 import json
 import statistics
+
+import re
 
 import pandas as pd
 import requests
 
 import config
 from src.evaluation.score_gold import load_gold, predictions_path
-import re
-
 from src.extraction.rules import (combine_seniority, detect_remote, detect_tools,
                                   rule_seniority)
 
@@ -47,36 +55,6 @@ Empty list if none.
 skills: up to 8 short skills the job requires (2-4 words, lowercase, same language as the posting).
 Empty list if none."""
 
-# generic words the model sometimes returns as "tools"
-GENERIC_TOOLS = {"erp", "crm", "software", "hardware", "logiciel", "logiciels", "internal software",
-                 "outils bureautiques", "bureautique", "office", "gestion financiere", "outils", "systeme"}
-
-
-def filter_llm_tools(tools, text):
-    """Keep an LLM tool only if it is not generic, appears in the text, and is written as a
-    proper name there (capitalized). Returns the spelling used in the text."""
-    out = []
-    for t in tools:
-        if re.sub(r"[^a-z ]", "", t.lower().replace("\u00e8", "e").replace("\u00e9", "e")) in GENERIC_TOOLS:
-            continue
-        m = re.search(r"(?<![A-Za-z0-9])" + re.escape(t) + r"(?![A-Za-z0-9])", text or "", re.I)
-        if m and (m.group(0)[0].isupper() or m.group(0)[0].isdigit()):
-            out.append(m.group(0))
-    return out
-
-
-def merge_tools(*lists):
-    """Union, case-insensitive; if one name contains another keep the longer."""
-    out = []
-    for lst in lists:
-        for t in lst:
-            low = t.lower()
-            if any(low == o.lower() or low in o.lower() for o in out):
-                continue
-            out = [o for o in out if o.lower() not in low] + [t]
-    return out
-
-
 def clean_list(items, max_items, max_len=60):
     out, seen = [], set()
     for x in items or []:
@@ -111,14 +89,17 @@ def parse_answer(text):
 def ask(title, description, model=None, base_url=None):
     """One Ollama call. Returns (result dict or None, stats dict)."""
     base_url = base_url or config.OLLAMA_URL
+    model = model or config.OLLAMA_MODEL
     body = {
-        "model": model or config.OLLAMA_MODEL, "stream": False, "keep_alive": "30m",
+        "model": model, "stream": False, "keep_alive": "30m",
         "format": SCHEMA, "options": {"temperature": 0, "num_ctx": 4096},
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": f"Title: {title}\n\nDescription:\n{(description or '')[:MAX_CHARS]}"},
         ],
     }
+    if model.startswith("qwen3"):        # reasoning models: answer directly, no thinking step
+        body["think"] = False
     r = requests.post(f"{base_url}/api/chat", json=body, timeout=300)
     if r.status_code == 400:           # older Ollama without JSON-schema support
         body["format"] = "json"
@@ -154,25 +135,28 @@ def extract_job(title, description, **kw):
         "seniority": combine_seniority(result["seniority"], rule_sen),
         "tools_llm": result["tools"],
         "tools_rules": rule_tools,
-        "tools": merge_tools(rule_tools, filter_llm_tools(result["tools"], text)),
+        "tools": rule_tools,
         "skills": result["skills"],
         "remote": detect_remote(text),
     }
     return out, stats, failed
 
 
-def run_gold(limit=None, prefix="gold"):
+def run_gold(limit=None, prefix="gold", model=None):
+    """Run the LLM on a labeled sample. Another model than the default writes its own file
+    (<prefix>_predictions_<model>.csv), so models can be compared on the same jobs."""
+    model = model or config.OLLAMA_MODEL
     gold, src = load_gold(prefix)
     jobs = pd.read_csv(config.JOBS_CLEAN_CSV, dtype={"job_id": str},
                        usecols=["job_id", "title", "description"])
     df = gold[["job_id"]].merge(jobs, on="job_id", how="left")
     if limit:
         df = df.head(limit)
-    print(f"Set: {prefix} | model: {config.OLLAMA_MODEL} | jobs: {len(df)} | labels: {src}\n")
+    print(f"Set: {prefix} | model: {model} | jobs: {len(df)} | labels: {src}\n")
 
     rows, secs = [], []
     for i, r in enumerate(df.itertuples(), 1):
-        result, st, failed = extract_job(r.title, r.description)
+        result, st, failed = extract_job(r.title, r.description, model=model)
         secs.append(st["seconds"])
         tps = f"{st['tokens_per_s']:.0f} tok/s" if st["tokens_per_s"] else "?"
         print(f"[{i}/{len(df)}] {st['seconds']:5.1f}s | {result['seniority']:<11} (llm {result['seniority_llm']}, rules {result['seniority_rules']}) | "
@@ -185,10 +169,12 @@ def run_gold(limit=None, prefix="gold"):
                      "tools_pred": "|".join(result["tools"]), "skills_pred": "|".join(result["skills"]),
                      "remote_pred": result["remote"], "parse_failed": failed,
                      "seconds": round(st["seconds"], 2), "prompt_tokens": st["prompt_tokens"],
-                     "output_tokens": st["output_tokens"], "model": config.OLLAMA_MODEL})
+                     "output_tokens": st["output_tokens"], "model": model})
 
     config.EXTRACTED_DIR.mkdir(parents=True, exist_ok=True)
     out = predictions_path(prefix)
+    if model != config.OLLAMA_MODEL:
+        out = out.with_name(f"{out.stem}_{re.sub(r'[^A-Za-z0-9.]+', '-', model)}.csv")
     pd.DataFrame(rows).to_csv(out, index=False, encoding="utf-8-sig")
     steady = secs[1:] or secs           # the first call also loads the model
     avg = statistics.mean(steady)
@@ -205,14 +191,15 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--gold", action="store_true")
     ap.add_argument("--limit", type=int, default=None)
-    ap.add_argument("--set", default="gold", choices=["gold", "test"])
+    ap.add_argument("--set", default="gold", choices=["gold", "test", "fresh"])
+    ap.add_argument("--model", default=None, help=f"Ollama model to use (default {config.OLLAMA_MODEL})")
     args = ap.parse_args()
     try:
         if args.check:
-            result, st = ask("Responsable comptable", "Maitrise de SAP et Excel. 5 ans d'experience.")
+            result, st = ask("Responsable comptable", "Maitrise de SAP et Excel. 5 ans d'experience.", model=args.model)
             print("Ollama answered in", round(st["seconds"], 1), "s ->", result)
         elif args.gold:
-            run_gold(args.limit, args.set)
+            run_gold(args.limit, args.set, args.model)
         else:
             ap.print_help()
     except requests.ConnectionError:

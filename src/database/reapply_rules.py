@@ -3,9 +3,9 @@
     python -m src.database.reapply_rules
 
 Updates seniority, is_managerial, remote, tools and skills from the stored job texts using the
-current rules (src/extraction/rules.py). Tools and skills only GROW (new dictionary entries are
-added, nothing the language model found is removed). Safe to run as often as you like; the daily
-pipeline runs it after the extraction.
+current rules (src/extraction/rules.py). Tools are replaced by the dictionary result (tools
+from the language model are not used); skills only GROW (what the language model found is kept).
+Safe to run as often as you like; the daily pipeline runs it after the extraction.
 """
 from collections import Counter
 
@@ -43,7 +43,7 @@ def main():
                 new_sen = rule_seniority(title, description)
                 new_mgr = is_managerial(title)
                 new_rem = detect_remote(text)
-                new_tools = union(tools, detect_tools(text))
+                new_tools = detect_tools(text)
                 new_skills = union(skills, detect_methods(text))
                 before[sen] += 1
                 after[new_sen] += 1

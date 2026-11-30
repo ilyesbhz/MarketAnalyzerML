@@ -82,23 +82,23 @@
   "tools_test": {
     "jobs": 150,
     "jobs_with_tools": 26,
-    "precision_micro": 0.7666666666666667,
-    "recall_micro": 0.8214285714285714,
-    "f1_micro": 0.793103448275862,
-    "tp": 46,
-    "fp": 14,
-    "fn": 10,
+    "precision_micro": 0.7611940298507462,
+    "recall_micro": 0.9107142857142857,
+    "f1_micro": 0.8292682926829267,
+    "tp": 51,
+    "fp": 16,
+    "fn": 5,
     "exact_match_per_job": 0.8733333333333333
   },
   "tools_development": {
     "jobs": 250,
     "jobs_with_tools": 34,
-    "precision_micro": 0.7488372093023256,
+    "precision_micro": 0.7285067873303167,
     "recall_micro": 0.8994413407821229,
-    "f1_micro": 0.817258883248731,
+    "f1_micro": 0.8049999999999999,
     "tp": 161,
-    "fp": 54,
+    "fp": 60,
     "fn": 18,
-    "exact_match_per_job": 0.86
+    "exact_match_per_job": 0.848
   }
 }

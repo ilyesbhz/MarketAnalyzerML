@@ -86,12 +86,12 @@
   "tools_development": {
     "jobs": 250,
     "jobs_with_tools": 34,
-    "precision_micro": 0.7488372093023256,
+    "precision_micro": 0.7285067873303167,
     "recall_micro": 0.8994413407821229,
-    "f1_micro": 0.817258883248731,
+    "f1_micro": 0.8049999999999999,
     "tp": 161,
-    "fp": 54,
+    "fp": 60,
     "fn": 18,
-    "exact_match_per_job": 0.86
+    "exact_match_per_job": 0.848
   }
 }

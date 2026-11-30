@@ -1,0 +1,1033 @@
+{
+ "tools": [
+  {
+   "name": ".NET",
+   "caseSensitive": false
+  },
+  {
+   "name": "3CX",
+   "caseSensitive": false
+  },
+  {
+   "name": "3ds Max",
+   "caseSensitive": false
+  },
+  {
+   "name": "Active Directory",
+   "caseSensitive": false
+  },
+  {
+   "name": "Adobe Firefly",
+   "caseSensitive": false
+  },
+  {
+   "name": "Advance Design",
+   "caseSensitive": false
+  },
+  {
+   "name": "After Effects",
+   "caseSensitive": false
+  },
+  {
+   "name": "Ahrefs",
+   "caseSensitive": false
+  },
+  {
+   "name": "Airflow",
+   "caseSensitive": false
+  },
+  {
+   "name": "Allplan",
+   "caseSensitive": false
+  },
+  {
+   "name": "Amadeus",
+   "caseSensitive": true
+  },
+  {
+   "name": "Angular",
+   "caseSensitive": false
+  },
+  {
+   "name": "Ansible",
+   "caseSensitive": false
+  },
+  {
+   "name": "ANSYS",
+   "caseSensitive": false
+  },
+  {
+   "name": "Apache",
+   "caseSensitive": true
+  },
+  {
+   "name": "Apollo.io",
+   "caseSensitive": false
+  },
+  {
+   "name": "ArchiCAD",
+   "caseSensitive": false
+  },
+  {
+   "name": "Asana",
+   "caseSensitive": false
+  },
+  {
+   "name": "ASP.NET Core",
+   "caseSensitive": false
+  },
+  {
+   "name": "Assyst CAD",
+   "caseSensitive": false
+  },
+  {
+   "name": "AutoCAD",
+   "caseSensitive": false
+  },
+  {
+   "name": "Autodesk Inventor",
+   "caseSensitive": false
+  },
+  {
+   "name": "Autofluid",
+   "caseSensitive": false
+  },
+  {
+   "name": "AWS",
+   "caseSensitive": false
+  },
+  {
+   "name": "Azure",
+   "caseSensitive": false
+  },
+  {
+   "name": "Azure Data Factory",
+   "caseSensitive": false
+  },
+  {
+   "name": "Azure Data Lake Storage",
+   "caseSensitive": false
+  },
+  {
+   "name": "Azure DevOps",
+   "caseSensitive": false
+  },
+  {
+   "name": "Azure Synapse",
+   "caseSensitive": false
+  },
+  {
+   "name": "BigQuery",
+   "caseSensitive": false
+  },
+  {
+   "name": "Blender",
+   "caseSensitive": false
+  },
+  {
+   "name": "Bluebeam Revu",
+   "caseSensitive": false
+  },
+  {
+   "name": "Brevo",
+   "caseSensitive": false
+  },
+  {
+   "name": "C#",
+   "caseSensitive": false
+  },
+  {
+   "name": "C++",
+   "caseSensitive": false
+  },
+  {
+   "name": "Canva",
+   "caseSensitive": false
+  },
+  {
+   "name": "CapCut",
+   "caseSensitive": false
+  },
+  {
+   "name": "CATIA",
+   "caseSensitive": false
+  },
+  {
+   "name": "Celery",
+   "caseSensitive": false
+  },
+  {
+   "name": "ChatGPT",
+   "caseSensitive": false
+  },
+  {
+   "name": "Cisco",
+   "caseSensitive": false
+  },
+  {
+   "name": "Cisco Packet Tracer",
+   "caseSensitive": false
+  },
+  {
+   "name": "Confluence",
+   "caseSensitive": false
+  },
+  {
+   "name": "Covadis",
+   "caseSensitive": false
+  },
+  {
+   "name": "CSS",
+   "caseSensitive": false
+  },
+  {
+   "name": "Databricks",
+   "caseSensitive": false
+  },
+  {
+   "name": "DaVinci Resolve",
+   "caseSensitive": false
+  },
+  {
+   "name": "dbt",
+   "caseSensitive": false
+  },
+  {
+   "name": "Delta Lake",
+   "caseSensitive": false
+  },
+  {
+   "name": "DIALux",
+   "caseSensitive": false
+  },
+  {
+   "name": "Django",
+   "caseSensitive": false
+  },
+  {
+   "name": "Django REST Framework",
+   "caseSensitive": false
+  },
+  {
+   "name": "Docker",
+   "caseSensitive": false
+  },
+  {
+   "name": "Drupal",
+   "caseSensitive": false
+  },
+  {
+   "name": "Dynamics 365",
+   "caseSensitive": false
+  },
+  {
+   "name": "Elasticsearch",
+   "caseSensitive": false
+  },
+  {
+   "name": "EPLAN",
+   "caseSensitive": false
+  },
+  {
+   "name": "ETABS",
+   "caseSensitive": false
+  },
+  {
+   "name": "Ethereum",
+   "caseSensitive": false
+  },
+  {
+   "name": "Excel",
+   "caseSensitive": false
+  },
+  {
+   "name": "Express.js",
+   "caseSensitive": false
+  },
+  {
+   "name": "FastAPI",
+   "caseSensitive": false
+  },
+  {
+   "name": "Figma",
+   "caseSensitive": false
+  },
+  {
+   "name": "Final Cut Pro",
+   "caseSensitive": false
+  },
+  {
+   "name": "Fivetran",
+   "caseSensitive": false
+  },
+  {
+   "name": "Flask",
+   "caseSensitive": false
+  },
+  {
+   "name": "Flutter",
+   "caseSensitive": false
+  },
+  {
+   "name": "Fortinet",
+   "caseSensitive": false
+  },
+  {
+   "name": "Freshdesk",
+   "caseSensitive": false
+  },
+  {
+   "name": "Fusion 360",
+   "caseSensitive": false
+  },
+  {
+   "name": "Gemini",
+   "caseSensitive": true
+  },
+  {
+   "name": "Git",
+   "caseSensitive": true
+  },
+  {
+   "name": "GitHub",
+   "caseSensitive": false
+  },
+  {
+   "name": "GitHub Actions",
+   "caseSensitive": false
+  },
+  {
+   "name": "GitLab",
+   "caseSensitive": false
+  },
+  {
+   "name": "GitLab CI",
+   "caseSensitive": false
+  },
+  {
+   "name": "GLPI",
+   "caseSensitive": false
+  },
+  {
+   "name": "Google Ads",
+   "caseSensitive": false
+  },
+  {
+   "name": "Google Analytics",
+   "caseSensitive": false
+  },
+  {
+   "name": "Google Cloud",
+   "caseSensitive": false
+  },
+  {
+   "name": "Google Drive",
+   "caseSensitive": false
+  },
+  {
+   "name": "Google Search Console",
+   "caseSensitive": false
+  },
+  {
+   "name": "Google Sheets",
+   "caseSensitive": false
+  },
+  {
+   "name": "Google Workspace",
+   "caseSensitive": false
+  },
+  {
+   "name": "Grafana",
+   "caseSensitive": false
+  },
+  {
+   "name": "GraphQL",
+   "caseSensitive": false
+  },
+  {
+   "name": "Hadoop",
+   "caseSensitive": false
+  },
+  {
+   "name": "Hootsuite",
+   "caseSensitive": false
+  },
+  {
+   "name": "HTML",
+   "caseSensitive": false
+  },
+  {
+   "name": "HubSpot",
+   "caseSensitive": false
+  },
+  {
+   "name": "Hyper-V",
+   "caseSensitive": false
+  },
+  {
+   "name": "Hyperledger Fabric",
+   "caseSensitive": false
+  },
+  {
+   "name": "Illustrator",
+   "caseSensitive": false
+  },
+  {
+   "name": "InDesign",
+   "caseSensitive": false
+  },
+  {
+   "name": "Informatica",
+   "caseSensitive": false
+  },
+  {
+   "name": "Java",
+   "caseSensitive": false
+  },
+  {
+   "name": "Java EE",
+   "caseSensitive": false
+  },
+  {
+   "name": "JavaScript",
+   "caseSensitive": false
+  },
+  {
+   "name": "JBoss",
+   "caseSensitive": false
+  },
+  {
+   "name": "Jenkins",
+   "caseSensitive": false
+  },
+  {
+   "name": "Jira",
+   "caseSensitive": false
+  },
+  {
+   "name": "Kafka",
+   "caseSensitive": false
+  },
+  {
+   "name": "Kibana",
+   "caseSensitive": false
+  },
+  {
+   "name": "Kubernetes",
+   "caseSensitive": false
+  },
+  {
+   "name": "Laminas",
+   "caseSensitive": false
+  },
+  {
+   "name": "LangChain",
+   "caseSensitive": false
+  },
+  {
+   "name": "LangGraph",
+   "caseSensitive": false
+  },
+  {
+   "name": "Laravel",
+   "caseSensitive": false
+  },
+  {
+   "name": "Lectra",
+   "caseSensitive": false
+  },
+  {
+   "name": "Lemlist",
+   "caseSensitive": false
+  },
+  {
+   "name": "Lightroom",
+   "caseSensitive": false
+  },
+  {
+   "name": "LinkedIn Campaign Manager",
+   "caseSensitive": false
+  },
+  {
+   "name": "Linux",
+   "caseSensitive": false
+  },
+  {
+   "name": "LlamaIndex",
+   "caseSensitive": false
+  },
+  {
+   "name": "Looker",
+   "caseSensitive": false
+  },
+  {
+   "name": "Looker Studio",
+   "caseSensitive": false
+  },
+  {
+   "name": "Lumion",
+   "caseSensitive": false
+  },
+  {
+   "name": "Magento",
+   "caseSensitive": false
+  },
+  {
+   "name": "Mailchimp",
+   "caseSensitive": false
+  },
+  {
+   "name": "Mailjet",
+   "caseSensitive": false
+  },
+  {
+   "name": "MariaDB",
+   "caseSensitive": false
+  },
+  {
+   "name": "Mastercam",
+   "caseSensitive": false
+  },
+  {
+   "name": "MATLAB",
+   "caseSensitive": false
+  },
+  {
+   "name": "Meta Ads",
+   "caseSensitive": false
+  },
+  {
+   "name": "Meta Business Suite",
+   "caseSensitive": false
+  },
+  {
+   "name": "Metabase",
+   "caseSensitive": false
+  },
+  {
+   "name": "Microsoft Access",
+   "caseSensitive": false
+  },
+  {
+   "name": "Microsoft Fabric",
+   "caseSensitive": false
+  },
+  {
+   "name": "Microsoft Office",
+   "caseSensitive": false
+  },
+  {
+   "name": "Microsoft Project",
+   "caseSensitive": false
+  },
+  {
+   "name": "Microsoft Teams",
+   "caseSensitive": false
+  },
+  {
+   "name": "Midjourney",
+   "caseSensitive": false
+  },
+  {
+   "name": "Miro",
+   "caseSensitive": false
+  },
+  {
+   "name": "Monday.com",
+   "caseSensitive": false
+  },
+  {
+   "name": "MongoDB",
+   "caseSensitive": false
+  },
+  {
+   "name": "MySQL",
+   "caseSensitive": false
+  },
+  {
+   "name": "n8n",
+   "caseSensitive": false
+  },
+  {
+   "name": "Nagios",
+   "caseSensitive": false
+  },
+  {
+   "name": "Navision",
+   "caseSensitive": false
+  },
+  {
+   "name": "Navisworks",
+   "caseSensitive": false
+  },
+  {
+   "name": "NestJS",
+   "caseSensitive": false
+  },
+  {
+   "name": "Next.js",
+   "caseSensitive": false
+  },
+  {
+   "name": "nginx",
+   "caseSensitive": false
+  },
+  {
+   "name": "Node.js",
+   "caseSensitive": false
+  },
+  {
+   "name": "Notion",
+   "caseSensitive": false
+  },
+  {
+   "name": "NumPy",
+   "caseSensitive": false
+  },
+  {
+   "name": "Odoo",
+   "caseSensitive": false
+  },
+  {
+   "name": "OpenAI",
+   "caseSensitive": false
+  },
+  {
+   "name": "OpenShift",
+   "caseSensitive": false
+  },
+  {
+   "name": "Oracle",
+   "caseSensitive": true
+  },
+  {
+   "name": "Orli",
+   "caseSensitive": false
+  },
+  {
+   "name": "Outlook",
+   "caseSensitive": false
+  },
+  {
+   "name": "OVHcloud",
+   "caseSensitive": false
+  },
+  {
+   "name": "pandas",
+   "caseSensitive": false
+  },
+  {
+   "name": "Pennylane",
+   "caseSensitive": false
+  },
+  {
+   "name": "Photoshop",
+   "caseSensitive": false
+  },
+  {
+   "name": "PHP",
+   "caseSensitive": false
+  },
+  {
+   "name": "Pipedrive",
+   "caseSensitive": false
+  },
+  {
+   "name": "Playwright",
+   "caseSensitive": false
+  },
+  {
+   "name": "PostgreSQL",
+   "caseSensitive": false
+  },
+  {
+   "name": "Postman",
+   "caseSensitive": false
+  },
+  {
+   "name": "Power Apps",
+   "caseSensitive": false
+  },
+  {
+   "name": "Power Automate",
+   "caseSensitive": false
+  },
+  {
+   "name": "Power BI",
+   "caseSensitive": false
+  },
+  {
+   "name": "Power Query",
+   "caseSensitive": false
+  },
+  {
+   "name": "PowerPoint",
+   "caseSensitive": false
+  },
+  {
+   "name": "Premiere Pro",
+   "caseSensitive": false
+  },
+  {
+   "name": "PrestaShop",
+   "caseSensitive": false
+  },
+  {
+   "name": "Primavera",
+   "caseSensitive": false
+  },
+  {
+   "name": "Prometheus",
+   "caseSensitive": false
+  },
+  {
+   "name": "PySpark",
+   "caseSensitive": false
+  },
+  {
+   "name": "pytest",
+   "caseSensitive": false
+  },
+  {
+   "name": "Python",
+   "caseSensitive": false
+  },
+  {
+   "name": "PyTorch",
+   "caseSensitive": false
+  },
+  {
+   "name": "QGIS",
+   "caseSensitive": false
+  },
+  {
+   "name": "Qlik",
+   "caseSensitive": false
+  },
+  {
+   "name": "Qualipro",
+   "caseSensitive": false
+  },
+  {
+   "name": "QuickBooks",
+   "caseSensitive": false
+  },
+  {
+   "name": "RabbitMQ",
+   "caseSensitive": false
+  },
+  {
+   "name": "React",
+   "caseSensitive": false
+  },
+  {
+   "name": "React Native",
+   "caseSensitive": false
+  },
+  {
+   "name": "Redis",
+   "caseSensitive": false
+  },
+  {
+   "name": "Redshift",
+   "caseSensitive": false
+  },
+  {
+   "name": "Revit",
+   "caseSensitive": false
+  },
+  {
+   "name": "Sage",
+   "caseSensitive": true
+  },
+  {
+   "name": "Sage 100",
+   "caseSensitive": false
+  },
+  {
+   "name": "Sage X3",
+   "caseSensitive": false
+  },
+  {
+   "name": "Sales Navigator",
+   "caseSensitive": false
+  },
+  {
+   "name": "Salesforce",
+   "caseSensitive": false
+  },
+  {
+   "name": "SAP",
+   "caseSensitive": true
+  },
+  {
+   "name": "scikit-learn",
+   "caseSensitive": false
+  },
+  {
+   "name": "Selenium",
+   "caseSensitive": false
+  },
+  {
+   "name": "SEMrush",
+   "caseSensitive": false
+  },
+  {
+   "name": "Sendinblue",
+   "caseSensitive": false
+  },
+  {
+   "name": "ServiceNow",
+   "caseSensitive": false
+  },
+  {
+   "name": "SharePoint",
+   "caseSensitive": false
+  },
+  {
+   "name": "Shopify",
+   "caseSensitive": false
+  },
+  {
+   "name": "SketchUp",
+   "caseSensitive": false
+  },
+  {
+   "name": "Slack",
+   "caseSensitive": false
+  },
+  {
+   "name": "Snowflake",
+   "caseSensitive": false
+  },
+  {
+   "name": "Solidity",
+   "caseSensitive": false
+  },
+  {
+   "name": "SolidWorks",
+   "caseSensitive": false
+  },
+  {
+   "name": "Spark",
+   "caseSensitive": false
+  },
+  {
+   "name": "Splunk",
+   "caseSensitive": false
+  },
+  {
+   "name": "Spring",
+   "caseSensitive": false
+  },
+  {
+   "name": "Spring Boot",
+   "caseSensitive": false
+  },
+  {
+   "name": "SQL",
+   "caseSensitive": false
+  },
+  {
+   "name": "SQL Server",
+   "caseSensitive": false
+  },
+  {
+   "name": "SSAS",
+   "caseSensitive": false
+  },
+  {
+   "name": "SSIS",
+   "caseSensitive": false
+  },
+  {
+   "name": "SSRS",
+   "caseSensitive": false
+  },
+  {
+   "name": "Struts",
+   "caseSensitive": false
+  },
+  {
+   "name": "Supabase",
+   "caseSensitive": false
+  },
+  {
+   "name": "Superset",
+   "caseSensitive": false
+  },
+  {
+   "name": "Symfony",
+   "caseSensitive": false
+  },
+  {
+   "name": "T-SQL",
+   "caseSensitive": false
+  },
+  {
+   "name": "Tableau",
+   "caseSensitive": false
+  },
+  {
+   "name": "Talend",
+   "caseSensitive": false
+  },
+  {
+   "name": "Tekla Structures",
+   "caseSensitive": false
+  },
+  {
+   "name": "TensorFlow",
+   "caseSensitive": false
+  },
+  {
+   "name": "Terraform",
+   "caseSensitive": false
+  },
+  {
+   "name": "TimeXtender",
+   "caseSensitive": false
+  },
+  {
+   "name": "TopSolid",
+   "caseSensitive": false
+  },
+  {
+   "name": "Trello",
+   "caseSensitive": false
+  },
+  {
+   "name": "TUNEPS",
+   "caseSensitive": false
+  },
+  {
+   "name": "TypeScript",
+   "caseSensitive": false
+  },
+  {
+   "name": "UiPath",
+   "caseSensitive": false
+  },
+  {
+   "name": "V-Ray",
+   "caseSensitive": false
+  },
+  {
+   "name": "VBA",
+   "caseSensitive": false
+  },
+  {
+   "name": "Veeam",
+   "caseSensitive": false
+  },
+  {
+   "name": "VMware",
+   "caseSensitive": false
+  },
+  {
+   "name": "VMware ESXi",
+   "caseSensitive": false
+  },
+  {
+   "name": "VS Code",
+   "caseSensitive": false
+  },
+  {
+   "name": "Vue.js",
+   "caseSensitive": false
+  },
+  {
+   "name": "Warmbly",
+   "caseSensitive": false
+  },
+  {
+   "name": "WebDev",
+   "caseSensitive": false
+  },
+  {
+   "name": "Winavocat",
+   "caseSensitive": false
+  },
+  {
+   "name": "WinDev Mobile",
+   "caseSensitive": false
+  },
+  {
+   "name": "Windows Server",
+   "caseSensitive": false
+  },
+  {
+   "name": "WooCommerce",
+   "caseSensitive": false
+  },
+  {
+   "name": "Word",
+   "caseSensitive": true
+  },
+  {
+   "name": "WordPress",
+   "caseSensitive": false
+  },
+  {
+   "name": "Workday",
+   "caseSensitive": true
+  },
+  {
+   "name": "Zabbix",
+   "caseSensitive": false
+  },
+  {
+   "name": "Zapier",
+   "caseSensitive": false
+  },
+  {
+   "name": "Zend Framework",
+   "caseSensitive": false
+  },
+  {
+   "name": "Zendesk",
+   "caseSensitive": false
+  },
+  {
+   "name": "Zoho",
+   "caseSensitive": false
+  },
+  {
+   "name": "Zoom",
+   "caseSensitive": false
+  }
+ ],
+ "aliases": {
+  "adobe premiere": "Premiere Pro",
+  "apache spark": "Spark",
+  "autocad": "AutoCAD",
+  "crm odoo": "Odoo",
+  "facebook ads": "Meta Ads",
+  "ga4": "Google Analytics",
+  "gcp": "Google Cloud",
+  "google analytics 4": "Google Analytics",
+  "google cloud platform": "Google Cloud",
+  "hubspot crm": "HubSpot",
+  "java ee": "Java EE",
+  "meta ads manager": "Meta Ads",
+  "microsoft 365": "Microsoft Office",
+  "microsoft excel": "Excel",
+  "microsoft word": "Word",
+  "ms access": "Microsoft Access",
+  "ms excel": "Excel",
+  "ms project": "Microsoft Project",
+  "ms word": "Word",
+  "office 365": "Microsoft Office",
+  "pack office": "Microsoft Office",
+  "postgresql": "PostgreSQL",
+  "powerbi": "Power BI",
+  "premiere": "Premiere Pro",
+  "react.js": "React",
+  "reactjs": "React",
+  "search console": "Google Search Console",
+  "semrush": "SEMrush",
+  "spark / pyspark": "PySpark",
+  "struts": "Struts",
+  "synapse analytics": "Azure Synapse"
+ }
+}

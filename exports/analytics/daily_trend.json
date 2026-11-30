@@ -27,7 +27,7 @@
   "source": "tanitjobs",
   "country": "tn",
   "day": "2026-09-11",
-  "new_jobs": 152
+  "new_jobs": 151
  },
  {
   "source": "tanitjobs",
@@ -87,7 +87,7 @@
   "source": "tanitjobs",
   "country": "tn",
   "day": "2026-09-21",
-  "new_jobs": 138
+  "new_jobs": 137
  },
  {
   "source": "tanitjobs",
@@ -171,7 +171,7 @@
   "source": "tanitjobs",
   "country": "tn",
   "day": "2026-10-05",
-  "new_jobs": 168
+  "new_jobs": 167
  },
  {
   "source": "tanitjobs",
@@ -219,7 +219,7 @@
   "source": "tanitjobs",
   "country": "tn",
   "day": "2026-10-13",
-  "new_jobs": 151
+  "new_jobs": 150
  },
  {
   "source": "tanitjobs",
@@ -261,7 +261,7 @@
   "source": "tanitjobs",
   "country": "tn",
   "day": "2026-10-20",
-  "new_jobs": 100
+  "new_jobs": 99
  },
  {
   "source": "tanitjobs",
@@ -297,7 +297,7 @@
   "source": "tanitjobs",
   "country": "tn",
   "day": "2026-10-26",
-  "new_jobs": 111
+  "new_jobs": 110
  },
  {
   "source": "tanitjobs",
@@ -423,7 +423,7 @@
   "source": "tanitjobs",
   "country": "tn",
   "day": "2026-11-16",
-  "new_jobs": 112
+  "new_jobs": 111
  },
  {
   "source": "tanitjobs",
@@ -435,7 +435,7 @@
   "source": "tanitjobs",
   "country": "tn",
   "day": "2026-11-18",
-  "new_jobs": 119
+  "new_jobs": 118
  },
  {
   "source": "tanitjobs",
@@ -448,5 +448,53 @@
   "country": "tn",
   "day": "2026-11-20",
   "new_jobs": 100
+ },
+ {
+  "source": "tanitjobs",
+  "country": "tn",
+  "day": "2026-11-21",
+  "new_jobs": 42
+ },
+ {
+  "source": "tanitjobs",
+  "country": "tn",
+  "day": "2026-11-22",
+  "new_jobs": 16
+ },
+ {
+  "source": "tanitjobs",
+  "country": "tn",
+  "day": "2026-11-23",
+  "new_jobs": 111
+ },
+ {
+  "source": "tanitjobs",
+  "country": "tn",
+  "day": "2026-11-24",
+  "new_jobs": 99
+ },
+ {
+  "source": "tanitjobs",
+  "country": "tn",
+  "day": "2026-11-25",
+  "new_jobs": 99
+ },
+ {
+  "source": "tanitjobs",
+  "country": "tn",
+  "day": "2026-11-26",
+  "new_jobs": 86
+ },
+ {
+  "source": "tanitjobs",
+  "country": "tn",
+  "day": "2026-11-27",
+  "new_jobs": 97
+ },
+ {
+  "source": "tanitjobs",
+  "country": "tn",
+  "day": "2026-11-28",
+  "new_jobs": 35
  }
 ]

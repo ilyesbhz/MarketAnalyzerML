@@ -1,11 +1,11 @@
 ﻿job_id,title,seniority,rules_seniority,remote,rules_remote,rules_managerial,tools,rules_tools,trained_seniority,trained_remote
-2060649,Technicien comptable (H/F) – marché français | Tunis,mid,unspecified,onsite,onsite,False,Pennylane,,unspecified,unspecified
+2060649,Technicien comptable (H/F) – marché français | Tunis,mid,unspecified,onsite,onsite,False,Pennylane,Pennylane,unspecified,unspecified
 2063444,Directeur de Site – Production Agricole (H/F) | Zaghouan,unspecified,unspecified,unspecified,unspecified,True,,,unspecified,unspecified
 2068900,Ingénieur SGES – Conception de Produits Environnementaux et Sociaux (H/F) | Tunis,senior,senior,unspecified,unspecified,False,,,senior,unspecified
 2042849,1- Responsable production (H/F) | Zaghouan,unspecified,unspecified,unspecified,unspecified,True,,,unspecified,unspecified
 2065215,Directeur Commercial (H/F) – Zone | Sousse,unspecified,unspecified,unspecified,unspecified,True,,,unspecified,unspecified
 2065446,Magasinier (H/F) | Sfax,junior,unspecified,unspecified,unspecified,False,,,unspecified,unspecified
-2063374,Commercial (H/F) | Khzema,mid,senior,unspecified,unspecified,False,,,unspecified,unspecified
+2063374,Commercial (H/F) | Khzema,mid,senior,unspecified,unspecified,False,,TopSolid,unspecified,unspecified
 1974588,Responsable atelier de production confection,unspecified,unspecified,unspecified,unspecified,True,,,unspecified,unspecified
 2048029,Chauffeur,mid,mid,unspecified,unspecified,False,,,unspecified,unspecified
 2067776,Superviseur des ventes (H/F) – Quincaillerie | Cameroun,unspecified,unspecified,unspecified,unspecified,False,,"Microsoft Office, Word, Excel, Outlook",unspecified,unspecified
@@ -29,7 +29,7 @@
 2056664,Community Manager / Social Media Manager,unspecified,unspecified,unspecified,unspecified,False,Meta Ads,Meta Ads,unspecified,unspecified
 2070539,Responsable Commercial (H/F) | Tunis,unspecified,unspecified,unspecified,unspecified,True,,,unspecified,unspecified
 2047953,Senior Accounting,mid,senior,unspecified,unspecified,False,,,unspecified,unspecified
-2066750,Assistant(e) Juridique (H/F) | Tunis,unspecified,unspecified,unspecified,unspecified,False,"Winavocat, Microsoft Office",,unspecified,unspecified
+2066750,Assistant(e) Juridique (H/F) | Tunis,unspecified,unspecified,unspecified,unspecified,False,"Winavocat, Microsoft Office",Winavocat,unspecified,unspecified
 2052246,Responsable Commerciale,unspecified,unspecified,unspecified,unspecified,True,,,unspecified,unspecified
 2053770,Technicien Service Généraux,junior,junior,unspecified,unspecified,False,,,unspecified,unspecified
 2071320,Technico-commercial(e) (H/F) – matériel de sécurité | Sfax,mid,unspecified,unspecified,unspecified,False,,,unspecified,unspecified
@@ -48,7 +48,7 @@
 2074949,Responsable Qualité -Industrie Mécanique,unspecified,unspecified,unspecified,unspecified,True,,,unspecified,unspecified
 2052393,ingénieur Informatique / IT Systems Engineer,unspecified,unspecified,unspecified,unspecified,False,,,senior,onsite
 2067409,Chef d’équipe atelier injection (H/F) | Sahline,unspecified,unspecified,unspecified,unspecified,True,,,unspecified,unspecified
-2063378,Ingénieur programmeur CFAO (H/F) | Khzema,senior,senior,unspecified,unspecified,False,,,unspecified,unspecified
+2063378,Ingénieur programmeur CFAO (H/F) | Khzema,senior,senior,unspecified,unspecified,False,,TopSolid,unspecified,unspecified
 2046946,Femme de Chambre,unspecified,unspecified,unspecified,unspecified,False,,,unspecified,unspecified
 2071262,Responsable financier(ère) (H/F) – société de livraison | Tunis,unspecified,unspecified,unspecified,unspecified,True,,,unspecified,unspecified
 2059901,Responsable de Boutique (H/F) | Tunis,unspecified,unspecified,unspecified,unspecified,True,,,unspecified,unspecified
@@ -80,7 +80,7 @@
 2074357,Secretaire médicale,unspecified,unspecified,unspecified,unspecified,False,,,unspecified,unspecified
 2059421,Technicien de maintenance industrielle,unspecified,unspecified,unspecified,unspecified,False,,,unspecified,unspecified
 2062639,Agent de Gestion Administrative (AGSUD02) (H/F) | Gabès,unspecified,unspecified,unspecified,unspecified,False,"Odoo, Excel, Word","Odoo, Excel, Word",unspecified,unspecified
-2034690,"Ingénieur ou technicien supérieur génie civil (H/F) – béton armé, Revit, Allplan | Tunis",unspecified,unspecified,unspecified,unspecified,False,"Revit, ALLPLAN",Revit,unspecified,unspecified
+2034690,"Ingénieur ou technicien supérieur génie civil (H/F) – béton armé, Revit, Allplan | Tunis",unspecified,unspecified,unspecified,unspecified,False,"Revit, Allplan","Revit, Allplan",unspecified,unspecified
 2052477,Assistante Administrative et Commerciale,junior,unspecified,unspecified,unspecified,False,"Excel, Word","Word, Excel",unspecified,unspecified
 2058494,Agent de Saisie & Facturation,unspecified,unspecified,unspecified,unspecified,False,,,unspecified,unspecified
 2001343,Ingénieur textile,unspecified,unspecified,unspecified,unspecified,False,,,unspecified,unspecified
@@ -126,7 +126,7 @@
 2074024,Ingénieur(e) R&D (H/F) – pâtes à tartiner Vanoise | Grombalia,unspecified,unspecified,unspecified,unspecified,False,,,unspecified,unspecified
 2049429,Technicien de Maintenance Industrielle,unspecified,unspecified,unspecified,unspecified,False,,,unspecified,unspecified
 1987111,Approvisionneur Italophone,unspecified,unspecified,unspecified,unspecified,False,,,unspecified,unspecified
-2048949,Ingénieur Full Stack,unspecified,unspecified,unspecified,unspecified,False,"PHP, Zend Framework, Laminas, Laravel, Symfony, SQL, MySQL, Flutter, Figma, Adobe Photoshop","PHP, Laravel, Symfony, SQL, MySQL, Flutter, Figma, Photoshop",senior,remote
+2048949,Ingénieur Full Stack,unspecified,unspecified,unspecified,unspecified,False,"PHP, Zend Framework, Laminas, Laravel, Symfony, SQL, MySQL, Flutter, Figma, Adobe Photoshop","PHP, Zend Framework, Laminas, Laravel, Symfony, SQL, MySQL, Flutter, Figma, Photoshop",senior,remote
 2059016,Agent de sécurité,unspecified,unspecified,unspecified,unspecified,False,,,unspecified,unspecified
 2060830,Conseiller(ère) en Immobilier (H/F) | Ariana,junior,unspecified,unspecified,unspecified,False,,,unspecified,unspecified
 2065792,Commercial(e) photovoltaïque Freelance (H/F) | Sfax,unspecified,unspecified,unspecified,unspecified,False,,,unspecified,unspecified

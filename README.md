@@ -53,6 +53,24 @@ classifier predicted nothing (F1 = 0). The dictionary scores F1 ≈ 0.81 on the 
 part of it was added after reading the errors on these same jobs, test set included; without those
 additions the 30 test jobs score F1 ≈ 0.53.
 
+Local LLMs (`llm_extract`, Ollama) were also scored on the fresh test set (150 random jobs,
+reviewed labels), compared with `python -m src.evaluation.compare_llms`:
+
+| | Rules | qwen2.5:7b | qwen3.5:4b | qwen3.5:9b |
+|---|---|---|---|---|
+| Seniority accuracy / macro F1 (LLM alone) | 0.88 / 0.70 | 0.67 / 0.54 | 0.71 / 0.60 | 0.70 / 0.54 |
+| Management precision / recall | 0.86 / 0.92 | 0.89 / 0.96 | 0.93 / 1.00 | 0.92 / 0.89 |
+| Tools precision / recall / F1 (LLM alone) | 0.76 / 0.91 / 0.83* | 0.67 / 0.80 / 0.73 | 0.81 / 0.75 / 0.78 | 0.71 / 0.91 / 0.80 |
+| Seconds per job (RTX 4050, 6 GB) | | 3.4 | 2.0 | 6.9 (half on CPU) |
+
+\* after adding dictionary names found on this set, so not held out; 0.79 before.
+
+Every model is 10 to 25 points below the rules on seniority (95% interval): they guess the level
+from the type of job. Using an LLM only where the rules find no level gives no gain. Adding
+qwen2.5's tools to the rules raised recall (0.82 to 0.91) but lowered precision (0.77 to 0.65),
+with company names, standards and topics. The stored seniority and tools therefore come from the
+rules only. The LLM gives the skills, and qwen3.5:4b is used: best of the three and fastest.
+
 **Fresh test set.** `data/gold/fresh_sample_labeled.xlsx` (made by
 `python -m src.evaluation.make_fresh_sample`) holds 200 never-labeled jobs: 150 random ones for the
 headline score and 50 containing a work-mode word, scored apart. It was labeled without looking at
@@ -73,6 +91,10 @@ detection; the 50 work-mode jobs do. The remote rules were then fixed using erro
 ("presentiel", "base sur site", a work mode in the title, "hybrid in-office/remote"): the work-mode
 part rose to 0.92, but that figure is no longer a held-out score. The development jobs, not used for
 this fix, rose from 0.72 to 0.76. A new fresh sample is needed for a clean remote score.
+
+The tools dictionary was then extended with names the LLM found (5 of them in this set, ~50 more
+from the whole database): the fresh-set tools F1 became 0.83, no longer held out; 0.79 stays the
+fair score.
 
 ## Salary bracket model
 

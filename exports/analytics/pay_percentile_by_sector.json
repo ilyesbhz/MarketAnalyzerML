@@ -1,140 +1,140 @@
 [
  {
   "sector": "Customer Service",
-  "tn": 70.3,
-  "fr": 28.8,
-  "gb": 33.4
+  "tn": 70.5,
+  "fr": 29,
+  "gb": 33.8
  },
  {
   "sector": "IT, Data & Telecom",
-  "tn": 58.3,
-  "fr": 76.9,
-  "gb": 80.9
+  "tn": 54.4,
+  "fr": 77.6,
+  "gb": 80.4
  },
  {
   "sector": "Engineering",
-  "tn": 54.4,
-  "fr": 64.1,
-  "gb": 68.4
+  "tn": 53.4,
+  "fr": 62.3,
+  "gb": 66.6
  },
  {
   "sector": "Industry & Manufacturing",
-  "tn": 52.4,
-  "fr": 34.5,
-  "gb": 43.1
+  "tn": 52.3,
+  "fr": 35,
+  "gb": 43.4
  },
  {
-  "sector": "Education & Training",
-  "tn": 50.7,
-  "fr": 54.1,
-  "gb": 46.8
+  "sector": "Finance & Accounting",
+  "tn": 49.8,
+  "fr": 62.5,
+  "gb": 64.6
  },
  {
   "sector": "Hospitality, Tourism & Personal Services",
-  "tn": 50.4,
-  "fr": 40.6,
+  "tn": 49.7,
+  "fr": 38.7,
   "gb": 29.4
  },
  {
   "sector": "Construction & Property",
-  "tn": 50,
-  "fr": 50.6,
-  "gb": 65.7
- },
- {
-  "sector": "Finance & Accounting",
-  "tn": 49.5,
-  "fr": 61.4,
-  "gb": 64.2
- },
- {
-  "sector": "Logistics, Transport & Supply Chain",
-  "tn": 46.4,
-  "fr": 33.7,
-  "gb": 43.3
+  "tn": 49.3,
+  "fr": 50.4,
+  "gb": 65.3
  },
  {
   "sector": "Agriculture & Agri-food",
-  "tn": 46.2,
+  "tn": 46.4,
   "fr": null,
   "gb": null
  },
  {
   "sector": "Marketing & Communication",
-  "tn": 45.1,
-  "fr": 60.4,
-  "gb": 58.6
+  "tn": 46.2,
+  "fr": 60.7,
+  "gb": 59.4
+ },
+ {
+  "sector": "Education & Training",
+  "tn": 46,
+  "fr": 56.6,
+  "gb": 46.9
+ },
+ {
+  "sector": "Logistics, Transport & Supply Chain",
+  "tn": 45.8,
+  "fr": 35,
+  "gb": 43.3
  },
  {
   "sector": "Science, Research & Quality",
-  "tn": 44.9,
-  "fr": 51.7,
-  "gb": 62
- },
- {
-  "sector": "Sales & Retail",
-  "tn": 42.9,
-  "fr": 51.7,
-  "gb": 48.1
+  "tn": 44.7,
+  "fr": 52.2,
+  "gb": 61
  },
  {
   "sector": "Creative & Design",
-  "tn": 41.6,
-  "fr": 50.5,
-  "gb": 60.7
+  "tn": 43.8,
+  "fr": 52,
+  "gb": 59.6
  },
  {
   "sector": "Consulting & Strategy",
-  "tn": 41.5,
-  "fr": 65.7,
-  "gb": 66
+  "tn": 43.5,
+  "fr": 65.5,
+  "gb": 64.9
  },
  {
-  "sector": "Administration & Management",
-  "tn": 40.8,
-  "fr": 54.6,
-  "gb": 37
+  "sector": "Sales & Retail",
+  "tn": 43.2,
+  "fr": 52.8,
+  "gb": 48.3
  },
  {
   "sector": "Healthcare & Pharma",
-  "tn": 39.7,
-  "fr": 46.3,
-  "gb": 54.8
+  "tn": 42.9,
+  "fr": 46.7,
+  "gb": 53.8
+ },
+ {
+  "sector": "Administration & Management",
+  "tn": 41.6,
+  "fr": 54.1,
+  "gb": 37.4
  },
  {
   "sector": "Maintenance & Technical Trades",
   "tn": null,
-  "fr": 46.6,
-  "gb": 50
- },
- {
-  "sector": "Human Resources",
-  "tn": null,
-  "fr": 44.5,
-  "gb": 57
+  "fr": 45.5,
+  "gb": 48.6
  },
  {
   "sector": "Legal",
   "tn": null,
-  "fr": 71,
-  "gb": 70.9
- },
- {
-  "sector": "Energy & Environment",
-  "tn": null,
-  "fr": 69.2,
-  "gb": 62.7
- },
- {
-  "sector": "Social & Public Services",
-  "tn": null,
-  "fr": 51,
-  "gb": 43.3
+  "fr": 69.4,
+  "gb": 71.5
  },
  {
   "sector": "Other / General",
   "tn": null,
-  "fr": 45.4,
-  "gb": 34.8
+  "fr": 43,
+  "gb": 35
+ },
+ {
+  "sector": "Human Resources",
+  "tn": null,
+  "fr": 47.7,
+  "gb": 57
+ },
+ {
+  "sector": "Energy & Environment",
+  "tn": null,
+  "fr": 60.6,
+  "gb": 61.6
+ },
+ {
+  "sector": "Social & Public Services",
+  "tn": null,
+  "fr": 46.8,
+  "gb": 44.3
  }
 ]
