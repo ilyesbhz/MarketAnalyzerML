@@ -7,10 +7,12 @@ QUERIES = [
     ("sector_summary (tn, ranked by pay percentile; 50 = typical pay in the country)",
      "SELECT * FROM analytics.sector_summary WHERE country = 'tn' AND avg_pay_percentile IS NOT NULL "
      "ORDER BY avg_pay_percentile DESC LIMIT 10"),
-    ("pay percentile by sector, three countries side by side (sectors with enough stated salaries)",
+    ("pay percentile by sector, countries side by side (sectors with enough stated salaries)",
      "SELECT sector, max(avg_pay_percentile) FILTER (WHERE country = 'tn') AS tn, "
      "max(avg_pay_percentile) FILTER (WHERE country = 'fr') AS fr, "
-     "max(avg_pay_percentile) FILTER (WHERE country = 'gb') AS gb "
+     "max(avg_pay_percentile) FILTER (WHERE country = 'gb') AS gb, "
+     "max(avg_pay_percentile) FILTER (WHERE country = 'ca') AS ca, "
+     "max(avg_pay_percentile) FILTER (WHERE country = 'de') AS de "
      "FROM analytics.sector_summary GROUP BY sector ORDER BY tn DESC NULLS LAST LIMIT 12"),
     ("tool_demand (top 10, tn)", "SELECT * FROM analytics.tool_demand WHERE country = 'tn' ORDER BY jobs DESC LIMIT 10"),
     ("seniority_mix (IT sector, tn)", "SELECT * FROM analytics.seniority_mix WHERE country = 'tn' AND sector LIKE 'IT%' ORDER BY jobs DESC"),

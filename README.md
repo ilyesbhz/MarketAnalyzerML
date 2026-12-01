@@ -135,6 +135,50 @@ The daily pipeline retrains the model and refreshes the table (step `salary_mode
 `jobs.json` and the analytics files, then imports `jobs.json` into the web app's database
 (step `import_app`, which runs `npm run import:jobs` in the folder above `APP_DATA_DIR`).
 
+## Model analysis
+
+```
+python -m src.models.weak_seniority     seniority classifier trained on the rules' labels
+python -m src.models.learning_curves    would more labeled data help?
+python -m src.models.explain_salary     what the salary model relies on
+```
+
+Outputs: `data/models/{weak_seniority,learning_curves,salary_explanation}*` and figures in
+`data/models/figures/`.
+
+**Weak supervision.** A TF-IDF + class-balanced logistic regression is trained on 7,170 postings
+labeled by the rules (no hand labels); the fresh test postings and their reposts are left out,
+and the class balancing and the fallback threshold were chosen on the development postings. On the
+fresh test set (150 random postings, reviewed labels):
+
+| Seniority | Accuracy | Macro F1 |
+|---|---|---|
+| Rules | 0.880 | 0.695 |
+| Model trained on the rules' labels | 0.820 | 0.571 |
+| Rules, then this model where the rules find no level | 0.860 | 0.675 |
+| TF-IDF trained on 236 hand labels | 0.793 | 0.288 |
+
+It is the best learned model (twice the macro F1 of hand labels, more accurate than the local LLMs
+alone) but it cannot beat the rules it learns from: the postings where the rules miss a level are
+labeled 'unspecified' in its training data. As a fallback it changed 3 answers, all wrongly
+(a level guessed from the type of job). The rules stay the method used.
+
+**Learning curves.** Salary model, company-grouped cross-validation with 10% to 100% of the training
+companies: exact accuracy flattens after about 600 postings (0.616 at 50%, 0.619 at 100%), within
+one bracket still rises slowly (0.935 to 0.945), and the final model beats the previous logistic
+regression at every size. Training accuracy stays far above validation (0.85 against 0.62): the
+limit is mostly what postings say about pay, not the amount of data. Seniority: a model on hand
+labels stays at the majority-class level up to 236 labels; on the rules' labels it improves up to
+about 4,000 postings (macro F1 0.23 to 0.57), then levels off below the rules.
+
+**What drives the salary model.** Shuffling a group of features on held-out postings costs exact
+accuracy: experience asked 7.5 points, contract types 7.2 (SIVP and internships lower the bracket,
+freelance and CDI raise it), job category 2.2, education 1.3, region 1.2; title and description
+about 1 point each, because they carry overlapping information (shuffling one leaves the other).
+Pay-raising words and categories include *responsable*, *directeur*, *sales*, *consultant*, call
+centres, human resources and business development; *technicien*, *agent*, *assistante*,
+*vendeur/vendeuse* and teaching lower it. These are the model's associations, not causes.
+
 ## Folder structure
 
 ```

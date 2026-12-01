@@ -29,6 +29,13 @@ WHERE f.source_id = %s AND e.parse_failed
 ORDER BY f.job_pk
 """
 
+OTHER_MODEL_SQL = """
+SELECT f.job_pk, f.title, f.description
+FROM core.fact_job f JOIN core.job_extraction e USING (job_pk)
+WHERE f.source_id = %s AND e.model IS DISTINCT FROM %s
+ORDER BY f.job_pk
+"""
+
 MAX_CONSECUTIVE_JOB_FAILURES = 5
 
 UPSERT = """
@@ -71,11 +78,17 @@ def main():
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--retry-failed", action="store_true",
                     help="redo the jobs that were saved with rules only or with a parse failure")
+    ap.add_argument("--redo-other-model", action="store_true",
+                    help="redo the jobs extracted with another model than config.OLLAMA_MODEL "
+                         "(resumable: jobs already redone are skipped)")
     args = ap.parse_args()
 
     with pipeline_step("extract_tanitjobs") as run:
         with db.connect() as conn:
-            todo = conn.execute(RETRY_SQL if args.retry_failed else TODO_SQL, (SOURCE_ID,)).fetchall()
+            if args.redo_other_model:
+                todo = conn.execute(OTHER_MODEL_SQL, (SOURCE_ID, config.OLLAMA_MODEL)).fetchall()
+            else:
+                todo = conn.execute(RETRY_SQL if args.retry_failed else TODO_SQL, (SOURCE_ID,)).fetchall()
         if args.limit:
             todo = todo[: args.limit]
         run["rows_in"] = len(todo)

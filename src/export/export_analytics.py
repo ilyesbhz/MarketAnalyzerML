@@ -33,12 +33,14 @@ VIEWS = {
         "ORDER BY sector <> 'All sectors', sector, bracket_order"),
     # today is excluded: its count is still growing
     "daily_trend": "SELECT * FROM analytics.daily_trend WHERE day < current_date ORDER BY day",
-    # the three countries side by side, one row per sector
+    # the countries side by side, one row per sector
     "pay_percentile_by_sector": (
         "SELECT sector, "
         "max(avg_pay_percentile) FILTER (WHERE country = 'tn') AS tn, "
         "max(avg_pay_percentile) FILTER (WHERE country = 'fr') AS fr, "
-        "max(avg_pay_percentile) FILTER (WHERE country = 'gb') AS gb "
+        "max(avg_pay_percentile) FILTER (WHERE country = 'gb') AS gb, "
+        "max(avg_pay_percentile) FILTER (WHERE country = 'ca') AS ca, "
+        "max(avg_pay_percentile) FILTER (WHERE country = 'de') AS de "
         "FROM analytics.sector_summary WHERE sector IS NOT NULL GROUP BY sector "
         "HAVING count(avg_pay_percentile) > 0 ORDER BY max(avg_pay_percentile) FILTER (WHERE country = 'tn') DESC NULLS LAST"),
 }
@@ -47,11 +49,13 @@ CAVEATS = [
     "Salaries are yearly full-time-equivalent amounts. Tanitjobs gives monthly brackets (assumed monthly); "
     "Adzuna gives one number with no unit, so the unit is inferred from its size.",
     "Pay percentile shows where a salary sits among the stated salaries of its own country (50 = typical). "
-    "It lets Tunisia, France and the UK be compared without converting currencies.",
+    "It lets Tunisia, France, Canada, Germany and the UK be compared without converting currencies.",
     "Only a minority of postings state a salary (about 20% in Tunisia), so salary figures describe the postings "
     "that publish pay, not the whole market.",
     "Adzuna sector sizes depend on our sampling (the newest 50 postings per category and day): compare sectors "
-    "on pay, not on number of jobs.",
+    "on pay, not on number of jobs. France, Canada and Germany are sampled in their 24, 23 and 21 largest "
+    "categories. UK postings were collected until 30 November 2026 and are no longer updated.",
+    "German postings rarely state a salary (about 1 in 40), so German salary figures rest on few postings.",
     "Estimated salary brackets (Tunisia only) come from a model trained on the postings that state a bracket. "
     "In company-grouped cross-validation it picks the right bracket about 62% of the time and is at most one bracket off about 94% of the time. "
     "Estimates are kept apart from stated salaries and are never used in medians or pay percentiles.",

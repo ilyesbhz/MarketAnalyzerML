@@ -1,0 +1,227 @@
+{
+  "task": "seniority, weak supervision (classifier trained on the rules' labels)",
+  "weak_training_postings": 7170,
+  "weak_label_counts": {
+    "unspecified": 6076,
+    "junior": 519,
+    "senior": 275,
+    "mid": 206,
+    "intern": 94
+  },
+  "development_postings": 236,
+  "test_postings": 150,
+  "test_set": "fresh_reviewed, random part",
+  "threshold": 0.5,
+  "threshold_curve_development": [
+    {
+      "threshold": 0.3,
+      "accuracy": 0.8898305084745762,
+      "macro_f1": 0.8206703661181274
+    },
+    {
+      "threshold": 0.35,
+      "accuracy": 0.885593220338983,
+      "macro_f1": 0.8167513628781234
+    },
+    {
+      "threshold": 0.4,
+      "accuracy": 0.8898305084745762,
+      "macro_f1": 0.8196407466585509
+    },
+    {
+      "threshold": 0.45,
+      "accuracy": 0.8898305084745762,
+      "macro_f1": 0.8185448061684397
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.8898305084745762,
+      "macro_f1": 0.8185448061684397
+    },
+    {
+      "threshold": 0.55,
+      "accuracy": 0.885593220338983,
+      "macro_f1": 0.8143968318287896
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 0.885593220338983,
+      "macro_f1": 0.8143968318287896
+    },
+    {
+      "threshold": 0.65,
+      "accuracy": 0.885593220338983,
+      "macro_f1": 0.8143968318287896
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 0.885593220338983,
+      "macro_f1": 0.8143968318287896
+    },
+    {
+      "threshold": 0.75,
+      "accuracy": 0.885593220338983,
+      "macro_f1": 0.8143968318287896
+    },
+    {
+      "threshold": 0.8,
+      "accuracy": 0.885593220338983,
+      "macro_f1": 0.8143968318287896
+    },
+    {
+      "threshold": 0.85,
+      "accuracy": 0.885593220338983,
+      "macro_f1": 0.8143968318287896
+    },
+    {
+      "threshold": 0.9,
+      "accuracy": 0.885593220338983,
+      "macro_f1": 0.8143968318287896
+    },
+    {
+      "threshold": 0.95,
+      "accuracy": 0.885593220338983,
+      "macro_f1": 0.8143968318287896
+    }
+  ],
+  "test": {
+    "rules": {
+      "accuracy": 0.88,
+      "macro_f1": 0.6948213908264638,
+      "recall_per_level": {
+        "intern": {
+          "postings": 2,
+          "recall": 1.0
+        },
+        "junior": {
+          "postings": 12,
+          "recall": 0.4166666666666667
+        },
+        "mid": {
+          "postings": 11,
+          "recall": 0.2727272727272727
+        },
+        "senior": {
+          "postings": 6,
+          "recall": 0.6666666666666666
+        },
+        "unspecified": {
+          "postings": 119,
+          "recall": 0.9915966386554622
+        }
+      }
+    },
+    "weak_model_alone": {
+      "accuracy": 0.82,
+      "macro_f1": 0.5709003277424329,
+      "recall_per_level": {
+        "intern": {
+          "postings": 2,
+          "recall": 1.0
+        },
+        "junior": {
+          "postings": 12,
+          "recall": 0.3333333333333333
+        },
+        "mid": {
+          "postings": 11,
+          "recall": 0.18181818181818182
+        },
+        "senior": {
+          "postings": 6,
+          "recall": 0.5
+        },
+        "unspecified": {
+          "postings": 119,
+          "recall": 0.9411764705882353
+        }
+      },
+      "accuracy_minus_rules_ci95": [
+        -0.09999999999999998,
+        -0.026666666666666616
+      ]
+    },
+    "rules_then_weak_model": {
+      "accuracy": 0.86,
+      "macro_f1": 0.6746109175377468,
+      "recall_per_level": {
+        "intern": {
+          "postings": 2,
+          "recall": 1.0
+        },
+        "junior": {
+          "postings": 12,
+          "recall": 0.4166666666666667
+        },
+        "mid": {
+          "postings": 11,
+          "recall": 0.2727272727272727
+        },
+        "senior": {
+          "postings": 6,
+          "recall": 0.6666666666666666
+        },
+        "unspecified": {
+          "postings": 119,
+          "recall": 0.9663865546218487
+        }
+      },
+      "accuracy_minus_rules_ci95": [
+        -0.046666666666666634,
+        0.0
+      ]
+    },
+    "tfidf_on_hand_labels": {
+      "accuracy": 0.7933333333333333,
+      "macro_f1": 0.28751131221719456,
+      "recall_per_level": {
+        "intern": {
+          "postings": 2,
+          "recall": 0.0
+        },
+        "junior": {
+          "postings": 12,
+          "recall": 0.25
+        },
+        "mid": {
+          "postings": 11,
+          "recall": 0.0
+        },
+        "senior": {
+          "postings": 6,
+          "recall": 0.16666666666666666
+        },
+        "unspecified": {
+          "postings": 119,
+          "recall": 0.9663865546218487
+        }
+      }
+    },
+    "majority": {
+      "accuracy": 0.7933333333333333,
+      "macro_f1": 0.17695167286245353,
+      "recall_per_level": {
+        "intern": {
+          "postings": 2,
+          "recall": 0.0
+        },
+        "junior": {
+          "postings": 12,
+          "recall": 0.0
+        },
+        "mid": {
+          "postings": 11,
+          "recall": 0.0
+        },
+        "senior": {
+          "postings": 6,
+          "recall": 0.0
+        },
+        "unspecified": {
+          "postings": 119,
+          "recall": 1.0
+        }
+      }
+    }
+  }
+}

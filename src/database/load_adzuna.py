@@ -10,7 +10,7 @@ from src.database import db
 from src.database.runlog import pipeline_step
 
 SOURCE_ID = 2
-CURRENCY = {"fr": "EUR", "gb": "GBP"}
+CURRENCY = {"fr": "EUR", "gb": "GBP", "ca": "CAD", "de": "EUR"}
 OTHER = "Other / General"
 
 UPSERT = """

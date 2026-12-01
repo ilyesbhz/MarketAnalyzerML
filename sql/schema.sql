@@ -128,7 +128,8 @@ ALTER TABLE ops.pipeline_run ADD CONSTRAINT pipeline_run_status_check
 -- stated salaries are not yearly). salary_annual is a full-time-equivalent yearly amount, NULL
 -- when the unit is unclear. Tanitjobs brackets are assumed monthly. The raw values stay untouched
 -- in core.fact_job; fact_job.salary_period is NOT reliable for Adzuna: use this view.
--- Hours per year: 1820 (35 h x 52) for France and others, 1950 (37.5 h x 52) for the UK.
+-- Hours per year: 1820 (35 h x 52) for France and others, 1950 (37.5 h x 52) for the UK,
+-- 2080 (40 h x 52) for Canada and Germany.
 CREATE OR REPLACE VIEW core.v_job_salary AS
 WITH base AS (
     SELECT job_pk, source_id, country, salary_currency, salary_kind,
@@ -152,7 +153,7 @@ SELECT job_pk, source_id, country, salary_currency, salary_kind,
        CASE unit
            WHEN 'year'  THEN mid
            WHEN 'month' THEN mid * 12
-           WHEN 'hour'  THEN mid * CASE country WHEN 'gb' THEN 1950 ELSE 1820 END
+           WHEN 'hour'  THEN mid * CASE country WHEN 'gb' THEN 1950 WHEN 'ca' THEN 2080 WHEN 'de' THEN 2080 ELSE 1820 END
        END AS salary_annual
 FROM classified;
 

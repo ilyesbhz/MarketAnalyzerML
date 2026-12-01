@@ -6,110 +6,110 @@
     "1500-2000",
     ">=2000"
   ],
-  "labeled_jobs": 1594,
+  "labeled_jobs": 1597,
   "model": "salary_mix",
   "cross_validation": {
     "method": "5-fold GroupKFold by company",
     "results": {
       "baseline_majority": {
-        "accuracy": 0.48055207026348806,
-        "macro_f1": 0.16228813559322033,
-        "within_one_bracket": 0.7923462986198243,
-        "mean_abs_bracket_error": 0.8255959849435383,
-        "confidence_error": 0.519447929736512
+        "accuracy": 0.48090169067000627,
+        "macro_f1": 0.16236786469344608,
+        "within_one_bracket": 0.7921102066374452,
+        "mean_abs_bracket_error": 0.8252974326862867,
+        "confidence_error": 0.5190983093299937
       },
       "logreg (previous model)": {
-        "accuracy": 0.609159347553325,
-        "macro_f1": 0.4928482313054514,
-        "within_one_bracket": 0.9165621079046424,
-        "mean_abs_bracket_error": 0.49372647427854455,
-        "confidence_error": 0.1093863387730878
+        "accuracy": 0.6111458985597996,
+        "macro_f1": 0.49132570314826646,
+        "within_one_bracket": 0.9167188478396995,
+        "mean_abs_bracket_error": 0.48904195366311837,
+        "confidence_error": 0.11059304103944406
       },
       "salary_mix": {
-        "accuracy": 0.6185696361355082,
-        "macro_f1": 0.5050713476825912,
-        "within_one_bracket": 0.944792973651192,
-        "mean_abs_bracket_error": 0.4485570890840652,
-        "confidence_error": 0.041255645995224424
+        "accuracy": 0.6268002504696305,
+        "macro_f1": 0.517631786633893,
+        "within_one_bracket": 0.9398872886662493,
+        "mean_abs_bracket_error": 0.445835942391985,
+        "confidence_error": 0.044683672632288944
       }
     }
   },
   "confusion_matrix": [
     [
-      591,
-      157,
-      14,
-      4
+      590,
+      154,
+      19,
+      5
     ],
     [
-      118,
-      294,
-      69,
+      116,
+      303,
+      62,
       16
     ],
     [
-      12,
-      91,
-      45,
-      26
+      14,
+      85,
+      53,
+      23
     ],
     [
       15,
       27,
-      59,
-      56
+      60,
+      55
     ]
   ],
   "time_holdout": {
     "test_from": "2026-11-11",
     "train_jobs": 1261,
-    "test_jobs": 333,
-    "unseen_company_jobs": 184,
+    "test_jobs": 336,
+    "unseen_company_jobs": 185,
     "results": {
       "all": {
         "baseline_majority": {
-          "accuracy": 0.4744744744744745,
-          "macro_f1": 0.16089613034623218,
-          "within_one_bracket": 0.7957957957957958,
-          "mean_abs_bracket_error": 0.8498498498498499,
-          "confidence_error": 0.5255255255255256
+          "accuracy": 0.47619047619047616,
+          "macro_f1": 0.16129032258064516,
+          "within_one_bracket": 0.7946428571428571,
+          "mean_abs_bracket_error": 0.8482142857142857,
+          "confidence_error": 0.5238095238095238
         },
         "logreg (previous model)": {
-          "accuracy": 0.6516516516516516,
-          "macro_f1": 0.586490034343071,
-          "within_one_bracket": 0.933933933933934,
-          "mean_abs_bracket_error": 0.4264264264264264,
-          "confidence_error": 0.08333957258738903
+          "accuracy": 0.6547619047619048,
+          "macro_f1": 0.5916829991383378,
+          "within_one_bracket": 0.9345238095238095,
+          "mean_abs_bracket_error": 0.4226190476190476,
+          "confidence_error": 0.08238883790779178
         },
         "salary_mix": {
-          "accuracy": 0.6486486486486487,
-          "macro_f1": 0.5859183476724248,
-          "within_one_bracket": 0.9459459459459459,
-          "mean_abs_bracket_error": 0.4114114114114114,
-          "confidence_error": 0.03277764767403662
+          "accuracy": 0.6517857142857143,
+          "macro_f1": 0.5904282551542825,
+          "within_one_bracket": 0.9464285714285714,
+          "mean_abs_bracket_error": 0.40773809523809523,
+          "confidence_error": 0.03688503122760912
         }
       },
       "unseen_companies": {
         "baseline_majority": {
-          "accuracy": 0.5380434782608695,
-          "macro_f1": 0.17491166077738515,
-          "within_one_bracket": 0.8478260869565217,
-          "mean_abs_bracket_error": 0.7065217391304348,
-          "confidence_error": 0.4619565217391305
+          "accuracy": 0.5351351351351351,
+          "macro_f1": 0.1742957746478873,
+          "within_one_bracket": 0.8432432432432433,
+          "mean_abs_bracket_error": 0.7135135135135136,
+          "confidence_error": 0.4648648648648649
         },
         "logreg (previous model)": {
-          "accuracy": 0.6141304347826086,
-          "macro_f1": 0.47771870140291195,
-          "within_one_bracket": 0.9347826086956522,
-          "mean_abs_bracket_error": 0.46195652173913043,
-          "confidence_error": 0.11131406222207858
+          "accuracy": 0.6162162162162163,
+          "macro_f1": 0.49665809534230587,
+          "within_one_bracket": 0.9351351351351351,
+          "mean_abs_bracket_error": 0.4594594594594595,
+          "confidence_error": 0.10795194415812671
         },
         "salary_mix": {
-          "accuracy": 0.6413043478260869,
-          "macro_f1": 0.5673947827198601,
-          "within_one_bracket": 0.9456521739130435,
-          "mean_abs_bracket_error": 0.42391304347826086,
-          "confidence_error": 0.0639366731269193
+          "accuracy": 0.6432432432432432,
+          "macro_f1": 0.5783837937088712,
+          "within_one_bracket": 0.9459459459459459,
+          "mean_abs_bracket_error": 0.42162162162162165,
+          "confidence_error": 0.06699608392852463
         }
       }
     }

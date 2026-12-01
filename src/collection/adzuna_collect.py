@@ -22,8 +22,13 @@ def load_categories():
         raise SystemExit(f"Missing {config.ADZUNA_CATEGORIES_JSON}: restore it with git checkout")
     with open(config.ADZUNA_CATEGORIES_JSON, encoding="utf-8") as f:
         data = json.load(f)
-    return {c: [x["tag"] for x in data.get(c, []) if x["tag"] != "unknown"]
-            for c in config.ADZUNA_COUNTRIES}
+    cats = {c: [x["tag"] for x in data.get(c, []) if x["tag"] != "unknown"] for c in config.ADZUNA_COUNTRIES}
+    for c, subset in config.ADZUNA_CATEGORY_SUBSET.items():
+        unknown = set(subset) - set(cats.get(c, []))
+        if unknown:
+            raise SystemExit(f"ADZUNA_CATEGORY_SUBSET[{c!r}] has unknown tags: {sorted(unknown)}")
+        cats[c] = [t for t in cats[c] if t in subset]
+    return cats
 
 
 def load_calls():
@@ -62,6 +67,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-calls", type=int, default=None, help="cap for this run (tests)")
     ap.add_argument("--pages", type=int, default=1, help="pages per category and country")
+    ap.add_argument("--countries", nargs="+", choices=config.ADZUNA_COUNTRIES, default=config.ADZUNA_COUNTRIES,
+                    help="only these countries (tests)")
     args = ap.parse_args()
 
     if not APP_ID or not APP_KEY:
@@ -70,7 +77,7 @@ def main():
     day = datetime.now(timezone.utc).date().isoformat()
     cats = load_categories()
     tasks = [(c, tag, p) for p in range(1, args.pages + 1)
-             for c in config.ADZUNA_COUNTRIES for tag in cats[c]]
+             for c in args.countries for tag in cats[c]]
     todo = [t for t in tasks if not out_path(day, *t).exists()]
 
     calls = load_calls()

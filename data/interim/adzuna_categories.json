@@ -242,5 +242,249 @@
    "tag": "unknown",
    "label": "Unknown"
   }
+ ],
+ "ca": [
+  {
+   "tag": "accounting-finance-jobs",
+   "label": "Accounting & Finance Jobs"
+  },
+  {
+   "tag": "it-jobs",
+   "label": "IT Jobs"
+  },
+  {
+   "tag": "sales-jobs",
+   "label": "Sales Jobs"
+  },
+  {
+   "tag": "customer-services-jobs",
+   "label": "Customer Services Jobs"
+  },
+  {
+   "tag": "engineering-jobs",
+   "label": "Engineering Jobs"
+  },
+  {
+   "tag": "hr-jobs",
+   "label": "HR & Recruitment Jobs"
+  },
+  {
+   "tag": "healthcare-nursing-jobs",
+   "label": "Healthcare & Nursing Jobs"
+  },
+  {
+   "tag": "hospitality-catering-jobs",
+   "label": "Hospitality & Catering Jobs"
+  },
+  {
+   "tag": "pr-advertising-marketing-jobs",
+   "label": "PR, Advertising & Marketing Jobs"
+  },
+  {
+   "tag": "logistics-warehouse-jobs",
+   "label": "Logistics & Warehouse Jobs"
+  },
+  {
+   "tag": "teaching-jobs",
+   "label": "Teaching Jobs"
+  },
+  {
+   "tag": "trade-construction-jobs",
+   "label": "Trade & Construction Jobs"
+  },
+  {
+   "tag": "admin-jobs",
+   "label": "Admin Jobs"
+  },
+  {
+   "tag": "legal-jobs",
+   "label": "Legal Jobs"
+  },
+  {
+   "tag": "creative-design-jobs",
+   "label": "Creative & Design Jobs"
+  },
+  {
+   "tag": "graduate-jobs",
+   "label": "Graduate Jobs"
+  },
+  {
+   "tag": "retail-jobs",
+   "label": "Retail Jobs"
+  },
+  {
+   "tag": "consultancy-jobs",
+   "label": "Consultancy Jobs"
+  },
+  {
+   "tag": "manufacturing-jobs",
+   "label": "Manufacturing Jobs"
+  },
+  {
+   "tag": "scientific-qa-jobs",
+   "label": "Scientific & QA Jobs"
+  },
+  {
+   "tag": "social-work-jobs",
+   "label": "Social work Jobs"
+  },
+  {
+   "tag": "travel-jobs",
+   "label": "Travel Jobs"
+  },
+  {
+   "tag": "energy-oil-gas-jobs",
+   "label": "Energy, Oil & Gas Jobs"
+  },
+  {
+   "tag": "property-jobs",
+   "label": "Property Jobs"
+  },
+  {
+   "tag": "charity-voluntary-jobs",
+   "label": "Charity & Voluntary Jobs"
+  },
+  {
+   "tag": "domestic-help-cleaning-jobs",
+   "label": "Domestic help & Cleaning Jobs"
+  },
+  {
+   "tag": "maintenance-jobs",
+   "label": "Maintenance Jobs"
+  },
+  {
+   "tag": "part-time-jobs",
+   "label": "Part time Jobs"
+  },
+  {
+   "tag": "other-general-jobs",
+   "label": "Other/General Jobs"
+  },
+  {
+   "tag": "unknown",
+   "label": "Unknown"
+  }
+ ],
+ "de": [
+  {
+   "tag": "accounting-finance-jobs",
+   "label": "Stellen aus Buchhaltung & Finanzwesen"
+  },
+  {
+   "tag": "it-jobs",
+   "label": "IT-Stellen"
+  },
+  {
+   "tag": "sales-jobs",
+   "label": "Vertriebsstellen"
+  },
+  {
+   "tag": "customer-services-jobs",
+   "label": "Kundendienststellen"
+  },
+  {
+   "tag": "engineering-jobs",
+   "label": "Technikerstellen"
+  },
+  {
+   "tag": "hr-jobs",
+   "label": "Stellen aus Personal & Personalbeschaffung"
+  },
+  {
+   "tag": "healthcare-nursing-jobs",
+   "label": "Stellen aus Gesundheitswesen & Pflege"
+  },
+  {
+   "tag": "hospitality-catering-jobs",
+   "label": "Stellen aus Gastronomie & Catering"
+  },
+  {
+   "tag": "pr-advertising-marketing-jobs",
+   "label": "Stellen aus PR, Werbung & Marketing"
+  },
+  {
+   "tag": "logistics-warehouse-jobs",
+   "label": "Stellen aus Logistik & Lagerhaltung"
+  },
+  {
+   "tag": "teaching-jobs",
+   "label": "Lehrberufe"
+  },
+  {
+   "tag": "trade-construction-jobs",
+   "label": "Stellen aus Handel & Bau"
+  },
+  {
+   "tag": "admin-jobs",
+   "label": "Verwaltungsstellen"
+  },
+  {
+   "tag": "legal-jobs",
+   "label": "Juristische Stellen"
+  },
+  {
+   "tag": "creative-design-jobs",
+   "label": "Stellen aus Kreation & Design"
+  },
+  {
+   "tag": "graduate-jobs",
+   "label": "Stellen für Hochschulabsolventen"
+  },
+  {
+   "tag": "retail-jobs",
+   "label": "Stellen aus Einzelhandel"
+  },
+  {
+   "tag": "consultancy-jobs",
+   "label": "Beraterstellen"
+  },
+  {
+   "tag": "manufacturing-jobs",
+   "label": "Stellen aus Fertigung"
+  },
+  {
+   "tag": "scientific-qa-jobs",
+   "label": "Stellen aus Wissenschaft & Qualitätssicherung"
+  },
+  {
+   "tag": "social-work-jobs",
+   "label": "Stellen aus Sozialarbeit"
+  },
+  {
+   "tag": "travel-jobs",
+   "label": "Stellen aus Tourismus"
+  },
+  {
+   "tag": "energy-oil-gas-jobs",
+   "label": "Stellen aus Versorgungsunternehmen"
+  },
+  {
+   "tag": "property-jobs",
+   "label": "Immobilienstellen"
+  },
+  {
+   "tag": "charity-voluntary-jobs",
+   "label": "Gemeinnützige & ehrenamtliche Stellen"
+  },
+  {
+   "tag": "domestic-help-cleaning-jobs",
+   "label": "Stellen aus Haushaltshilfen & Reinigung"
+  },
+  {
+   "tag": "maintenance-jobs",
+   "label": "Stellen aus Wartung"
+  },
+  {
+   "tag": "part-time-jobs",
+   "label": "Teilzeitstellen"
+  },
+  {
+   "tag": "other-general-jobs",
+   "label": "Sonstige/Allgemeine Stellen"
+  },
+  {
+   "tag": "unknown",
+   "label": "Unknown"
+  }
  ]
 }

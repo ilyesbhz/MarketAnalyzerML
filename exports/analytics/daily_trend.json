@@ -496,5 +496,11 @@
   "country": "tn",
   "day": "2026-11-28",
   "new_jobs": 35
+ },
+ {
+  "source": "tanitjobs",
+  "country": "tn",
+  "day": "2026-11-29",
+  "new_jobs": 7
  }
 ]

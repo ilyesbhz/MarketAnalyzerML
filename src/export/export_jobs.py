@@ -45,8 +45,8 @@ SOURCES = {
     "tanitjobs": {"name": "Tanitjobs", "type": "SCRAPING", "country": "Tunisia"},
     "adzuna": {"name": "Adzuna", "type": "API", "country": "International"},
 }
-COUNTRY_NAMES = {"tn": "Tunisia", "fr": "France", "gb": "United Kingdom"}
-HOURS_PER_YEAR = {"gb": 1950}          # everyone else: 1820 (see sql/schema.sql, core.v_job_salary)
+COUNTRY_NAMES = {"tn": "Tunisia", "fr": "France", "gb": "United Kingdom", "ca": "Canada", "de": "Germany"}
+HOURS_PER_YEAR = {"gb": 1950, "ca": 2080, "de": 2080}   # everyone else: 1820 (see sql/schema.sql, core.v_job_salary)
 FACTOR = {"year": 1, "month": 12}
 MAX_SKILLS = 10
 
@@ -55,9 +55,13 @@ MAX_SKILLS = 10
 INTERN_ANY = re.compile(r"\b(interns?|internships?|trainees?|apprentices?|apprenticeships?|"
                         r"work placement|industrial placement|placement student)\b", re.I)
 INTERN_FR = re.compile(r"\b(stages?|stagiaires?|pfe|alternance|alternant|alternante|apprentie?|apprentissage)\b", re.I)
-ENTRY_TITLE = re.compile(r"\b(junior|graduates?|d[ée]butante?s?|jeunes? dipl[ôo]m[ée]e?s?|entry[- ]level)\b", re.I)
+# German: Praktikum/Praktikant (internship), Werkstudent (student job), Ausbildung/Azubi (apprenticeship),
+# Duales Studium (work-study degree)
+INTERN_DE = re.compile(r"\b(praktik\w*|werkstudent\w*|ausbildung\w*|azubis?|auszubildende\w*|duales studium)\b", re.I)
+ENTRY_TITLE = re.compile(r"\b(junior|graduates?|d[ée]butante?s?|jeunes? dipl[ôo]m[ée]e?s?|entry[- ]level|"
+                         r"berufseinsteiger\w*|absolvent\w*)\b", re.I)
 EXPERIENCED_TITLE = re.compile(r"\b(senior|sr\.?|lead|principal|manager|head of|director|directeur|directrice|"
-                               r"confirm[ée]e?|exp[ée]riment[ée]e?|chef de projet)\b", re.I)
+                               r"confirm[ée]e?|exp[ée]riment[ée]e?|chef de projet|\w*leiter(in)?|leitung)\b", re.I)
 
 SQL = """
 SELECT aj.source, f.source_job_id, aj.title, aj.company, aj.country, aj.region, aj.city, aj.sector,
@@ -99,7 +103,8 @@ def job_level(country, title, employment_types, experience_years, seniority):
     types = set(employment_types or [])
     contracts = types - {"Temps plein", "Temps partiel"}
     if (contracts == {"Stage"} or seniority == "intern" or INTERN_ANY.search(title)
-            or (country in ("fr", "tn") and INTERN_FR.search(title))):
+            or (country in ("fr", "tn") and INTERN_FR.search(title))
+            or (country == "de" and INTERN_DE.search(title))):
         return "INTERNSHIP"
     if "SIVP" in types:                      # Tunisian first-job contract for recent graduates
         return "ENTRY"

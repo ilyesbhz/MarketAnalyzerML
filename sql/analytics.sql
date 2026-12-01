@@ -53,7 +53,7 @@ SELECT country, min(source) AS source, count(*) AS jobs, count(*) FILTER (WHERE 
        count(tools) AS jobs_extracted
 FROM analytics.jobs GROUP BY country;
 
--- salary and volume per sector, with a salary INDEX that lets the three countries be compared
+-- salary and volume per sector, with a salary INDEX that lets the countries be compared
 -- without converting currencies: sector median divided by the country's overall median
 CREATE OR REPLACE VIEW analytics.sector_summary AS
 WITH per_sector AS (

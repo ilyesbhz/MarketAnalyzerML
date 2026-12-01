@@ -29,8 +29,28 @@ MAX_CONSECUTIVE_ERRORS = 5  # stop after this many errors in a row
 ADZUNA_RAW_DIR = RAW_DIR / "adzuna"
 ADZUNA_CATEGORIES_JSON = INTERIM_DIR / "adzuna_categories.json"
 ADZUNA_CALLS_LOG = INTERIM_DIR / "adzuna_calls.json"
-ADZUNA_COUNTRIES = ["fr", "gb"]
-ADZUNA_DAILY_BUDGET = 70       # max HTTP calls per day
+# Countries collected every day, in this order (the last one loses calls first if retries use the
+# budget). The UK ('gb') was collected until 30 November 2026; its postings stay in the database.
+ADZUNA_COUNTRIES = ["fr", "ca", "de"]
+# The largest categories of each country, ranked on 29 November 2026: by France's own counts for
+# France, by the average share in France and the UK for Canada and Germany.
+_LARGEST = ["other-general-jobs", "hospitality-catering-jobs", "healthcare-nursing-jobs",
+            "engineering-jobs", "it-jobs", "trade-construction-jobs", "teaching-jobs", "sales-jobs",
+            "logistics-warehouse-jobs", "accounting-finance-jobs", "domestic-help-cleaning-jobs",
+            "hr-jobs", "graduate-jobs", "social-work-jobs", "manufacturing-jobs", "travel-jobs",
+            "consultancy-jobs", "admin-jobs", "retail-jobs", "property-jobs", "maintenance-jobs",
+            "pr-advertising-marketing-jobs", "customer-services-jobs"]
+ADZUNA_CATEGORY_SUBSET = {
+    "fr": ["other-general-jobs", "hospitality-catering-jobs", "healthcare-nursing-jobs",
+           "trade-construction-jobs", "hr-jobs", "graduate-jobs", "accounting-finance-jobs",
+           "logistics-warehouse-jobs", "engineering-jobs", "it-jobs", "manufacturing-jobs", "sales-jobs",
+           "domestic-help-cleaning-jobs", "property-jobs", "consultancy-jobs", "maintenance-jobs",
+           "teaching-jobs", "admin-jobs", "scientific-qa-jobs", "customer-services-jobs",
+           "social-work-jobs", "retail-jobs", "pr-advertising-marketing-jobs", "energy-oil-gas-jobs"],
+    "ca": _LARGEST[:23],
+    "de": _LARGEST[:21],
+}
+ADZUNA_DAILY_BUDGET = 70       # max HTTP calls per day: 24 + 23 + 21 = 68, plus 2 for retries
 ADZUNA_RESULTS_PER_PAGE = 50
 ADZUNA_DELAY = 3               # seconds between calls
 

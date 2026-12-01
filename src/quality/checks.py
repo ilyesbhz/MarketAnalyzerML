@@ -24,7 +24,7 @@ CHECKS = [
      "every sector analysis would silently drop these jobs"),
     ("Source and country consistent", "error",
      "SELECT count(*) FROM core.fact_job WHERE (source_id = 1 AND country <> 'tn') "
-     "OR (source_id = 2 AND country NOT IN ('fr', 'gb'))", "==", 0,
+     "OR (source_id = 2 AND country NOT IN ('fr', 'gb', 'ca', 'de'))", "==", 0,
      "a wrong country would mix currencies and markets"),
     ("Posting date in the future", "error",
      "SELECT count(*) FROM core.fact_job WHERE date_posted > current_date + 1", "==", 0,
