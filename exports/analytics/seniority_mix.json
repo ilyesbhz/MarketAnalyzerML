@@ -3,15 +3,15 @@
   "country": "tn",
   "sector": "Administration & Management",
   "seniority": "unspecified",
-  "jobs": 778,
-  "pct": 89.4
+  "jobs": 783,
+  "pct": 90
  },
  {
   "country": "tn",
   "sector": "Administration & Management",
   "seniority": "junior",
-  "jobs": 51,
-  "pct": 5.9
+  "jobs": 46,
+  "pct": 5.3
  },
  {
   "country": "tn",
@@ -38,15 +38,15 @@
   "country": "tn",
   "sector": "Agriculture & Agri-food",
   "seniority": "unspecified",
-  "jobs": 306,
-  "pct": 86
+  "jobs": 308,
+  "pct": 86.5
  },
  {
   "country": "tn",
   "sector": "Agriculture & Agri-food",
   "seniority": "junior",
-  "jobs": 27,
-  "pct": 7.6
+  "jobs": 24,
+  "pct": 6.7
  },
  {
   "country": "tn",
@@ -59,22 +59,22 @@
   "country": "tn",
   "sector": "Agriculture & Agri-food",
   "seniority": "senior",
-  "jobs": 10,
-  "pct": 2.8
+  "jobs": 11,
+  "pct": 3.1
  },
  {
   "country": "tn",
   "sector": "Construction & Property",
   "seniority": "unspecified",
-  "jobs": 375,
-  "pct": 82.4
+  "jobs": 381,
+  "pct": 83.7
  },
  {
   "country": "tn",
   "sector": "Construction & Property",
   "seniority": "junior",
-  "jobs": 44,
-  "pct": 9.7
+  "jobs": 38,
+  "pct": 8.4
  },
  {
   "country": "tn",
@@ -171,15 +171,15 @@
   "country": "tn",
   "sector": "Customer Service",
   "seniority": "unspecified",
-  "jobs": 429,
-  "pct": 89.2
+  "jobs": 441,
+  "pct": 91.7
  },
  {
   "country": "tn",
   "sector": "Customer Service",
   "seniority": "junior",
-  "jobs": 40,
-  "pct": 8.3
+  "jobs": 26,
+  "pct": 5.4
  },
  {
   "country": "tn",
@@ -192,8 +192,8 @@
   "country": "tn",
   "sector": "Customer Service",
   "seniority": "senior",
-  "jobs": 3,
-  "pct": 0.6
+  "jobs": 5,
+  "pct": 1
  },
  {
   "country": "tn",
@@ -255,8 +255,8 @@
   "country": "tn",
   "sector": "Engineering",
   "seniority": "unspecified",
-  "jobs": 366,
-  "pct": 78.4
+  "jobs": 367,
+  "pct": 78.6
  },
  {
   "country": "tn",
@@ -269,8 +269,8 @@
   "country": "tn",
   "sector": "Engineering",
   "seniority": "junior",
-  "jobs": 35,
-  "pct": 7.5
+  "jobs": 34,
+  "pct": 7.3
  },
  {
   "country": "tn",
@@ -290,29 +290,29 @@
   "country": "tn",
   "sector": "Finance & Accounting",
   "seniority": "unspecified",
-  "jobs": 405,
-  "pct": 70.3
+  "jobs": 408,
+  "pct": 70.8
  },
  {
   "country": "tn",
   "sector": "Finance & Accounting",
   "seniority": "junior",
-  "jobs": 86,
-  "pct": 14.9
+  "jobs": 82,
+  "pct": 14.2
  },
  {
   "country": "tn",
   "sector": "Finance & Accounting",
   "seniority": "mid",
-  "jobs": 47,
-  "pct": 8.2
+  "jobs": 46,
+  "pct": 8
  },
  {
   "country": "tn",
   "sector": "Finance & Accounting",
   "seniority": "senior",
-  "jobs": 36,
-  "pct": 6.3
+  "jobs": 38,
+  "pct": 6.6
  },
  {
   "country": "tn",
@@ -325,15 +325,15 @@
   "country": "tn",
   "sector": "Healthcare & Pharma",
   "seniority": "unspecified",
-  "jobs": 210,
-  "pct": 86.8
+  "jobs": 215,
+  "pct": 88.8
  },
  {
   "country": "tn",
   "sector": "Healthcare & Pharma",
   "seniority": "junior",
-  "jobs": 24,
-  "pct": 9.9
+  "jobs": 19,
+  "pct": 7.9
  },
  {
   "country": "tn",
@@ -360,15 +360,15 @@
   "country": "tn",
   "sector": "Hospitality, Tourism & Personal Services",
   "seniority": "junior",
-  "jobs": 17,
-  "pct": 6
+  "jobs": 16,
+  "pct": 5.7
  },
  {
   "country": "tn",
   "sector": "Hospitality, Tourism & Personal Services",
   "seniority": "mid",
-  "jobs": 5,
-  "pct": 1.8
+  "jobs": 6,
+  "pct": 2.1
  },
  {
   "country": "tn",
@@ -423,15 +423,15 @@
   "country": "tn",
   "sector": "Industry & Manufacturing",
   "seniority": "unspecified",
-  "jobs": 1116,
-  "pct": 88.2
+  "jobs": 1120,
+  "pct": 88.5
  },
  {
   "country": "tn",
   "sector": "Industry & Manufacturing",
   "seniority": "junior",
-  "jobs": 71,
-  "pct": 5.6
+  "jobs": 66,
+  "pct": 5.2
  },
  {
   "country": "tn",
@@ -444,7 +444,7 @@
   "country": "tn",
   "sector": "Industry & Manufacturing",
   "seniority": "mid",
-  "jobs": 35,
+  "jobs": 36,
   "pct": 2.8
  },
  {
@@ -465,15 +465,15 @@
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "seniority": "senior",
-  "jobs": 58,
-  "pct": 13
+  "jobs": 59,
+  "pct": 13.3
  },
  {
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "seniority": "junior",
-  "jobs": 45,
-  "pct": 10.1
+  "jobs": 43,
+  "pct": 9.7
  },
  {
   "country": "tn",
@@ -486,8 +486,8 @@
   "country": "tn",
   "sector": "IT, Data & Telecom",
   "seniority": "mid",
-  "jobs": 19,
-  "pct": 4.3
+  "jobs": 20,
+  "pct": 4.5
  },
  {
   "country": "tn",
@@ -514,22 +514,22 @@
   "country": "tn",
   "sector": "Logistics, Transport & Supply Chain",
   "seniority": "unspecified",
-  "jobs": 400,
-  "pct": 89.1
+  "jobs": 403,
+  "pct": 89.8
  },
  {
   "country": "tn",
   "sector": "Logistics, Transport & Supply Chain",
   "seniority": "junior",
-  "jobs": 30,
-  "pct": 6.7
+  "jobs": 26,
+  "pct": 5.8
  },
  {
   "country": "tn",
   "sector": "Logistics, Transport & Supply Chain",
   "seniority": "mid",
-  "jobs": 10,
-  "pct": 2.2
+  "jobs": 11,
+  "pct": 2.4
  },
  {
   "country": "tn",
@@ -626,15 +626,15 @@
   "country": "tn",
   "sector": "Sales & Retail",
   "seniority": "unspecified",
-  "jobs": 976,
-  "pct": 87.5
+  "jobs": 981,
+  "pct": 88
  },
  {
   "country": "tn",
   "sector": "Sales & Retail",
   "seniority": "junior",
-  "jobs": 74,
-  "pct": 6.6
+  "jobs": 69,
+  "pct": 6.2
  },
  {
   "country": "tn",

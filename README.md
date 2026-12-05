@@ -102,8 +102,16 @@ postings, all from a false senior to unspecified; development score unchanged (0
 0.880 -> 0.873 (the one posting lost had no level in its text and was matched only through the
 company's age). The Tanitjobs information-box experience field was tested as extra evidence on the
 development postings and rejected: filled on 79% of postings, agrees with the text 68-81% of the
-time, and lowers development accuracy to 0.37-0.64. A targeted test set of 120 postings that mention a
-level or years is ready to label (`python -m src.evaluation.make_level_sample`, then `--score`).
+time, and lowers development accuracy to 0.37-0.64.
+
+**Targeted seniority test set** (`python -m src.evaluation.make_level_sample --score`): 120 postings
+whose text mentions a level or years, labeled with a stricter Legend (what is NOT evidence is listed).
+Held-out score of the rules: 0.900 (junior recall 26/26, mid 15/17, senior 9/12). A second fix was
+then made from its errors ("beginners welcome" phrasings no longer junior, more senior wordings,
+"premiere experience" no longer cancels "minimum 3 ans"): 0.958 on this set (not held out), 65 of
+8,155 postings changed, development unchanged (0.886), fresh test 0.873 -> 0.867 (the posting lost
+says "debutant ou avec experience", unspecified by the Legend, labeled junior). Open choice:
+"premiere experience" still counts as junior when no years are asked.
 
 ## Salary bracket model
 

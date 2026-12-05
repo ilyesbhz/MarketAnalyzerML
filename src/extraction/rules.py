@@ -83,13 +83,26 @@ INTERN_TITLE = re.compile(r"\b(stage|stagiaire|pfe|alternance|alternant|internsh
 INTERN_TEXT = re.compile(r"\b(pfe|stage de fin d'etudes?)\b")
 NOT_INTERN = re.compile(r"hors (stage|pfe|alternance)|sans (stage|alternance)")
 SENIOR_TITLE = re.compile(r"\bsenior\b")
-SENIOR_TEXT = re.compile(r"\b(profil|niveau|poste|role|level|profile)\s+(de\s+)?senior\b|\bsenior\s+(level|profile|profil|niveau)\b")
+SENIOR_TEXT = re.compile(r"\b(profil|niveau|poste|role|level|profile)\s+(de\s+)?senior\b|\bsenior\s+(level|profile|profil|niveau)\b|"
+                         r"\bprofil\s+(?:\w+\s+){1,2}senior\b|"                    # "profil operationnel senior"
+                         r"(?:recherch\w*|recrut\w*)\s+(?:un|une|des)\s+(?:\S+\s+){1,4}seniors?\b")  # "recherche un directeur d'usine senior"
 JUNIOR = re.compile(r"\b(debutant[es]*|jeunes? diplome[es]*|junior|sans experience|entry[- ]level|"
-                    r"nouveaux? diplome[es]*|premiere experience|first experience|recently graduated|"
+                    r"nouveaux? diplome[es]*|recently graduated|"
                     r"young graduate|fresh graduate|fraichement diplome[es]*)\b")
-# "beginners welcome / accepted" opens the door to beginners but does not describe a junior post
-BEGINNERS_OK = re.compile(r"debutant[es]*\s+(?:\w+\s+){0,2}(?:accepte|bienvenu|encourage|welcome)\w*|"
-                          r"(?:accepte|ouvert|ouverte|accueill)\w*\s+(?:aux?\s+)?(?:les\s+)?debutant\w*")
+# "une premiere experience" is weak: it counts as junior only when no number of years is asked
+JUNIOR_WEAK = re.compile(r"\b(premiere experience|first experience)\b")
+# "beginners welcome / accepted / considered" opens the door to beginners but does not describe a junior post
+BEGINNERS_OK = re.compile(r"(?:debutant\w*|jeunes? diplome\w*)[\s()es]*(?:\w+\s+){0,3}"
+                          r"(?:accepte|bienvenu|encourage|welcome|etudie|considere)\w*|"
+                          r"(?:accepte|ouvert|ouverte|accueill)\w*\s+(?:aux?\s+)?(?:les\s+)?(?:debutant|jeunes? diplome)\w*")
+# "on ne recrute pas les debutants": a refused beginner is not a junior post
+NO_BEGINNERS = re.compile(r"\b(?:ne|n')\s*(?:\w+\s+){0,2}pas\s+(?:de\s+|les\s+|des\s+)?debutant\w*|\bpas de debutant\w*")
+# beginners AND experienced profiles both invited: no single level
+BOTH_LEVELS = re.compile(r"debutant\w*\s+(?:\w+\s+){0,2}(?:ou|et)\s+(?:\w+\s+){0,3}(?:experimente|confirme|experience)\w*|"
+                         # experienced CANDIDATES ("pour les profils experimentes"), not mentors ("accompagne par des
+                         # profils experimentes")
+                         r"\b(?:pour les|aux|recrut\w*|recherch\w*|accept\w*)\s+(?:des\s+|les\s+)?"
+                         r"(?:profils?|candidats?|candidatures?)\s+(?:\w+\s+)?(?:experimente|confirme)\w*")
 # years of experience: "3 ans", "2 a 5 ans", "2-5 years", "entre 0 et 3 ans", "up to 2 years", "plus de 5 ans"
 YEARS_RANGE = re.compile(r"(\d{1,2})\s*(?:-|to|a)\s*(\d{1,2})\s*\+?\s*(?:ans?|annees?|years?)\b|"
                          r"entre\s+(\d{1,2})\s+et\s+(\d{1,2})\s*(?:ans?|annees?|years?)\b")
@@ -145,9 +158,11 @@ def rule_seniority(title, description):
     if INTERN_TEXT.search(d) and not NOT_INTERN.search(d):
         return "intern"
     senior_word = bool(SENIOR_TITLE.search(t) or SENIOR_TEXT.search(d))
-    junior_word = bool(JUNIOR.search(t + "\n" + BEGINNERS_OK.sub("", d)))
     years = years_of_experience(t + "\n" + d)
-    if junior_word and (senior_word or (years is not None and years >= 2)):
+    without_open_doors = NO_BEGINNERS.sub("", BEGINNERS_OK.sub("", t + "\n" + d))
+    junior_word = bool(JUNIOR.search(without_open_doors)
+                       or (years is None and JUNIOR_WEAK.search(without_open_doors)))
+    if junior_word and (senior_word or (years is not None and years >= 2) or BOTH_LEVELS.search(t + "\n" + d)):
         return "unspecified"            # the posting asks for both beginners and experienced people
     if senior_word:
         return "senior"
