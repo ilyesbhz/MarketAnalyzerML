@@ -96,7 +96,10 @@ YEARS_RANGE = re.compile(r"(\d{1,2})\s*(?:-|to|a)\s*(\d{1,2})\s*\+?\s*(?:ans?|an
 YEARS_UPTO = re.compile(r"(?:jusqu'?a|up to|maximum|max\.?)\s*(\d{1,2})\s*(?:ans?|annees?|years?)\b")
 YEARS_ONE = re.compile(r"(\d{1,2})\s*\+?\s*(?:ans?|annees?|years?)\b")
 EXP_CONTEXT = re.compile(r"exp|minimum|au moins|at least|\bmin\b|plus de|more than|profil|candidat")
-NOT_EXPERIENCE = re.compile(r"existence|depuis|fonde|cree[e]? en|sur le marche|d'histoire|d'age|garantie|contrat")
+MAX_YEARS = 20
+# a person's age ("agee de 25 ans minimum", "aged 18 or over") is not experience either
+NOT_EXPERIENCE = re.compile(r"existence|depuis|fonde|cree[e]? en|sur le marche|d'histoire|d'age|garantie|contrat|"
+                            r"\bage[e]?s?\s+(?:de|d'au moins|entre|minimum|of)\b|\baged\b")
 MANAGER_TITLE = re.compile(r"\b(responsables?|chefs?|directeurs?|directrices?|managers?|leads?|superviseu[rs]es?|"
                            r"head of|head|gerant[es]*)\b")
 # job names that contain a management word but are not management
@@ -111,13 +114,15 @@ def is_managerial(title):
 
 def years_of_experience(text):
     """Lowest number of years the posting asks for (None if none is stated).
-    A range gives its lower bound; 'up to N years' means beginners are fine (0)."""
+    A range gives its lower bound; 'up to N years' means beginners are fine (0).
+    MAX_YEARS or more is a company's age ("plus de 40 ans de savoir-faire", "56 years of experience
+    serving 22 countries"), not a requirement: Tanitjobs' own highest choice is "plus 10 ans"."""
     for m in YEARS_UPTO.finditer(text):
         return 0
     found = []
     for m in YEARS_RANGE.finditer(text):
         ctx = text[max(0, m.start() - 45): m.end() + 45]
-        if NOT_EXPERIENCE.search(ctx) or not EXP_CONTEXT.search(ctx):
+        if NOT_EXPERIENCE.search(ctx) or not EXP_CONTEXT.search(ctx) or int(m.group(1) or m.group(3)) >= MAX_YEARS:
             continue
         found.append(int(m.group(1) or m.group(3)))
     if found:
@@ -125,7 +130,8 @@ def years_of_experience(text):
     for m in YEARS_ONE.finditer(text):
         ctx = text[max(0, m.start() - 45): m.end() + 45]
         before = text[max(0, m.start() - 14): m.start()]          # "junior a 3 ans": 3 is the TOP of a junior range
-        if NOT_EXPERIENCE.search(ctx) or not EXP_CONTEXT.search(ctx) or re.search(r"junior|debutant", before):
+        if (NOT_EXPERIENCE.search(ctx) or not EXP_CONTEXT.search(ctx) or re.search(r"junior|debutant", before)
+                or int(m.group(1)) >= MAX_YEARS):
             continue
         return int(m.group(1))
     return None

@@ -6,8 +6,8 @@
     "test": {
       "jobs": 150,
       "rules": {
-        "accuracy": 0.88,
-        "macro_f1": 0.6948213908264638
+        "accuracy": 0.8733333333333333,
+        "macro_f1": 0.687369940001519
       },
       "trained_model": {
         "accuracy": 0.7933333333333333,

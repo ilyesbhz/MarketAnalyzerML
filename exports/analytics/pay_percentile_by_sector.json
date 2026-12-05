@@ -1,63 +1,71 @@
 [
  {
+  "sector": "Human Resources",
+  "tn": 77,
+  "fr": 46.5,
+  "gb": 57,
+  "ca": 59.2,
+  "de": 66.3
+ },
+ {
   "sector": "Customer Service",
-  "tn": 70.5,
-  "fr": 29.3,
+  "tn": 70.6,
+  "fr": 30.6,
   "gb": 33.8,
-  "ca": null,
+  "ca": 42.4,
   "de": null
  },
  {
   "sector": "Engineering",
-  "tn": 53.9,
-  "fr": 62,
+  "tn": 53.5,
+  "fr": 61,
   "gb": 66.6,
-  "ca": null,
-  "de": null
- },
- {
-  "sector": "IT, Data & Telecom",
-  "tn": 53.6,
-  "fr": 77.6,
-  "gb": 80.4,
-  "ca": null,
+  "ca": 75.8,
   "de": null
  },
  {
   "sector": "Industry & Manufacturing",
-  "tn": 52.3,
-  "fr": 34.4,
+  "tn": 52.6,
+  "fr": 35.3,
   "gb": 43.4,
-  "ca": null,
+  "ca": 42.8,
   "de": null
  },
  {
+  "sector": "IT, Data & Telecom",
+  "tn": 51.9,
+  "fr": 77.4,
+  "gb": 80.4,
+  "ca": 90,
+  "de": null
+ },
+ {
+  "sector": "Hospitality, Tourism & Personal Services",
+  "tn": 50.7,
+  "fr": 39.7,
+  "gb": 29.4,
+  "ca": 28,
+  "de": 21.4
+ },
+ {
   "sector": "Finance & Accounting",
-  "tn": 49.8,
-  "fr": 62.4,
+  "tn": 49.9,
+  "fr": 62.8,
   "gb": 64.6,
   "ca": null,
   "de": null
  },
  {
-  "sector": "Hospitality, Tourism & Personal Services",
-  "tn": 49.7,
-  "fr": 39.1,
-  "gb": 29.4,
-  "ca": 19.8,
-  "de": null
- },
- {
   "sector": "Construction & Property",
-  "tn": 49.4,
-  "fr": 50.3,
+  "tn": 48.6,
+  "fr": 49.8,
   "gb": 65.3,
-  "ca": 63.1,
+  "ca": 67.2,
   "de": null
  },
  {
   "sector": "Agriculture & Agri-food",
-  "tn": 46.4,
+  "tn": 48.2,
   "fr": null,
   "gb": null,
   "ca": null,
@@ -65,112 +73,104 @@
  },
  {
   "sector": "Marketing & Communication",
-  "tn": 46.2,
-  "fr": 60.6,
+  "tn": 46.6,
+  "fr": 60.4,
   "gb": 59.4,
   "ca": null,
   "de": null
  },
  {
-  "sector": "Education & Training",
-  "tn": 46,
-  "fr": 57,
-  "gb": 46.9,
-  "ca": 53.6,
+  "sector": "Logistics, Transport & Supply Chain",
+  "tn": 46.4,
+  "fr": 36.4,
+  "gb": 43.3,
+  "ca": 44,
   "de": null
  },
  {
-  "sector": "Logistics, Transport & Supply Chain",
-  "tn": 45.9,
-  "fr": 34.9,
-  "gb": 43.3,
-  "ca": 39.5,
+  "sector": "Education & Training",
+  "tn": 45.8,
+  "fr": 57.3,
+  "gb": 46.9,
+  "ca": 54.7,
   "de": null
  },
  {
   "sector": "Science, Research & Quality",
-  "tn": 44.8,
-  "fr": 52.2,
+  "tn": 44.7,
+  "fr": 51.7,
   "gb": 61,
   "ca": null,
   "de": null
  },
  {
   "sector": "Creative & Design",
-  "tn": 43.9,
-  "fr": 52.2,
+  "tn": 44.3,
+  "fr": 52.6,
   "gb": 59.6,
   "ca": null,
   "de": null
  },
  {
-  "sector": "Consulting & Strategy",
-  "tn": 43.6,
-  "fr": 66,
-  "gb": 64.9,
-  "ca": 72.3,
-  "de": null
- },
- {
   "sector": "Sales & Retail",
-  "tn": 43.3,
-  "fr": 52.4,
+  "tn": 43,
+  "fr": 51.3,
   "gb": 48.3,
-  "ca": 62,
+  "ca": 44.9,
   "de": null
  },
  {
   "sector": "Healthcare & Pharma",
-  "tn": 42.9,
-  "fr": 45.8,
+  "tn": 42.4,
+  "fr": 46.1,
   "gb": 53.8,
-  "ca": 53.4,
+  "ca": 61.4,
   "de": null
  },
  {
+  "sector": "Consulting & Strategy",
+  "tn": 41.6,
+  "fr": 66.7,
+  "gb": 64.9,
+  "ca": 78.8,
+  "de": 68.2
+ },
+ {
   "sector": "Administration & Management",
-  "tn": 41.7,
-  "fr": 54.9,
+  "tn": 41.4,
+  "fr": 57.3,
   "gb": 37.4,
-  "ca": 35.8,
+  "ca": 45,
   "de": null
  },
  {
   "sector": "Maintenance & Technical Trades",
   "tn": null,
-  "fr": 45.9,
+  "fr": 46.5,
   "gb": 48.6,
-  "ca": 39.8,
+  "ca": 50,
+  "de": 39.3
+ },
+ {
+  "sector": "Other / General",
+  "tn": null,
+  "fr": 41.8,
+  "gb": 35,
+  "ca": 51.6,
   "de": null
  },
  {
   "sector": "Legal",
   "tn": null,
-  "fr": 69.6,
+  "fr": 70.1,
   "gb": 71.5,
   "ca": null,
   "de": null
  },
  {
-  "sector": "Other / General",
-  "tn": null,
-  "fr": 42.5,
-  "gb": 35,
-  "ca": 54.5,
-  "de": null
- },
- {
-  "sector": "Human Resources",
-  "tn": null,
-  "fr": 48,
-  "gb": 57,
-  "ca": 63.1,
-  "de": 72.2
- },
- {
   "sector": "Energy & Environment",
   "tn": null,
-  "fr": 60.5,
+  "fr": 59.9,
   "gb": 61.6,
   "ca": null,
   "de": null
@@ -178,9 +178,9 @@
  {
   "sector": "Social & Public Services",
   "tn": null,
-  "fr": 46.8,
+  "fr": 44.5,
   "gb": 44.3,
-  "ca": 44.3,
-  "de": null
+  "ca": 44.8,
+  "de": 33.9
  }
 ]

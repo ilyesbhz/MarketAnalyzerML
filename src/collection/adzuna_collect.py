@@ -27,7 +27,7 @@ def load_categories():
         unknown = set(subset) - set(cats.get(c, []))
         if unknown:
             raise SystemExit(f"ADZUNA_CATEGORY_SUBSET[{c!r}] has unknown tags: {sorted(unknown)}")
-        cats[c] = [t for t in cats[c] if t in subset]
+        cats[c] = list(subset)                   # largest first: a short budget drops the smallest
     return cats
 
 

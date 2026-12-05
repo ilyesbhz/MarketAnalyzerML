@@ -96,6 +96,15 @@ The tools dictionary was then extended with names the LLM found (5 of them in th
 from the whole database): the fresh-set tools F1 became 0.83, no longer held out; 0.79 stays the
 fair score.
 
+**Seniority after the test (5 December 2026).** A company's or a person's age is no longer read as
+experience (20 years or more is ignored: "plus de 40 ans de savoir-faire"). It changed 40 of 8,155
+postings, all from a false senior to unspecified; development score unchanged (0.886); fresh test
+0.880 -> 0.873 (the one posting lost had no level in its text and was matched only through the
+company's age). The Tanitjobs information-box experience field was tested as extra evidence on the
+development postings and rejected: filled on 79% of postings, agrees with the text 68-81% of the
+time, and lowers development accuracy to 0.37-0.64. A targeted test set of 120 postings that mention a
+level or years is ready to label (`python -m src.evaluation.make_level_sample`, then `--score`).
+
 ## Salary bracket model
 
 Tanitjobs gives salaries only as brackets (TND / month), and about 20% of postings state
@@ -163,13 +172,25 @@ alone) but it cannot beat the rules it learns from: the postings where the rules
 labeled 'unspecified' in its training data. As a fallback it changed 3 answers, all wrongly
 (a level guessed from the type of job). The rules stay the method used.
 
-**Learning curves.** Salary model, company-grouped cross-validation with 10% to 100% of the training
-companies: exact accuracy flattens after about 600 postings (0.616 at 50%, 0.619 at 100%), within
-one bracket still rises slowly (0.935 to 0.945), and the final model beats the previous logistic
-regression at every size. Training accuracy stays far above validation (0.85 against 0.62): the
-limit is mostly what postings say about pay, not the amount of data. Seniority: a model on hand
-labels stays at the majority-class level up to 236 labels; on the rules' labels it improves up to
-about 4,000 postings (macro F1 0.23 to 0.57), then levels off below the rules.
+**Learning curves and validation curve** (accuracy and log loss, on training and validation
+postings; run of 2 December 2026, 1,646 salary postings). Salary model, company-grouped
+cross-validation with 10% to 100% of the training companies:
+
+| Final model | 10% of companies | 50% | 100% |
+|---|---|---|---|
+| Validation accuracy | 0.590 | 0.617 | 0.628 |
+| Training / validation log loss | 0.39 / 1.04 | 0.44 / 0.91 | 0.47 / 0.88 |
+
+It overfits moderately, and the gap narrows with more data while the validation loss is still
+falling slowly. The previous logistic regression overfits much more (training loss 0.24,
+validation 0.96). Validation curve over C: underfitting at C = 0.01 (losses 0.93 / 0.98),
+overfitting from C = 10 (training accuracy 1.00, validation loss 1.07 to 1.42), lowest validation
+loss at C = 0.3 (0.879), practically equal to the C = 0.5 used (0.883, best validation accuracy).
+Seniority: a model on hand labels stays at the majority-class level up to 236 labels; on the
+rules' labels it improves with more postings (macro F1 0.22 to 0.64 with 5,892). Its overfitting
+gap (training vs held-out rule labels) shrinks from 0.37 to 0.14, but the gap between held-out rule
+labels and hand labels stays at about 0.23: more rule-labeled data makes a better copy of the rules,
+not a better model than them. `python -m src.models.learning_curves --plot-only` redraws the figures.
 
 **What drives the salary model.** Shuffling a group of features on held-out postings costs exact
 accuracy: experience asked 7.5 points, contract types 7.2 (SIVP and internships lower the bracket,

@@ -22,7 +22,7 @@ TOOL_WORDS = re.compile(
 
 def existing_ids():
     ids = set(load_gold("gold")[0].job_id)
-    for prefix in ("test", "fresh"):
+    for prefix in ("test", "fresh", "level"):
         try:
             ids.update(load_gold(prefix)[0].job_id)
         except SystemExit:

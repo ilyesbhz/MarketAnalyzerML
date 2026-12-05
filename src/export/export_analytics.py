@@ -55,7 +55,8 @@ CAVEATS = [
     "Adzuna sector sizes depend on our sampling (the newest 50 postings per category and day): compare sectors "
     "on pay, not on number of jobs. France, Canada and Germany are sampled in their 24, 23 and 21 largest "
     "categories. UK postings were collected until 30 November 2026 and are no longer updated.",
-    "German postings rarely state a salary (about 1 in 40), so German salary figures rest on few postings.",
+    "German postings rarely state a salary (about 1 in 15, against 1 in 3 in Canada), so German salary "
+    "figures rest on fewer postings.",
     "Estimated salary brackets (Tunisia only) come from a model trained on the postings that state a bracket. "
     "In company-grouped cross-validation it picks the right bracket about 62% of the time and is at most one bracket off about 94% of the time. "
     "Estimates are kept apart from stated salaries and are never used in medians or pay percentiles.",

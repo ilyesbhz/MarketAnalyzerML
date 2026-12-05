@@ -32,14 +32,11 @@ ADZUNA_CALLS_LOG = INTERIM_DIR / "adzuna_calls.json"
 # Countries collected every day, in this order (the last one loses calls first if retries use the
 # budget). The UK ('gb') was collected until 30 November 2026; its postings stay in the database.
 ADZUNA_COUNTRIES = ["fr", "ca", "de"]
-# The largest categories of each country, ranked on 29 November 2026: by France's own counts for
-# France, by the average share in France and the UK for Canada and Germany.
-_LARGEST = ["other-general-jobs", "hospitality-catering-jobs", "healthcare-nursing-jobs",
-            "engineering-jobs", "it-jobs", "trade-construction-jobs", "teaching-jobs", "sales-jobs",
-            "logistics-warehouse-jobs", "accounting-finance-jobs", "domestic-help-cleaning-jobs",
-            "hr-jobs", "graduate-jobs", "social-work-jobs", "manufacturing-jobs", "travel-jobs",
-            "consultancy-jobs", "admin-jobs", "retail-jobs", "property-jobs", "maintenance-jobs",
-            "pr-advertising-marketing-jobs", "customer-services-jobs"]
+# Each country's largest categories by their own number of postings, largest first (collected in
+# this order, so a short budget drops the smallest). France ranked on 29 November 2026; Canada and
+# Germany on 4-5 December 2026 from their first days of collection plus a one-off measure of 6
+# dropped categories, which replaced the smallest ones (Canada: graduate, property, other/general;
+# Germany: maintenance, travel).
 ADZUNA_CATEGORY_SUBSET = {
     "fr": ["other-general-jobs", "hospitality-catering-jobs", "healthcare-nursing-jobs",
            "trade-construction-jobs", "hr-jobs", "graduate-jobs", "accounting-finance-jobs",
@@ -47,8 +44,18 @@ ADZUNA_CATEGORY_SUBSET = {
            "domestic-help-cleaning-jobs", "property-jobs", "consultancy-jobs", "maintenance-jobs",
            "teaching-jobs", "admin-jobs", "scientific-qa-jobs", "customer-services-jobs",
            "social-work-jobs", "retail-jobs", "pr-advertising-marketing-jobs", "energy-oil-gas-jobs"],
-    "ca": _LARGEST[:23],
-    "de": _LARGEST[:21],
+    "ca": ["accounting-finance-jobs", "engineering-jobs", "trade-construction-jobs", "travel-jobs", "it-jobs",
+           "healthcare-nursing-jobs", "sales-jobs", "hospitality-catering-jobs", "part-time-jobs",
+           "retail-jobs", "logistics-warehouse-jobs", "pr-advertising-marketing-jobs", "admin-jobs",
+           "teaching-jobs", "customer-services-jobs", "manufacturing-jobs", "domestic-help-cleaning-jobs",
+           "social-work-jobs", "hr-jobs", "legal-jobs", "scientific-qa-jobs", "maintenance-jobs",
+           "consultancy-jobs"],
+    "de": ["other-general-jobs", "sales-jobs", "healthcare-nursing-jobs", "manufacturing-jobs",
+           "logistics-warehouse-jobs", "it-jobs", "graduate-jobs", "engineering-jobs",
+           "hospitality-catering-jobs", "teaching-jobs", "consultancy-jobs", "accounting-finance-jobs",
+           "pr-advertising-marketing-jobs", "hr-jobs", "retail-jobs", "trade-construction-jobs",
+           "customer-services-jobs", "admin-jobs", "domestic-help-cleaning-jobs", "property-jobs",
+           "social-work-jobs"],
 }
 ADZUNA_DAILY_BUDGET = 70       # max HTTP calls per day: 24 + 23 + 21 = 68, plus 2 for retries
 ADZUNA_RESULTS_PER_PAGE = 50
