@@ -12,6 +12,7 @@ import json
 import statistics
 
 import re
+import time
 
 import pandas as pd
 import requests
@@ -142,9 +143,22 @@ def extract_job(title, description, **kw):
     return out, stats, failed
 
 
+def extract_with_retry(title, description, model, tries=3):
+    """Ollama sometimes answers one call with a 500 error and recovers after a pause."""
+    for attempt in range(1, tries + 1):
+        try:
+            return extract_job(title, description, model=model)
+        except (requests.HTTPError, requests.Timeout) as e:
+            if attempt == tries:
+                raise
+            print(f"  Ollama error ({type(e).__name__}), retrying in {15 * attempt} s ({attempt}/{tries})...")
+            time.sleep(15 * attempt)
+
+
 def run_gold(limit=None, prefix="gold", model=None):
     """Run the LLM on a labeled sample. Another model than the default writes its own file
-    (<prefix>_predictions_<model>.csv), so models can be compared on the same jobs."""
+    (<prefix>_predictions_<model>.csv), so models can be compared on the same jobs.
+    Progress is saved every 25 jobs; a run that stopped resumes where it left off."""
     model = model or config.OLLAMA_MODEL
     gold, src = load_gold(prefix)
     jobs = pd.read_csv(config.JOBS_CLEAN_CSV, dtype={"job_id": str},
@@ -152,11 +166,21 @@ def run_gold(limit=None, prefix="gold", model=None):
     df = gold[["job_id"]].merge(jobs, on="job_id", how="left")
     if limit:
         df = df.head(limit)
-    print(f"Set: {prefix} | model: {model} | jobs: {len(df)} | labels: {src}\n")
+    config.EXTRACTED_DIR.mkdir(parents=True, exist_ok=True)
+    out = predictions_path(prefix)
+    if model != config.OLLAMA_MODEL:
+        out = out.with_name(f"{out.stem}_{re.sub(r'[^A-Za-z0-9.]+', '-', model)}.csv")
+    partial = out.with_suffix(".partial.csv")
+    rows = pd.read_csv(partial, dtype=str).to_dict("records") if partial.exists() else []
+    done = {r["job_id"] for r in rows}
+    print(f"Set: {prefix} | model: {model} | jobs: {len(df)} | labels: {src}"
+          + (f" | resuming: {len(done)} already done" if done else "") + "\n")
 
-    rows, secs = [], []
+    secs = []
     for i, r in enumerate(df.itertuples(), 1):
-        result, st, failed = extract_job(r.title, r.description, model=model)
+        if r.job_id in done:
+            continue
+        result, st, failed = extract_with_retry(r.title, r.description, model)
         secs.append(st["seconds"])
         tps = f"{st['tokens_per_s']:.0f} tok/s" if st["tokens_per_s"] else "?"
         print(f"[{i}/{len(df)}] {st['seconds']:5.1f}s | {result['seniority']:<11} (llm {result['seniority_llm']}, rules {result['seniority_rules']}) | "
@@ -170,19 +194,19 @@ def run_gold(limit=None, prefix="gold", model=None):
                      "remote_pred": result["remote"], "parse_failed": failed,
                      "seconds": round(st["seconds"], 2), "prompt_tokens": st["prompt_tokens"],
                      "output_tokens": st["output_tokens"], "model": model})
+        if len(rows) % 25 == 0:
+            pd.DataFrame(rows).to_csv(partial, index=False, encoding="utf-8-sig")
 
-    config.EXTRACTED_DIR.mkdir(parents=True, exist_ok=True)
-    out = predictions_path(prefix)
-    if model != config.OLLAMA_MODEL:
-        out = out.with_name(f"{out.stem}_{re.sub(r'[^A-Za-z0-9.]+', '-', model)}.csv")
     pd.DataFrame(rows).to_csv(out, index=False, encoding="utf-8-sig")
-    steady = secs[1:] or secs           # the first call also loads the model
-    avg = statistics.mean(steady)
+    partial.unlink(missing_ok=True)
     print(f"\nSaved {len(rows)} predictions to {out}")
-    print(f"First call (includes model loading): {secs[0]:.1f}s")
-    print(f"Average per job afterwards: {avg:.1f}s (median {statistics.median(steady):.1f}s)")
-    print(f"Estimated time for {FULL_RUN_JOBS} jobs: {avg * FULL_RUN_JOBS / 3600:.1f} hours")
-    print(f"Parse failures: {sum(r['parse_failed'] for r in rows)}")
+    if secs:
+        steady = secs[1:] or secs           # the first call also loads the model
+        avg = statistics.mean(steady)
+        print(f"First call (includes model loading): {secs[0]:.1f}s")
+        print(f"Average per job afterwards: {avg:.1f}s (median {statistics.median(steady):.1f}s)")
+        print(f"Estimated time for {FULL_RUN_JOBS} jobs: {avg * FULL_RUN_JOBS / 3600:.1f} hours")
+    print(f"Parse failures: {sum(str(r['parse_failed']) == 'True' for r in rows)}")
     print(f"\nNext: python -m src.evaluation.score_gold --set {prefix}")
 
 
@@ -191,7 +215,7 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--gold", action="store_true")
     ap.add_argument("--limit", type=int, default=None)
-    ap.add_argument("--set", default="gold", choices=["gold", "test", "fresh"])
+    ap.add_argument("--set", default="gold", choices=["gold", "test", "fresh", "level", "level2"])
     ap.add_argument("--model", default=None, help=f"Ollama model to use (default {config.OLLAMA_MODEL})")
     args = ap.parse_args()
     try:

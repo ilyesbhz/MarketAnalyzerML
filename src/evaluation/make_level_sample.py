@@ -52,24 +52,28 @@ LEGEND = [
 ]
 
 
-def pick():
+LABELED_SETS = ("gold", "expanded", "test", "fresh", "level")
+
+
+def pick(n=N, seed=SEED, exclude=LABELED_SETS):
     df = pd.read_csv(config.JOBS_CLEAN_CSV, dtype={"job_id": str})
     df["key"] = (df["company_key"].fillna("") + "|"
                  + df["title"].fillna("").str.lower().str.replace(r"\W+", " ", regex=True).str.strip())
     labeled = set()
-    for prefix in ("gold", "expanded", "test", "fresh"):
-        labeled |= set(load_gold(prefix)[0]["job_id"])
+    for prefix in exclude:
+        if labels_path(prefix).exists() or labels_path(prefix).with_suffix(".csv").exists():
+            labeled |= set(load_gold(prefix)[0]["job_id"])
     pool = df[~df["is_duplicate"] & ~df["low_quality_desc"] & ~df["key"].isin(set(df.loc[df["job_id"].isin(labeled), "key"]))]
     text = pool["title"].fillna("") + "\n" + pool["description"].fillna("")
     pool = pool[text.map(lambda s: bool(re.search(LEVEL_SHOWN, s) or re.search(YEARS, s)))]
-    return pool.sample(frac=1, random_state=SEED).drop_duplicates("key").head(N).reset_index(drop=True)
+    return pool.sample(frac=1, random_state=seed).drop_duplicates("key").head(n).reset_index(drop=True)
 
 
-def create():
-    out = labels_path(PREFIX)
+def create(prefix=PREFIX, picked=None):
+    out = labels_path(prefix)
     if out.exists():
         raise SystemExit(f"{out} already exists: not overwritten, it may contain hand labels.")
-    picked = pick()
+    picked = pick() if picked is None else picked
     wb = Workbook()
     ws = wb.active
     ws.title = "Labels"
@@ -142,10 +146,88 @@ def score():
             print(f"  {lvl:<7} recall {k}/{int(true.sum())} [{lo:.2f}-{hi:.2f}] | precision {k}/{int(said.sum())}")
 
 
+def level_table(prefix="level2"):
+    """Per-level recall (95% Wilson interval) and precision of the rules and of the LLM
+    (config.OLLAMA_MODEL, from llm_extract --gold --set <prefix>) on a labeled targeted set.
+    Writes data/models/<prefix>_seniority_table.json."""
+    import json
+    from sklearn.metrics import f1_score
+    from src.evaluation.score_gold import predictions_path
+    df = labeled_with_rules(prefix)
+    pred = pd.read_csv(predictions_path(prefix), dtype=str)[["job_id", "seniority_llm", "model"]]
+    df = df.merge(pred, on="job_id", how="left")
+    if df["seniority_llm"].isna().any():
+        raise SystemExit(f"LLM predictions missing: python -m src.extraction.llm_extract --gold --set {prefix}")
+    y = df["seniority"].to_numpy()
+    out = {"set": prefix, "postings": len(df), "llm_model": df["model"].iloc[0], "levels": {}}
+    print(f"{prefix}: {len(df)} postings | LLM = {out['llm_model']}")
+    print(f"{'level':<12}{'n':>4}  {'rules recall [95% CI]':<26}{'rules prec.':<13}{'LLM recall [95% CI]':<26}{'LLM prec.'}")
+    for lvl in LEVELS + ["unspecified"]:
+        row = {"postings": int((y == lvl).sum())}
+        cells = []
+        for name, col in (("rules", "rules"), ("llm", "seniority_llm")):
+            p = df[col].to_numpy()
+            k, n, m = int(((y == lvl) & (p == lvl)).sum()), int((y == lvl).sum()), int((p == lvl).sum())
+            lo, hi = wilson(k, n)
+            row[name] = {"found": k, "recall": k / n if n else None, "ci95": [lo, hi], "said": m,
+                         "precision": k / m if m else None}
+            cells += [f"{k}/{n} = {k / max(n, 1):.2f} [{lo:.2f}-{hi:.2f}]", f"{k}/{m}"]
+        out["levels"][lvl] = row
+        print(f"{lvl:<12}{row['postings']:>4}  {cells[0]:<26}{cells[1]:<13}{cells[2]:<26}{cells[3]}")
+    for name, col in (("rules", "rules"), ("llm", "seniority_llm")):
+        p = df[col].to_numpy()
+        out[name] = {"accuracy": float((p == y).mean()), "macro_f1": f1_score(y, p, average="macro", zero_division=0)}
+        print(f"{name}: accuracy {out[name]['accuracy']:.3f} | macro F1 {out[name]['macro_f1']:.3f}")
+    path = config.MODEL_DIR / f"{prefix}_seniority_table.json"
+    path.write_text(json.dumps(out, indent=1), encoding="utf-8")
+    print(f"Saved: {path}")
+
+
+def agreement():
+    """Agreement between the author's blind labels (level2_blind) and the LLM annotator's labels
+    (data/gold/level2_claude_labels.csv) on the same postings: Cohen's kappa and the disagreements."""
+    from sklearn.metrics import cohen_kappa_score
+    human, _ = load_gold("level2_blind")
+    human = human[human["seniority"].isin(LEVELS + ["unspecified"])]
+    if human.empty:
+        raise SystemExit("level2_blind_sample_labeled.xlsx has no labels yet.")
+    llm = pd.read_csv(config.GOLD_DIR / "level2_claude_labels.csv", dtype=str)
+    m = human[["job_id", "title", "seniority", "review_note"]].merge(
+        llm[["job_id", "seniority", "evidence", "uncertain"]], on="job_id", suffixes=("_author", "_llm"))
+    same = m["seniority_author"] == m["seniority_llm"]
+    kappa = cohen_kappa_score(m["seniority_author"], m["seniority_llm"])
+    print(f"{len(m)} postings labeled by both | raw agreement {same.mean():.3f} | Cohen's kappa {kappa:.3f}")
+    print(pd.crosstab(m["seniority_author"], m["seniority_llm"], rownames=["author"], colnames=["LLM annotator"]).to_string())
+    print(f"\n{int((~same).sum())} disagreements to review:")
+    for r in m[~same].itertuples():
+        print(f"  {r.job_id} | {r.title[:55]} | author {r.seniority_author} | LLM {r.seniority_llm} ({r.evidence})")
+
+
+def create_batch2(n=500, blind=100, seed=2028):
+    """Second targeted batch: level2 (all postings, labeled by an LLM annotator) and level2_blind
+    (a random subset the author labels independently, to measure the annotator's agreement)."""
+    picked = pick(n=n, seed=seed, exclude=LABELED_SETS)
+    create("level2", picked)
+    create("level2_blind", picked.sample(n=blind, random_state=seed).reset_index(drop=True))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--score", action="store_true")
-    score() if ap.parse_args().score else create()
+    ap.add_argument("--batch2", action="store_true", help="create the 500-posting second batch and its blind subset")
+    ap.add_argument("--agreement", action="store_true", help="author's blind labels vs the LLM annotator's")
+    ap.add_argument("--table", metavar="SET", help="per-level table of rules and LLM on a labeled set, e.g. level2")
+    args = ap.parse_args()
+    if args.score:
+        score()
+    elif args.table:
+        level_table(args.table)
+    elif args.agreement:
+        agreement()
+    elif args.batch2:
+        create_batch2()
+    else:
+        create()
 
 
 if __name__ == "__main__":

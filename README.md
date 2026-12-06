@@ -113,6 +113,25 @@ then made from its errors ("beginners welcome" phrasings no longer junior, more 
 says "debutant ou avec experience", unspecified by the Legend, labeled junior). Open choice:
 "premiere experience" still counts as junior when no years are asked.
 
+**500 held-out postings for seniority per level** (`make_level_sample --batch2`, then
+`llm_extract --gold --set level2` and `make_level_sample --table level2`): postings that mention a
+level or years, drawn after the last rule change. 400 were labeled by an LLM annotator (Claude) with
+the Legend, blind to the methods' answers; 100 by the author, blind to the annotator
+(`--agreement`: 89/100 identical, Cohen's kappa 0.846, all 11 disagreements due to two Legend rules
+and settled by the Legend).
+
+| Level (postings) | Rules recall [95% CI] / precision | qwen3.5:4b recall [95% CI] / precision |
+|---|---|---|
+| intern (28) | 0.93 [0.77-0.98] / 0.96 | 1.00 [0.88-1.00] / 0.97 |
+| junior (85) | 0.94 [0.87-0.97] / 0.71 | 0.92 [0.84-0.96] / 0.94 |
+| mid (70) | 0.94 [0.86-0.98] / 1.00 | 0.81 [0.71-0.89] / 0.74 |
+| senior (83) | 0.94 [0.87-0.97] / 0.98 | 0.54 [0.44-0.65] / 0.54 |
+| unspecified (234) | 0.86 [0.81-0.90] / 0.94 | 0.60 [0.54-0.66] / 0.92 |
+| accuracy / macro F1 | 0.904 / 0.917 | 0.698 / 0.659 |
+
+The rules' 32 false juniors: 17 more "beginners welcome" wordings, 7 "une premiere experience est un
+atout", 4 "avec ou sans experience". Not fixed, so this set stays held out.
+
 ## Salary bracket model
 
 Tanitjobs gives salaries only as brackets (TND / month), and about 20% of postings state
