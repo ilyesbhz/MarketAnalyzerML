@@ -9,28 +9,28 @@
  {
   "country": "tn",
   "seniority": "junior",
-  "jobs_with_salary": 132,
+  "jobs_with_salary": 134,
   "median_salary_per_year": 9000,
-  "avg_pay_percentile": 43.3
+  "avg_pay_percentile": 43.5
  },
  {
   "country": "tn",
   "seniority": "unspecified",
-  "jobs_with_salary": 1435,
+  "jobs_with_salary": 1517,
   "median_salary_per_year": 15000,
-  "avg_pay_percentile": 50.1
+  "avg_pay_percentile": 50
  },
  {
   "country": "tn",
   "seniority": "mid",
-  "jobs_with_salary": 51,
+  "jobs_with_salary": 53,
   "median_salary_per_year": 15000,
-  "avg_pay_percentile": 71.8
+  "avg_pay_percentile": 71.6
  },
  {
   "country": "tn",
   "seniority": "senior",
-  "jobs_with_salary": 23,
+  "jobs_with_salary": 27,
   "median_salary_per_year": 21000,
   "avg_pay_percentile": 80.4
  }
