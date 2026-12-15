@@ -5,3 +5,4 @@ data/raw/
 .env
 logs/
 report/
+data/models/embeddings_*.npz

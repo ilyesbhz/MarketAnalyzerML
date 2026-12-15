@@ -8,3 +8,4 @@ scikit-learn
 joblib
 psycopg[binary]
 matplotlib
+sentence-transformers
