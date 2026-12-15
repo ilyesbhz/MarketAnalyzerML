@@ -25,7 +25,10 @@ confidence error (average gap between the stated confidence and the real hit rat
 
 Features: title + description (TF-IDF), experience years, education level, category, region,
 contract types, languages. Rule-extracted seniority, managerial title and tools did not improve
-the score, so they are only evaluated with --compare-features.
+the score, so they are only evaluated with --compare-features. Missing experience and education are
+filled with the median INSIDE the model, so the median is learned on the training postings only (in
+cross-validation, on the training folds), never on the postings being evaluated; a flag column
+records that the value was missing.
 
 The model is refit on all labeled jobs and predicts a bracket for jobs whose salary is
 'confidential' or missing. With --write-db the predictions go to core.job_salary_prediction
@@ -44,6 +47,7 @@ import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.dummy import DummyClassifier
 from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
+from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 from sklearn.model_selection import GroupKFold
@@ -109,7 +113,9 @@ def load_jobs(extra=False):
     for col in ["experience_min_years", "education_level"]:
         values = pd.to_numeric(df[col], errors="coerce")
         df[col.split("_")[0] + "_missing"] = values.isna().astype(float)
-        df[col] = values.fillna(values.median())
+        # left missing on purpose: a median computed here would include the evaluation postings
+        # (data leakage); the model's imputer learns it from the training postings only
+        df[col] = values
     df["log_desc_len"] = np.log1p(pd.to_numeric(df["desc_len"], errors="coerce").fillna(0))
     df["company_key"] = df["company_key"].fillna(df["job_id"])   # unknown company = its own group
     df["date_posted"] = pd.to_datetime(df["date_posted"], errors="coerce")
@@ -132,7 +138,8 @@ def features(extra):
         ("title", TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, min_df=2), "title"),
         ("desc", TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, min_df=3,
                                  max_features=30000), "description"),
-        ("num", StandardScaler(), numeric),
+        # median and scaling statistics are fitted on the training postings only
+        ("num", Pipeline([("impute", SimpleImputer(strategy="median")), ("scale", StandardScaler())]), numeric),
         *multi_hot,
     ])
 

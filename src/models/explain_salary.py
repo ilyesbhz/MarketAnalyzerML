@@ -11,6 +11,13 @@
    "pay above 1,000 / 1,500 / 2,000 TND" logistic regressions; the average of their coefficients
    gives one pay direction per feature (positive = higher bracket). The model is refit on all
    labeled postings. Coefficients describe the model's associations, not causes.
+3. Odds ratios of those three binary logistic regressions. A coefficient a_j means that one more
+   unit of feature j, the others being fixed, multiplies the odds p / (1 - p) of "pay above the
+   threshold" by exp(a_j). For a present/absent field (a contract type, a category, a language) the
+   unit is "present"; for experience and education, which the model standardises, the coefficient
+   is divided by the training standard deviation, so the unit is one more year of experience, or one
+   more year of study after the baccalaureate (the education level is coded as Bac+N).
+   Text (TF-IDF) features have no natural unit and keep only their direction (point 2).
 
 Writes data/models/salary_explanation.json and two figures in data/models/figures/.
 """
@@ -23,7 +30,7 @@ import numpy as np  # noqa: E402
 from sklearn.model_selection import GroupKFold  # noqa: E402
 
 import config  # noqa: E402
-from src.models.train_salary import SalaryMix, bracket_of, load_jobs  # noqa: E402
+from src.models.train_salary import NUMERIC, SalaryMix, bracket_of, load_jobs  # noqa: E402
 
 GROUPS = {
     "Job title": ["title"],
@@ -40,6 +47,12 @@ BLOCK_NAMES = {"title": "title", "desc": "description", "num": "", "categories":
                "employment_types": "contract", "languages": "language", "region": "region"}
 REPEATS = 3
 TOP = 15
+THRESHOLDS = ["pay >= 1000", "pay >= 1500", "pay >= 2000"]
+ODDS_BLOCKS = ("employment_types", "categories", "languages", "region", "num")
+UNITS = {"experience_min_years": "one more year of experience asked",
+         "education_level": "one more year of study asked (Bac+N)",
+         "experience_missing": "experience not stated", "education_missing": "education not stated",
+         "log_desc_len": "description e = 2.7 times longer"}
 OUT_JSON = config.MODEL_DIR / "salary_explanation.json"
 FIG_DIR = config.MODEL_DIR / "figures"
 
@@ -70,8 +83,28 @@ def permutation_importance(labeled, y, groups):
     return dict(sorted(summary.items(), key=lambda kv: -kv[1]["accuracy_drop"]))
 
 
+def odds_ratios(model, labeled):
+    """exp(coefficient) of the three 'pay above' models, per natural unit (see the module docstring)."""
+    names = model.features.get_feature_names_out()
+    coef = np.vstack([m.coef_[0] for m in model.thresholds])          # (3 thresholds, features)
+    scale = dict(zip(NUMERIC, model.features.named_transformers_["num"].named_steps["scale"].scale_))
+    present = np.asarray((model.features.transform(labeled) != 0).sum(axis=0)).ravel()
+    rows = []
+    for j, name in enumerate(names):
+        block, _, value = name.partition("__")
+        if block not in ODDS_BLOCKS:
+            continue
+        per_unit = coef[:, j] / scale[value] if block == "num" else coef[:, j]
+        rows.append({"block": BLOCK_NAMES.get(block, block) or "numeric", "feature": value,
+                     "unit": UNITS.get(value, "present"), "postings_with_it": int(present[j]),
+                     **{t: float(np.exp(c)) for t, c in zip(THRESHOLDS, per_unit)},
+                     "geometric_mean": float(np.exp(per_unit.mean()))})
+    return sorted(rows, key=lambda r: r["geometric_mean"])
+
+
 def pay_directions(labeled, y):
     model = SalaryMix().fit(labeled, y)
+    odds = odds_ratios(model, labeled)
     names = model.features.get_feature_names_out()
     coef = np.mean([m.coef_[0] for m in model.thresholds], axis=0)
     features = []
@@ -87,7 +120,7 @@ def pay_directions(labeled, y):
         items.sort(key=lambda f: f["coefficient"])
         out[block] = {"lowers_pay": items[:TOP], "raises_pay": items[::-1][:TOP]}
     numeric = {f["feature"]: f["coefficient"] for f in by_block.get("num", [])}
-    return out, numeric, features
+    return out, numeric, features, odds
 
 
 def plot_importance(summary):
@@ -130,7 +163,7 @@ def main():
     groups = labeled["company_key"].to_numpy()
 
     summary = permutation_importance(labeled, y, groups)
-    blocks, numeric, features = pay_directions(labeled, y)
+    blocks, numeric, features, odds = pay_directions(labeled, y)
     plot_importance(summary)
     plot_words(features)
 
@@ -145,8 +178,14 @@ def main():
             print(f"\n{block}: raises pay  {[f['feature'] for f in blocks[block]['raises_pay'][:10]]}")
             print(f"{block}: lowers pay  {[f['feature'] for f in blocks[block]['lowers_pay'][:10]]}")
 
+    print("\nOdds ratios of the three 'pay above' models (fields present in at least 30 postings):")
+    for r in [r for r in odds if r["postings_with_it"] >= 30 or r["block"] == "numeric"]:
+        print(f"  {r['block'] + ': ' + r['feature']:<45} {r['unit']:<36} n={r['postings_with_it']:<5} "
+              + " | ".join(f"{t} x{r[t]:.2f}" for t in THRESHOLDS) + f" | geo. mean x{r['geometric_mean']:.2f}")
+
     OUT_JSON.write_text(json.dumps({"labeled_postings": len(labeled), "permutation_importance": summary,
-                                    "numeric_coefficients": numeric, "pay_directions": blocks},
+                                    "numeric_coefficients": numeric, "pay_directions": blocks,
+                                    "odds_ratios": odds},
                                    indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"\nSaved: {OUT_JSON}\n       {FIG_DIR / 'salary_feature_importance.png'}\n       "
           f"{FIG_DIR / 'salary_pay_words.png'}")

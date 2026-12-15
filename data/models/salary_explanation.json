@@ -1,151 +1,151 @@
 {
- "labeled_postings": 1594,
+ "labeled_postings": 1777,
  "permutation_importance": {
   "Experience asked": {
-   "accuracy_drop": 0.07467058351898946,
-   "accuracy_drop_sd": 0.030211957609274396,
-   "within_one_drop": 0.04851902236417526
+   "accuracy_drop": 0.07744790842432873,
+   "accuracy_drop_sd": 0.04033355399565593,
+   "within_one_drop": 0.0384507042253521
   },
   "Contract types": {
-   "accuracy_drop": 0.07175923187634312,
-   "accuracy_drop_sd": 0.03462203773964981,
-   "within_one_drop": 0.02280383536076443
+   "accuracy_drop": 0.07597826660336551,
+   "accuracy_drop_sd": 0.022300003616888376,
+   "within_one_drop": 0.027397267500131873
   },
   "Job category": {
-   "accuracy_drop": 0.02154663091553135,
-   "accuracy_drop_sd": 0.015501820957310791,
-   "within_one_drop": 0.007323068025735546
+   "accuracy_drop": 0.04220340771219076,
+   "accuracy_drop_sd": 0.017963470839572275,
+   "within_one_drop": 0.0018832093685709668
   },
   "Education asked": {
-   "accuracy_drop": 0.013394189126134467,
-   "accuracy_drop_sd": 0.013638457091919711,
-   "within_one_drop": 0.006905752383956669
-  },
-  "Region": {
-   "accuracy_drop": 0.011510025433252472,
-   "accuracy_drop_sd": 0.016390660755419686,
-   "within_one_drop": 0.0087905732668257
-  },
-  "Job title": {
-   "accuracy_drop": 0.009421475654396912,
-   "accuracy_drop_sd": 0.014000758795300232,
-   "within_one_drop": 0.0018808777429466961
-  },
-  "Description": {
-   "accuracy_drop": 0.00920657452863046,
-   "accuracy_drop_sd": 0.009551470356098183,
-   "within_one_drop": 0.005434961192931261
-  },
-  "Languages": {
-   "accuracy_drop": 0.0054441618527499925,
-   "accuracy_drop_sd": 0.012576393487064524,
-   "within_one_drop": 0.006696108778086655
+   "accuracy_drop": 0.01613071688558317,
+   "accuracy_drop_sd": 0.01856632069350421,
+   "within_one_drop": 0.004127235322044635
   },
   "Description length": {
-   "accuracy_drop": -0.0022870211549456936,
-   "accuracy_drop_sd": 0.01610864396803513,
-   "within_one_drop": 0.0018795633629725842
+   "accuracy_drop": 0.014438993511631604,
+   "accuracy_drop_sd": 0.01950389177508452,
+   "within_one_drop": 0.000192013504246454
+  },
+  "Job title": {
+   "accuracy_drop": 0.014078704436355978,
+   "accuracy_drop_sd": 0.016165702667533026,
+   "within_one_drop": 0.003380281690140848
+  },
+  "Languages": {
+   "accuracy_drop": 0.013502663923616624,
+   "accuracy_drop_sd": 0.018416602567379987,
+   "within_one_drop": 0.005814211109352755
+  },
+  "Description": {
+   "accuracy_drop": 0.012944031228569937,
+   "accuracy_drop_sd": 0.011534596913837531,
+   "within_one_drop": 0.0028116263121802008
+  },
+  "Region": {
+   "accuracy_drop": 0.01257424698000739,
+   "accuracy_drop_sd": 0.020429440591185625,
+   "within_one_drop": 0.001499182360078059
   }
  },
  "numeric_coefficients": {
-  "education_missing": -0.1368915518269389,
-  "experience_missing": 0.09823698274417443,
-  "education_level": 0.35697672817755904,
-  "log_desc_len": 0.3572031874522512,
-  "experience_min_years": 0.8940555603056711
+  "education_missing": -0.10199877728471625,
+  "experience_missing": 0.10416791208164157,
+  "education_level": 0.3322981573670986,
+  "log_desc_len": 0.35159527706328797,
+  "experience_min_years": 0.8842752734847982
  },
  "pay_directions": {
   "title": {
    "lowers_pay": [
     {
      "block": "title",
-     "feature": "technicien",
-     "label": "title: technicien",
-     "coefficient": -0.4874813103204673
+     "feature": "agent",
+     "label": "title: agent",
+     "coefficient": -0.5037116356155545
     },
     {
      "block": "title",
-     "feature": "agent",
-     "label": "title: agent",
-     "coefficient": -0.4635801300846057
+     "feature": "technicien",
+     "label": "title: technicien",
+     "coefficient": -0.4496560992415351
     },
     {
      "block": "title",
      "feature": "automation",
      "label": "title: automation",
-     "coefficient": -0.45632874602848644
+     "coefficient": -0.4451892896235703
     },
     {
      "block": "title",
      "feature": "assistante",
      "label": "title: assistante",
-     "coefficient": -0.44177422667207766
+     "coefficient": -0.4316695935296846
     },
     {
      "block": "title",
      "feature": "khzema",
      "label": "title: khzema",
-     "coefficient": -0.3869639677788668
-    },
-    {
-     "block": "title",
-     "feature": "comptable",
-     "label": "title: comptable",
-     "coefficient": -0.34135861360985614
-    },
-    {
-     "block": "title",
-     "feature": "vendeuse",
-     "label": "title: vendeuse",
-     "coefficient": -0.33062407122054105
-    },
-    {
-     "block": "title",
-     "feature": "vendeur",
-     "label": "title: vendeur",
-     "coefficient": -0.3160248183567344
-    },
-    {
-     "block": "title",
-     "feature": "cdi tunis",
-     "label": "title: cdi tunis",
-     "coefficient": -0.3158710653565984
+     "coefficient": -0.3741537931374343
     },
     {
      "block": "title",
      "feature": "agent de",
      "label": "title: agent de",
-     "coefficient": -0.29442484340712816
+     "coefficient": -0.34584603566793093
+    },
+    {
+     "block": "title",
+     "feature": "comptable",
+     "label": "title: comptable",
+     "coefficient": -0.3388261817394116
+    },
+    {
+     "block": "title",
+     "feature": "vendeur",
+     "label": "title: vendeur",
+     "coefficient": -0.3378408492528609
+    },
+    {
+     "block": "title",
+     "feature": "vendeuse",
+     "label": "title: vendeuse",
+     "coefficient": -0.31155507572036223
     },
     {
      "block": "title",
      "feature": "vendeur se",
      "label": "title: vendeur se",
-     "coefficient": -0.28377266556355535
-    },
-    {
-     "block": "title",
-     "feature": "technicien ne",
-     "label": "title: technicien ne",
-     "coefficient": -0.2774639924412886
+     "coefficient": -0.3087814751909285
     },
     {
      "block": "title",
      "feature": "livreur",
      "label": "title: livreur",
-     "coefficient": -0.2735997901590057
+     "coefficient": -0.30658997339786936
     },
     {
      "block": "title",
-     "feature": "ne",
-     "label": "title: ne",
-     "coefficient": -0.27320576461069135
+     "feature": "infographiste",
+     "label": "title: infographiste",
+     "coefficient": -0.28277723195545507
+    },
+    {
+     "block": "title",
+     "feature": "téléconseillers",
+     "label": "title: téléconseillers",
+     "coefficient": -0.26546150344110997
     },
     {
      "block": "title",
      "feature": "médicale",
      "label": "title: médicale",
-     "coefficient": -0.26336937039592156
+     "coefficient": -0.260686243797389
+    },
+    {
+     "block": "title",
+     "feature": "magasin",
+     "label": "title: magasin",
+     "coefficient": -0.259803165348712
     }
    ],
    "raises_pay": [
@@ -153,91 +153,91 @@
      "block": "title",
      "feature": "responsable",
      "label": "title: responsable",
-     "coefficient": 0.8920921915900002
+     "coefficient": 0.9524443496352841
     },
     {
      "block": "title",
      "feature": "sales",
      "label": "title: sales",
-     "coefficient": 0.5120560257938723
+     "coefficient": 0.5492291950250573
     },
     {
      "block": "title",
      "feature": "executive",
      "label": "title: executive",
-     "coefficient": 0.40635445164423384
+     "coefficient": 0.42998222969976285
     },
     {
      "block": "title",
      "feature": "directeur",
      "label": "title: directeur",
-     "coefficient": 0.4021362666002715
-    },
-    {
-     "block": "title",
-     "feature": "consultant",
-     "label": "title: consultant",
-     "coefficient": 0.37807763492663354
+     "coefficient": 0.4149261500471306
     },
     {
      "block": "title",
      "feature": "dt",
      "label": "title: dt",
-     "coefficient": 0.37725384402129714
-    },
-    {
-     "block": "title",
-     "feature": "000",
-     "label": "title: 000",
-     "coefficient": 0.373450281692812
-    },
-    {
-     "block": "title",
-     "feature": "coordinateur",
-     "label": "title: coordinateur",
-     "coefficient": 0.3508587732460923
-    },
-    {
-     "block": "title",
-     "feature": "sap",
-     "label": "title: sap",
-     "coefficient": 0.34782036178107606
-    },
-    {
-     "block": "title",
-     "feature": "comptable sap",
-     "label": "title: comptable sap",
-     "coefficient": 0.34782036178107606
-    },
-    {
-     "block": "title",
-     "feature": "énergie solaire",
-     "label": "title: énergie solaire",
-     "coefficient": 0.33096352287151654
-    },
-    {
-     "block": "title",
-     "feature": "solaire",
-     "label": "title: solaire",
-     "coefficient": 0.33096352287151654
-    },
-    {
-     "block": "title",
-     "feature": "workday",
-     "label": "title: workday",
-     "coefficient": 0.32828457708101066
-    },
-    {
-     "block": "title",
-     "feature": "consultant workday",
-     "label": "title: consultant workday",
-     "coefficient": 0.32828457708101066
+     "coefficient": 0.4142759313408386
     },
     {
      "block": "title",
      "feature": "tnd",
      "label": "title: tnd",
-     "coefficient": 0.3145475051322489
+     "coefficient": 0.4037476347631053
+    },
+    {
+     "block": "title",
+     "feature": "000",
+     "label": "title: 000",
+     "coefficient": 0.4016297429847411
+    },
+    {
+     "block": "title",
+     "feature": "net",
+     "label": "title: net",
+     "coefficient": 0.38615071935059736
+    },
+    {
+     "block": "title",
+     "feature": "consultant",
+     "label": "title: consultant",
+     "coefficient": 0.3601584560894238
+    },
+    {
+     "block": "title",
+     "feature": "énergie solaire",
+     "label": "title: énergie solaire",
+     "coefficient": 0.34740261998281347
+    },
+    {
+     "block": "title",
+     "feature": "solaire",
+     "label": "title: solaire",
+     "coefficient": 0.34740261998281347
+    },
+    {
+     "block": "title",
+     "feature": "sap",
+     "label": "title: sap",
+     "coefficient": 0.33795573181124006
+    },
+    {
+     "block": "title",
+     "feature": "comptable sap",
+     "label": "title: comptable sap",
+     "coefficient": 0.33795573181124006
+    },
+    {
+     "block": "title",
+     "feature": "200",
+     "label": "title: 200",
+     "coefficient": 0.333083766435442
+    },
+    {
+     "block": "title",
+     "feature": "hôtel international",
+     "label": "title: hôtel international",
+     "coefficient": 0.3215952440164786
     }
    ]
   },
@@ -247,183 +247,183 @@
      "block": "desc",
      "feature": "les clients",
      "label": "description: les clients",
-     "coefficient": -0.2846517358313832
-    },
-    {
-     "block": "desc",
-     "feature": "accueillir",
-     "label": "description: accueillir",
-     "coefficient": -0.25265774731748064
-    },
-    {
-     "block": "desc",
-     "feature": "sérieux",
-     "label": "description: sérieux",
-     "coefficient": -0.25151775412797467
-    },
-    {
-     "block": "desc",
-     "feature": "des clients",
-     "label": "description: des clients",
-     "coefficient": -0.2365955304014449
+     "coefficient": -0.29555339081371673
     },
     {
      "block": "desc",
      "feature": "effectuer",
      "label": "description: effectuer",
-     "coefficient": -0.2248522257653948
+     "coefficient": -0.27963497715113433
+    },
+    {
+     "block": "desc",
+     "feature": "accueillir",
+     "label": "description: accueillir",
+     "coefficient": -0.2706739822121807
+    },
+    {
+     "block": "desc",
+     "feature": "sérieux",
+     "label": "description: sérieux",
+     "coefficient": -0.26243666399011184
+    },
+    {
+     "block": "desc",
+     "feature": "des clients",
+     "label": "description: des clients",
+     "coefficient": -0.241668746865937
     },
     {
      "block": "desc",
      "feature": "les",
      "label": "description: les",
-     "coefficient": -0.22442091992380642
-    },
-    {
-     "block": "desc",
-     "feature": "respecter",
-     "label": "description: respecter",
-     "coefficient": -0.2090740042126338
-    },
-    {
-     "block": "desc",
-     "feature": "classement",
-     "label": "description: classement",
-     "coefficient": -0.20519423011310797
-    },
-    {
-     "block": "desc",
-     "feature": "bonne",
-     "label": "description: bonne",
-     "coefficient": -0.1974148980720862
-    },
-    {
-     "block": "desc",
-     "feature": "assurer",
-     "label": "description: assurer",
-     "coefficient": -0.1967684821792798
+     "coefficient": -0.23534017511274832
     },
     {
      "block": "desc",
      "feature": "ou",
      "label": "description: ou",
-     "coefficient": -0.19488754184891954
+     "coefficient": -0.2254810900389365
     },
     {
      "block": "desc",
-     "feature": "accueil",
-     "label": "description: accueil",
-     "coefficient": -0.1897648363617226
-    },
-    {
-     "block": "desc",
-     "feature": "planning",
-     "label": "description: planning",
-     "coefficient": -0.18931009739398338
+     "feature": "assurer",
+     "label": "description: assurer",
+     "coefficient": -0.22490928329956061
     },
     {
      "block": "desc",
      "feature": "clients",
      "label": "description: clients",
-     "coefficient": -0.18767499100745033
+     "coefficient": -0.21965370174903254
     },
     {
      "block": "desc",
-     "feature": "travail",
-     "label": "description: travail",
-     "coefficient": -0.18734588405854014
+     "feature": "effectuer les",
+     "label": "description: effectuer les",
+     "coefficient": -0.21487741875741817
+    },
+    {
+     "block": "desc",
+     "feature": "respecter",
+     "label": "description: respecter",
+     "coefficient": -0.21064679437267506
+    },
+    {
+     "block": "desc",
+     "feature": "accueil",
+     "label": "description: accueil",
+     "coefficient": -0.20843065837666816
+    },
+    {
+     "block": "desc",
+     "feature": "classement",
+     "label": "description: classement",
+     "coefficient": -0.2057347970585778
+    },
+    {
+     "block": "desc",
+     "feature": "préparation",
+     "label": "description: préparation",
+     "coefficient": -0.1965295831884374
+    },
+    {
+     "block": "desc",
+     "feature": "magasin",
+     "label": "description: magasin",
+     "coefficient": -0.18751434314211415
     }
    ],
    "raises_pay": [
     {
      "block": "desc",
-     "feature": "recrutement",
-     "label": "description: recrutement",
-     "coefficient": 0.2722138167154848
-    },
-    {
-     "block": "desc",
      "feature": "and",
      "label": "description: and",
-     "coefficient": 0.25739369112565696
+     "coefficient": 0.31342379132858816
     },
     {
      "block": "desc",
      "feature": "tnd",
      "label": "description: tnd",
-     "coefficient": 0.23798293186822653
-    },
-    {
-     "block": "desc",
-     "feature": "nos",
-     "label": "description: nos",
-     "coefficient": 0.23393094703814085
+     "coefficient": 0.2965938588279508
     },
     {
      "block": "desc",
      "feature": "500",
      "label": "description: 500",
-     "coefficient": 0.21636701543662853
+     "coefficient": 0.2806142971190968
     },
     {
      "block": "desc",
-     "feature": "to",
-     "label": "description: to",
-     "coefficient": 0.2074712327789329
-    },
-    {
-     "block": "desc",
-     "feature": "de recrutement",
-     "label": "description: de recrutement",
-     "coefficient": 0.20637658108393028
-    },
-    {
-     "block": "desc",
-     "feature": "rh",
-     "label": "description: rh",
-     "coefficient": 0.20421245416968367
-    },
-    {
-     "block": "desc",
-     "feature": "the",
-     "label": "description: the",
-     "coefficient": 0.20410762116614023
-    },
-    {
-     "block": "desc",
-     "feature": "in",
-     "label": "description: in",
-     "coefficient": 0.20133679057532053
-    },
-    {
-     "block": "desc",
-     "feature": "for",
-     "label": "description: for",
-     "coefficient": 0.20057658715186513
+     "feature": "recrutement",
+     "label": "description: recrutement",
+     "coefficient": 0.2569412599997032
     },
     {
      "block": "desc",
      "feature": "piloter",
      "label": "description: piloter",
-     "coefficient": 0.19689734323112643
+     "coefficient": 0.25629243778440153
     },
     {
      "block": "desc",
-     "feature": "jusqu",
-     "label": "description: jusqu",
-     "coefficient": 0.18914482311044856
+     "feature": "the",
+     "label": "description: the",
+     "coefficient": 0.2499735799722714
     },
     {
      "block": "desc",
-     "feature": "we",
-     "label": "description: we",
-     "coefficient": 0.18444787269943919
+     "feature": "to",
+     "label": "description: to",
+     "coefficient": 0.2286502144669588
     },
     {
      "block": "desc",
-     "feature": "le support",
-     "label": "description: le support",
-     "coefficient": 0.18041966692424286
+     "feature": "for",
+     "label": "description: for",
+     "coefficient": 0.22843181057226156
+    },
+    {
+     "block": "desc",
+     "feature": "in",
+     "label": "description: in",
+     "coefficient": 0.22542904700337538
+    },
+    {
+     "block": "desc",
+     "feature": "nos",
+     "label": "description: nos",
+     "coefficient": 0.2239883567219322
+    },
+    {
+     "block": "desc",
+     "feature": "équipes",
+     "label": "description: équipes",
+     "coefficient": 0.21854157779047467
+    },
+    {
+     "block": "desc",
+     "feature": "limea",
+     "label": "description: limea",
+     "coefficient": 0.21187430231440363
+    },
+    {
+     "block": "desc",
+     "feature": "rh",
+     "label": "description: rh",
+     "coefficient": 0.2041672822280445
+    },
+    {
+     "block": "desc",
+     "feature": "par mois",
+     "label": "description: par mois",
+     "coefficient": 0.19811442194495607
+    },
+    {
+     "block": "desc",
+     "feature": "pour le",
+     "label": "description: pour le",
+     "coefficient": 0.19727052491695618
     }
    ]
   },
@@ -433,31 +433,31 @@
      "block": "num",
      "feature": "education_missing",
      "label": "education_missing",
-     "coefficient": -0.1368915518269389
+     "coefficient": -0.10199877728471625
     },
     {
      "block": "num",
      "feature": "experience_missing",
      "label": "experience_missing",
-     "coefficient": 0.09823698274417443
+     "coefficient": 0.10416791208164157
     },
     {
      "block": "num",
      "feature": "education_level",
      "label": "education_level",
-     "coefficient": 0.35697672817755904
+     "coefficient": 0.3322981573670986
     },
     {
      "block": "num",
      "feature": "log_desc_len",
      "label": "log_desc_len",
-     "coefficient": 0.3572031874522512
+     "coefficient": 0.35159527706328797
     },
     {
      "block": "num",
      "feature": "experience_min_years",
      "label": "experience_min_years",
-     "coefficient": 0.8940555603056711
+     "coefficient": 0.8842752734847982
     }
    ],
    "raises_pay": [
@@ -465,31 +465,31 @@
      "block": "num",
      "feature": "experience_min_years",
      "label": "experience_min_years",
-     "coefficient": 0.8940555603056711
+     "coefficient": 0.8842752734847982
     },
     {
      "block": "num",
      "feature": "log_desc_len",
      "label": "log_desc_len",
-     "coefficient": 0.3572031874522512
+     "coefficient": 0.35159527706328797
     },
     {
      "block": "num",
      "feature": "education_level",
      "label": "education_level",
-     "coefficient": 0.35697672817755904
+     "coefficient": 0.3322981573670986
     },
     {
      "block": "num",
      "feature": "experience_missing",
      "label": "experience_missing",
-     "coefficient": 0.09823698274417443
+     "coefficient": 0.10416791208164157
     },
     {
      "block": "num",
      "feature": "education_missing",
      "label": "education_missing",
-     "coefficient": -0.1368915518269389
+     "coefficient": -0.10199877728471625
     }
    ]
   },
@@ -499,91 +499,91 @@
      "block": "categories",
      "feature": "Finance",
      "label": "category: Finance",
-     "coefficient": -0.5685054566963141
-    },
-    {
-     "block": "categories",
-     "feature": "Environnement",
-     "label": "category: Environnement",
-     "coefficient": -0.3798441254414789
+     "coefficient": -0.4776790804367104
     },
     {
      "block": "categories",
      "feature": "Enseignement",
      "label": "category: Enseignement",
-     "coefficient": -0.31489594574550744
+     "coefficient": -0.37483727697333363
     },
     {
      "block": "categories",
      "feature": "Administration",
      "label": "category: Administration",
-     "coefficient": -0.2930585191269248
-    },
-    {
-     "block": "categories",
-     "feature": "Digital Marketing",
-     "label": "category: Digital Marketing",
-     "coefficient": -0.25469127658746366
-    },
-    {
-     "block": "categories",
-     "feature": "Formation",
-     "label": "category: Formation",
-     "coefficient": -0.23220245207273038
-    },
-    {
-     "block": "categories",
-     "feature": "Agriculture",
-     "label": "category: Agriculture",
-     "coefficient": -0.22049517545922093
-    },
-    {
-     "block": "categories",
-     "feature": "Design",
-     "label": "category: Design",
-     "coefficient": -0.18922315092059172
-    },
-    {
-     "block": "categories",
-     "feature": "Vente",
-     "label": "category: Vente",
-     "coefficient": -0.18535061172725534
+     "coefficient": -0.3204529593730499
     },
     {
      "block": "categories",
      "feature": "Immobilier",
      "label": "category: Immobilier",
-     "coefficient": -0.18482456277605297
+     "coefficient": -0.24179786577235754
+    },
+    {
+     "block": "categories",
+     "feature": "Design",
+     "label": "category: Design",
+     "coefficient": -0.2413259028122099
+    },
+    {
+     "block": "categories",
+     "feature": "Environnement",
+     "label": "category: Environnement",
+     "coefficient": -0.24056721014387486
+    },
+    {
+     "block": "categories",
+     "feature": "Digital Marketing",
+     "label": "category: Digital Marketing",
+     "coefficient": -0.23312581762964882
+    },
+    {
+     "block": "categories",
+     "feature": "Formation",
+     "label": "category: Formation",
+     "coefficient": -0.22168887386394412
+    },
+    {
+     "block": "categories",
+     "feature": "Vente",
+     "label": "category: Vente",
+     "coefficient": -0.20532556489063128
     },
     {
      "block": "categories",
      "feature": "Achat - Approvisionnement",
      "label": "category: Achat - Approvisionnement",
-     "coefficient": -0.15157144406873055
+     "coefficient": -0.18340760368322181
+    },
+    {
+     "block": "categories",
+     "feature": "Restauration",
+     "label": "category: Restauration",
+     "coefficient": -0.17814382862620395
+    },
+    {
+     "block": "categories",
+     "feature": "Consulting",
+     "label": "category: Consulting",
+     "coefficient": -0.1522296016214821
     },
     {
      "block": "categories",
      "feature": "Maison",
      "label": "category: Maison",
-     "coefficient": -0.12655078271681613
-    },
-    {
-     "block": "categories",
-     "feature": "Agroalimentaire",
-     "label": "category: Agroalimentaire",
-     "coefficient": -0.10594466492414863
-    },
-    {
-     "block": "categories",
-     "feature": "Stratégie-Planification",
-     "label": "category: Stratégie-Planification",
-     "coefficient": -0.10054493999805131
+     "coefficient": -0.12646356051313853
     },
     {
      "block": "categories",
      "feature": "Stage",
      "label": "category: Stage",
-     "coefficient": -0.0889356282497934
+     "coefficient": -0.12606112401948713
+    },
+    {
+     "block": "categories",
+     "feature": "Agriculture",
+     "label": "category: Agriculture",
+     "coefficient": -0.12420773829578073
     }
    ],
    "raises_pay": [
@@ -591,91 +591,91 @@
      "block": "categories",
      "feature": "Centres d'appels",
      "label": "category: Centres d'appels",
-     "coefficient": 1.0276591318819264
-    },
-    {
-     "block": "categories",
-     "feature": "Ressources humaines",
-     "label": "category: Ressources humaines",
-     "coefficient": 0.6357651296181913
+     "coefficient": 0.9685777772807258
     },
     {
      "block": "categories",
      "feature": "Developpement des affaires",
      "label": "category: Developpement des affaires",
-     "coefficient": 0.6031222591298002
+     "coefficient": 0.6663069660009909
+    },
+    {
+     "block": "categories",
+     "feature": "Ressources humaines",
+     "label": "category: Ressources humaines",
+     "coefficient": 0.6266624423280039
     },
     {
      "block": "categories",
      "feature": "Science",
      "label": "category: Science",
-     "coefficient": 0.49070970564074495
-    },
-    {
-     "block": "categories",
-     "feature": "Télécommunications",
-     "label": "category: Télécommunications",
-     "coefficient": 0.4289185201301466
-    },
-    {
-     "block": "categories",
-     "feature": "Sante",
-     "label": "category: Sante",
-     "coefficient": 0.41837006273051885
+     "coefficient": 0.4815379559435899
     },
     {
      "block": "categories",
      "feature": "Construction",
      "label": "category: Construction",
-     "coefficient": 0.38117383519255893
+     "coefficient": 0.4735263654201847
     },
     {
      "block": "categories",
-     "feature": "Education Physique",
-     "label": "category: Education Physique",
-     "coefficient": 0.3328222295906655
-    },
-    {
-     "block": "categories",
-     "feature": "Assurances",
-     "label": "category: Assurances",
-     "coefficient": 0.3127103205482933
+     "feature": "Sante",
+     "label": "category: Sante",
+     "coefficient": 0.4152369238405293
     },
     {
      "block": "categories",
      "feature": "Sécurité",
      "label": "category: Sécurité",
-     "coefficient": 0.26714323145598234
+     "coefficient": 0.41435616125266134
     },
     {
      "block": "categories",
-     "feature": "Gestion",
-     "label": "category: Gestion",
-     "coefficient": 0.2586626007584352
+     "feature": "Télécommunications",
+     "label": "category: Télécommunications",
+     "coefficient": 0.41335935097322096
     },
     {
      "block": "categories",
-     "feature": "Installation-Entretien-Reparation",
-     "label": "category: Installation-Entretien-Reparation",
-     "coefficient": 0.2542674525593239
-    },
-    {
-     "block": "categories",
-     "feature": "Industrie",
-     "label": "category: Industrie",
-     "coefficient": 0.24261804223902148
-    },
-    {
-     "block": "categories",
-     "feature": "Constrution métallique",
-     "label": "category: Constrution métallique",
-     "coefficient": 0.23908364310169705
+     "feature": "Education Physique",
+     "label": "category: Education Physique",
+     "coefficient": 0.37559050144281286
     },
     {
      "block": "categories",
      "feature": "Ingenierie",
      "label": "category: Ingenierie",
-     "coefficient": 0.22484741859856947
+     "coefficient": 0.2858004637739781
+    },
+    {
+     "block": "categories",
+     "feature": "Hôtellerie et Tourisme",
+     "label": "category: Hôtellerie et Tourisme",
+     "coefficient": 0.27908943588296936
+    },
+    {
+     "block": "categories",
+     "feature": "Assurances",
+     "label": "category: Assurances",
+     "coefficient": 0.27536129217294714
+    },
+    {
+     "block": "categories",
+     "feature": "Banque",
+     "label": "category: Banque",
+     "coefficient": 0.2620060260629719
+    },
+    {
+     "block": "categories",
+     "feature": "Industrie",
+     "label": "category: Industrie",
+     "coefficient": 0.23080558474707302
+    },
+    {
+     "block": "categories",
+     "feature": "Informatique",
+     "label": "category: Informatique",
+     "coefficient": 0.21667965459997204
     }
    ]
   },
@@ -685,61 +685,61 @@
      "block": "employment_types",
      "feature": "SIVP",
      "label": "contract: SIVP",
-     "coefficient": -1.3782761138967687
+     "coefficient": -1.3878218690121937
     },
     {
      "block": "employment_types",
      "feature": "Stage",
      "label": "contract: Stage",
-     "coefficient": -0.4654005997545087
+     "coefficient": -0.49657002042431514
     },
     {
      "block": "employment_types",
      "feature": "Contrat al Karama",
      "label": "contract: Contrat al Karama",
-     "coefficient": -0.45590909723018386
+     "coefficient": -0.43563337445383504
     },
     {
      "block": "employment_types",
      "feature": "Temps partiel",
      "label": "contract: Temps partiel",
-     "coefficient": -0.3322352490792823
+     "coefficient": -0.3616144235894156
     },
     {
      "block": "employment_types",
      "feature": "CDD",
      "label": "contract: CDD",
-     "coefficient": -0.11640372187438773
+     "coefficient": -0.07840589980072654
     },
     {
      "block": "employment_types",
      "feature": "Temps plein",
      "label": "contract: Temps plein",
-     "coefficient": 0.16481800218943202
+     "coefficient": 0.18481007738363617
     },
     {
      "block": "employment_types",
      "feature": "Intérim",
      "label": "contract: Intérim",
-     "coefficient": 0.22585946829370673
+     "coefficient": 0.24077905493870086
     },
     {
      "block": "employment_types",
      "feature": "Saisonnier",
      "label": "contract: Saisonnier",
-     "coefficient": 0.2312203488442698
+     "coefficient": 0.25199591297071483
     },
     {
      "block": "employment_types",
      "feature": "CDI",
      "label": "contract: CDI",
-     "coefficient": 0.6506896834396384
+     "coefficient": 0.6796051821539192
     },
     {
      "block": "employment_types",
      "feature": "Freelance / Indépendant",
      "label": "contract: Freelance / Indépendant",
-     "coefficient": 1.1524276074930426
+     "coefficient": 1.1748192459889477
     }
    ],
    "raises_pay": [
@@ -747,61 +747,61 @@
      "block": "employment_types",
      "feature": "Freelance / Indépendant",
      "label": "contract: Freelance / Indépendant",
-     "coefficient": 1.1524276074930426
+     "coefficient": 1.1748192459889477
     },
     {
      "block": "employment_types",
      "feature": "CDI",
      "label": "contract: CDI",
-     "coefficient": 0.6506896834396384
+     "coefficient": 0.6796051821539192
     },
     {
      "block": "employment_types",
      "feature": "Saisonnier",
      "label": "contract: Saisonnier",
-     "coefficient": 0.2312203488442698
+     "coefficient": 0.25199591297071483
     },
     {
      "block": "employment_types",
      "feature": "Intérim",
      "label": "contract: Intérim",
-     "coefficient": 0.22585946829370673
+     "coefficient": 0.24077905493870086
     },
     {
      "block": "employment_types",
      "feature": "Temps plein",
      "label": "contract: Temps plein",
-     "coefficient": 0.16481800218943202
+     "coefficient": 0.18481007738363617
     },
     {
      "block": "employment_types",
      "feature": "CDD",
      "label": "contract: CDD",
-     "coefficient": -0.11640372187438773
+     "coefficient": -0.07840589980072654
     },
     {
      "block": "employment_types",
      "feature": "Temps partiel",
      "label": "contract: Temps partiel",
-     "coefficient": -0.3322352490792823
+     "coefficient": -0.3616144235894156
     },
     {
      "block": "employment_types",
      "feature": "Contrat al Karama",
      "label": "contract: Contrat al Karama",
-     "coefficient": -0.45590909723018386
+     "coefficient": -0.43563337445383504
     },
     {
      "block": "employment_types",
      "feature": "Stage",
      "label": "contract: Stage",
-     "coefficient": -0.4654005997545087
+     "coefficient": -0.49657002042431514
     },
     {
      "block": "employment_types",
      "feature": "SIVP",
      "label": "contract: SIVP",
-     "coefficient": -1.3782761138967687
+     "coefficient": -1.3878218690121937
     }
    ]
   },
@@ -811,43 +811,43 @@
      "block": "languages",
      "feature": "Arabe",
      "label": "language: Arabe",
-     "coefficient": -0.43852909346738844
+     "coefficient": -0.5220348913675208
     },
     {
      "block": "languages",
      "feature": "Italien",
      "label": "language: Italien",
-     "coefficient": -0.38808833841077545
-    },
-    {
-     "block": "languages",
-     "feature": "Français",
-     "label": "language: Français",
-     "coefficient": -0.09708811843736102
+     "coefficient": -0.4128617987098115
     },
     {
      "block": "languages",
      "feature": "Espagnol",
      "label": "language: Espagnol",
-     "coefficient": 0.019098181416177133
+     "coefficient": 0.003118319598084817
     },
     {
      "block": "languages",
      "feature": "Chinois",
      "label": "language: Chinois",
-     "coefficient": 0.028197265359115046
+     "coefficient": 0.031683245223081254
+    },
+    {
+     "block": "languages",
+     "feature": "Français",
+     "label": "language: Français",
+     "coefficient": 0.04287206232567494
     },
     {
      "block": "languages",
      "feature": "Anglais",
      "label": "language: Anglais",
-     "coefficient": 0.13085081825701708
+     "coefficient": 0.08213835937057222
     },
     {
      "block": "languages",
      "feature": "Allemand",
      "label": "language: Allemand",
-     "coefficient": 0.5391831232523837
+     "coefficient": 0.6750796743056656
     }
    ],
    "raises_pay": [
@@ -855,43 +855,43 @@
      "block": "languages",
      "feature": "Allemand",
      "label": "language: Allemand",
-     "coefficient": 0.5391831232523837
+     "coefficient": 0.6750796743056656
     },
     {
      "block": "languages",
      "feature": "Anglais",
      "label": "language: Anglais",
-     "coefficient": 0.13085081825701708
-    },
-    {
-     "block": "languages",
-     "feature": "Chinois",
-     "label": "language: Chinois",
-     "coefficient": 0.028197265359115046
-    },
-    {
-     "block": "languages",
-     "feature": "Espagnol",
-     "label": "language: Espagnol",
-     "coefficient": 0.019098181416177133
+     "coefficient": 0.08213835937057222
     },
     {
      "block": "languages",
      "feature": "Français",
      "label": "language: Français",
-     "coefficient": -0.09708811843736102
+     "coefficient": 0.04287206232567494
+    },
+    {
+     "block": "languages",
+     "feature": "Chinois",
+     "label": "language: Chinois",
+     "coefficient": 0.031683245223081254
+    },
+    {
+     "block": "languages",
+     "feature": "Espagnol",
+     "label": "language: Espagnol",
+     "coefficient": 0.003118319598084817
     },
     {
      "block": "languages",
      "feature": "Italien",
      "label": "language: Italien",
-     "coefficient": -0.38808833841077545
+     "coefficient": -0.4128617987098115
     },
     {
      "block": "languages",
      "feature": "Arabe",
      "label": "language: Arabe",
-     "coefficient": -0.43852909346738844
+     "coefficient": -0.5220348913675208
     }
    ]
   },
@@ -901,91 +901,91 @@
      "block": "region",
      "feature": "Sfax",
      "label": "region: Sfax",
-     "coefficient": -0.8286475272770079
+     "coefficient": -0.7996413689145054
     },
     {
      "block": "region",
      "feature": "Ben Arous",
      "label": "region: Ben Arous",
-     "coefficient": -0.5528277652231421
+     "coefficient": -0.5927039089044494
     },
     {
      "block": "region",
      "feature": "Ariana",
      "label": "region: Ariana",
-     "coefficient": -0.5037250862162899
+     "coefficient": -0.5375891041510726
     },
     {
      "block": "region",
      "feature": "La Manouba",
      "label": "region: La Manouba",
-     "coefficient": -0.47140398955117924
-    },
-    {
-     "block": "region",
-     "feature": "beirut",
-     "label": "region: beirut",
-     "coefficient": -0.3650879124744642
+     "coefficient": -0.530198744440331
     },
     {
      "block": "region",
      "feature": "Nabeul",
      "label": "region: Nabeul",
-     "coefficient": -0.3141324296210502
+     "coefficient": -0.36451966343642844
+    },
+    {
+     "block": "region",
+     "feature": "beirut",
+     "label": "region: beirut",
+     "coefficient": -0.3588635654350622
     },
     {
      "block": "region",
      "feature": "Mahdia",
      "label": "region: Mahdia",
-     "coefficient": -0.23034336248194062
+     "coefficient": -0.23494800621169132
     },
     {
      "block": "region",
      "feature": "Kairouan",
      "label": "region: Kairouan",
-     "coefficient": -0.22867769666918836
+     "coefficient": -0.22509264192771047
     },
     {
      "block": "region",
      "feature": "Monastir",
      "label": "region: Monastir",
-     "coefficient": -0.07965645812492902
-    },
-    {
-     "block": "region",
-     "feature": "TUNIS - Ariana",
-     "label": "region: TUNIS - Ariana",
-     "coefficient": -0.07502716165284011
-    },
-    {
-     "block": "region",
-     "feature": "Jendouba",
-     "label": "region: Jendouba",
-     "coefficient": -0.06543039032477786
-    },
-    {
-     "block": "region",
-     "feature": "Bizerte",
-     "label": "region: Bizerte",
-     "coefficient": -0.035173634011220194
-    },
-    {
-     "block": "region",
-     "feature": "Zaghouan",
-     "label": "region: Zaghouan",
-     "coefficient": -0.033321480671043124
-    },
-    {
-     "block": "region",
-     "feature": "Tunis",
-     "label": "region: Tunis",
-     "coefficient": -0.029773582529803073
+     "coefficient": -0.13807806957143937
     },
     {
      "block": "region",
      "feature": "Médenine",
      "label": "region: Médenine",
-     "coefficient": -0.004721734495274188
+     "coefficient": -0.09367497186334174
+    },
+    {
+     "block": "region",
+     "feature": "Sousse",
+     "label": "region: Sousse",
+     "coefficient": -0.08139805838708578
+    },
+    {
+     "block": "region",
+     "feature": "TUNIS - Ariana",
+     "label": "region: TUNIS - Ariana",
+     "coefficient": -0.08032619968301484
+    },
+    {
+     "block": "region",
+     "feature": "Jendouba",
+     "label": "region: Jendouba",
+     "coefficient": -0.0745294123138071
+    },
+    {
+     "block": "region",
+     "feature": "Bizerte",
+     "label": "region: Bizerte",
+     "coefficient": -0.02507476306237791
+    },
+    {
+     "block": "region",
+     "feature": "Zaghouan",
+     "label": "region: Zaghouan",
+     "coefficient": 0.000909062354886081
     }
    ],
    "raises_pay": [
@@ -993,93 +993,1225 @@
      "block": "region",
      "feature": "Doha",
      "label": "region: Doha",
-     "coefficient": 0.6545364215886527
+     "coefficient": 0.6973100059516405
     },
     {
      "block": "region",
      "feature": "Gabès",
      "label": "region: Gabès",
-     "coefficient": 0.5543394685341657
+     "coefficient": 0.5664305516390379
     },
     {
      "block": "region",
      "feature": "Kinshasa",
      "label": "region: Kinshasa",
-     "coefficient": 0.26605290050101715
-    },
-    {
-     "block": "region",
-     "feature": "Tozeur",
-     "label": "region: Tozeur",
-     "coefficient": 0.26349668986397695
+     "coefficient": 0.35837652010851756
     },
     {
      "block": "region",
      "feature": "Paris",
      "label": "region: Paris",
-     "coefficient": 0.24556346087266426
+     "coefficient": 0.33926690141980753
     },
     {
      "block": "region",
-     "feature": "Siliana",
-     "label": "region: Siliana",
-     "coefficient": 0.09236544930264397
+     "feature": "Tozeur",
+     "label": "region: Tozeur",
+     "coefficient": 0.264619300842637
     },
     {
      "block": "region",
      "feature": "Béja",
      "label": "region: Béja",
-     "coefficient": 0.07096017340459286
+     "coefficient": 0.09559920857938164
     },
     {
      "block": "region",
-     "feature": "Sousse",
-     "label": "region: Sousse",
-     "coefficient": 0.017269240995609367
-    },
-    {
-     "block": "region",
-     "feature": "Médenine",
-     "label": "region: Médenine",
-     "coefficient": -0.004721734495274188
+     "feature": "Siliana",
+     "label": "region: Siliana",
+     "coefficient": 0.09013998488932419
     },
     {
      "block": "region",
      "feature": "Tunis",
      "label": "region: Tunis",
-     "coefficient": -0.029773582529803073
+     "coefficient": 0.054364933682237014
     },
     {
      "block": "region",
      "feature": "Zaghouan",
      "label": "region: Zaghouan",
-     "coefficient": -0.033321480671043124
+     "coefficient": 0.000909062354886081
     },
     {
      "block": "region",
      "feature": "Bizerte",
      "label": "region: Bizerte",
-     "coefficient": -0.035173634011220194
+     "coefficient": -0.02507476306237791
     },
     {
      "block": "region",
      "feature": "Jendouba",
      "label": "region: Jendouba",
-     "coefficient": -0.06543039032477786
+     "coefficient": -0.0745294123138071
     },
     {
      "block": "region",
      "feature": "TUNIS - Ariana",
      "label": "region: TUNIS - Ariana",
-     "coefficient": -0.07502716165284011
+     "coefficient": -0.08032619968301484
+    },
+    {
+     "block": "region",
+     "feature": "Sousse",
+     "label": "region: Sousse",
+     "coefficient": -0.08139805838708578
+    },
+    {
+     "block": "region",
+     "feature": "Médenine",
+     "label": "region: Médenine",
+     "coefficient": -0.09367497186334174
     },
     {
      "block": "region",
      "feature": "Monastir",
      "label": "region: Monastir",
-     "coefficient": -0.07965645812492902
+     "coefficient": -0.13807806957143937
     }
    ]
   }
- }
+ },
+ "odds_ratios": [
+  {
+   "block": "contract",
+   "feature": "SIVP",
+   "unit": "present",
+   "postings_with_it": 797,
+   "pay >= 1000": 0.36880536786510365,
+   "pay >= 1500": 0.26375713815571017,
+   "pay >= 2000": 0.15989261519273054,
+   "geometric_mean": 0.2496184145385217
+  },
+  {
+   "block": "region",
+   "feature": "Sfax",
+   "unit": "present",
+   "postings_with_it": 126,
+   "pay >= 1000": 0.4092172390412973,
+   "pay >= 1500": 0.4101602331147844,
+   "pay >= 2000": 0.5410694654487811,
+   "geometric_mean": 0.4494901363503261
+  },
+  {
+   "block": "region",
+   "feature": "Ben Arous",
+   "unit": "present",
+   "postings_with_it": 147,
+   "pay >= 1000": 0.8612109585746937,
+   "pay >= 1500": 0.5296728360263442,
+   "pay >= 2000": 0.37038947777105896,
+   "geometric_mean": 0.5528304588057692
+  },
+  {
+   "block": "region",
+   "feature": "Ariana",
+   "unit": "present",
+   "postings_with_it": 292,
+   "pay >= 1000": 0.8232739476657863,
+   "pay >= 1500": 0.5614558569331743,
+   "pay >= 2000": 0.4312449938089935,
+   "geometric_mean": 0.5841548926668976
+  },
+  {
+   "block": "region",
+   "feature": "La Manouba",
+   "unit": "present",
+   "postings_with_it": 24,
+   "pay >= 1000": 0.4572628293325392,
+   "pay >= 1500": 0.5889704435805201,
+   "pay >= 2000": 0.7567517477487058,
+   "geometric_mean": 0.588487999337068
+  },
+  {
+   "block": "language",
+   "feature": "Arabe",
+   "unit": "present",
+   "postings_with_it": 716,
+   "pay >= 1000": 0.6409717231832778,
+   "pay >= 1500": 0.5664146477898809,
+   "pay >= 2000": 0.5752757075323901,
+   "geometric_mean": 0.593311993295084
+  },
+  {
+   "block": "contract",
+   "feature": "Stage",
+   "unit": "present",
+   "postings_with_it": 52,
+   "pay >= 1000": 0.5439790452227904,
+   "pay >= 1500": 0.5846294267510221,
+   "pay >= 2000": 0.708866249041282,
+   "geometric_mean": 0.6086146194139738
+  },
+  {
+   "block": "category",
+   "feature": "Finance",
+   "unit": "present",
+   "postings_with_it": 58,
+   "pay >= 1000": 0.5494380105020297,
+   "pay >= 1500": 0.5243148947471543,
+   "pay >= 2000": 0.8281880075667408,
+   "geometric_mean": 0.6202212061659415
+  },
+  {
+   "block": "contract",
+   "feature": "Contrat al Karama",
+   "unit": "present",
+   "postings_with_it": 241,
+   "pay >= 1000": 0.6113708034050841,
+   "pay >= 1500": 0.8169939229676018,
+   "pay >= 2000": 0.5418723203270163,
+   "geometric_mean": 0.6468548359750136
+  },
+  {
+   "block": "language",
+   "feature": "Italien",
+   "unit": "present",
+   "postings_with_it": 32,
+   "pay >= 1000": 1.3165070428509416,
+   "pay >= 1500": 0.5528445059405387,
+   "pay >= 2000": 0.39816493659002905,
+   "geometric_mean": 0.6617537317280368
+  },
+  {
+   "block": "category",
+   "feature": "Enseignement",
+   "unit": "present",
+   "postings_with_it": 28,
+   "pay >= 1000": 0.7709449613776195,
+   "pay >= 1500": 0.5916331158394754,
+   "pay >= 2000": 0.7121227619525273,
+   "geometric_mean": 0.687401125682398
+  },
+  {
+   "block": "region",
+   "feature": "Nabeul",
+   "unit": "present",
+   "postings_with_it": 81,
+   "pay >= 1000": 0.8106818491273645,
+   "pay >= 1500": 0.6286501018083813,
+   "pay >= 2000": 0.657376122228094,
+   "geometric_mean": 0.6945301790081697
+  },
+  {
+   "block": "contract",
+   "feature": "Temps partiel",
+   "unit": "present",
+   "postings_with_it": 96,
+   "pay >= 1000": 0.544215302378741,
+   "pay >= 1500": 0.8556354501609029,
+   "pay >= 2000": 0.7257700373880591,
+   "geometric_mean": 0.6965508896624297
+  },
+  {
+   "block": "region",
+   "feature": "beirut",
+   "unit": "present",
+   "postings_with_it": 2,
+   "pay >= 1000": 1.0105576842279138,
+   "pay >= 1500": 0.5811908841432175,
+   "pay >= 2000": 0.5801799265139383,
+   "geometric_mean": 0.698469640252566
+  },
+  {
+   "block": "category",
+   "feature": "Administration",
+   "unit": "present",
+   "postings_with_it": 224,
+   "pay >= 1000": 0.6537111878173253,
+   "pay >= 1500": 0.8446311107984272,
+   "pay >= 2000": 0.6925229213796571,
+   "geometric_mean": 0.7258201955426665
+  },
+  {
+   "block": "numeric",
+   "feature": "education_missing",
+   "unit": "education not stated",
+   "postings_with_it": 1777,
+   "pay >= 1000": 0.7279845914222637,
+   "pay >= 1500": 0.8191203846945523,
+   "pay >= 2000": 0.7832363340411294,
+   "geometric_mean": 0.7758675394731595
+  },
+  {
+   "block": "category",
+   "feature": "Immobilier",
+   "unit": "present",
+   "postings_with_it": 25,
+   "pay >= 1000": 0.5893545062190805,
+   "pay >= 1500": 0.81907529664507,
+   "pay >= 2000": 1.0029173100891104,
+   "geometric_mean": 0.7852148803150247
+  },
+  {
+   "block": "category",
+   "feature": "Design",
+   "unit": "present",
+   "postings_with_it": 53,
+   "pay >= 1000": 1.3776363346471454,
+   "pay >= 1500": 0.7032366529620637,
+   "pay >= 2000": 0.5004312125010801,
+   "geometric_mean": 0.7855855601209787
+  },
+  {
+   "block": "category",
+   "feature": "Environnement",
+   "unit": "present",
+   "postings_with_it": 7,
+   "pay >= 1000": 1.5376715128154452,
+   "pay >= 1500": 0.6160141690777581,
+   "pay >= 2000": 0.5129968449651232,
+   "geometric_mean": 0.7861818042802279
+  },
+  {
+   "block": "region",
+   "feature": "Mahdia",
+   "unit": "present",
+   "postings_with_it": 8,
+   "pay >= 1000": 0.566256010944663,
+   "pay >= 1500": 0.9696029511116602,
+   "pay >= 2000": 0.9000846975334905,
+   "geometric_mean": 0.7906119554707491
+  },
+  {
+   "block": "category",
+   "feature": "Digital Marketing",
+   "unit": "present",
+   "postings_with_it": 73,
+   "pay >= 1000": 0.8423144133430902,
+   "pay >= 1500": 0.6968302486123841,
+   "pay >= 2000": 0.846570254011891,
+   "geometric_mean": 0.792053912909038
+  },
+  {
+   "block": "region",
+   "feature": "Kairouan",
+   "unit": "present",
+   "postings_with_it": 4,
+   "pay >= 1000": 0.7472422088546966,
+   "pay >= 1500": 0.8939174769606288,
+   "pay >= 2000": 0.7620293509218259,
+   "geometric_mean": 0.7984422461041006
+  },
+  {
+   "block": "category",
+   "feature": "Formation",
+   "unit": "present",
+   "postings_with_it": 21,
+   "pay >= 1000": 1.2365964078529177,
+   "pay >= 1500": 0.6951912641233042,
+   "pay >= 2000": 0.5981814614798211,
+   "geometric_mean": 0.8011645888053853
+  },
+  {
+   "block": "category",
+   "feature": "Vente",
+   "unit": "present",
+   "postings_with_it": 165,
+   "pay >= 1000": 0.5247811996246055,
+   "pay >= 1500": 0.9848165886153597,
+   "pay >= 2000": 1.045083755289832,
+   "geometric_mean": 0.8143821390155112
+  },
+  {
+   "block": "category",
+   "feature": "Achat - Approvisionnement",
+   "unit": "present",
+   "postings_with_it": 40,
+   "pay >= 1000": 0.8934325050619647,
+   "pay >= 1500": 0.8298889185436334,
+   "pay >= 2000": 0.7779640970307397,
+   "geometric_mean": 0.8324287855385127
+  },
+  {
+   "block": "category",
+   "feature": "Restauration",
+   "unit": "present",
+   "postings_with_it": 37,
+   "pay >= 1000": 0.9819146618937089,
+   "pay >= 1500": 0.9554928955858837,
+   "pay >= 2000": 0.6245944883170257,
+   "geometric_mean": 0.8368220558661483
+  },
+  {
+   "block": "category",
+   "feature": "Consulting",
+   "unit": "present",
+   "postings_with_it": 41,
+   "pay >= 1000": 0.5393187499291057,
+   "pay >= 1500": 1.050869173215003,
+   "pay >= 2000": 1.117553699349122,
+   "geometric_mean": 0.8587910782789001
+  },
+  {
+   "block": "region",
+   "feature": "Monastir",
+   "unit": "present",
+   "postings_with_it": 70,
+   "pay >= 1000": 0.753682454037311,
+   "pay >= 1500": 0.9016546519648744,
+   "pay >= 2000": 0.9724599770027371,
+   "geometric_mean": 0.8710306880987947
+  },
+  {
+   "block": "category",
+   "feature": "Maison",
+   "unit": "present",
+   "postings_with_it": 2,
+   "pay >= 1000": 0.7543031513223436,
+   "pay >= 1500": 0.9408977947598317,
+   "pay >= 2000": 0.9641494276097314,
+   "geometric_mean": 0.8812062596623951
+  },
+  {
+   "block": "category",
+   "feature": "Stage",
+   "unit": "present",
+   "postings_with_it": 8,
+   "pay >= 1000": 0.7695329753712209,
+   "pay >= 1500": 0.9828705273441907,
+   "pay >= 2000": 0.9058024716636969,
+   "geometric_mean": 0.8815609605872283
+  },
+  {
+   "block": "category",
+   "feature": "Agriculture",
+   "unit": "present",
+   "postings_with_it": 12,
+   "pay >= 1000": 0.8087886801982541,
+   "pay >= 1500": 1.1328382790743419,
+   "pay >= 2000": 0.7519151132974465,
+   "geometric_mean": 0.8831963481199756
+  },
+  {
+   "block": "category",
+   "feature": "Bureau d'études",
+   "unit": "present",
+   "postings_with_it": 20,
+   "pay >= 1000": 0.7572383774567226,
+   "pay >= 1500": 0.9443872938037088,
+   "pay >= 2000": 0.9905060976831721,
+   "geometric_mean": 0.8914150627221235
+  },
+  {
+   "block": "category",
+   "feature": "Audit Interne",
+   "unit": "present",
+   "postings_with_it": 5,
+   "pay >= 1000": 0.9382521497364014,
+   "pay >= 1500": 0.8710475918054693,
+   "pay >= 2000": 0.9043394055245383,
+   "geometric_mean": 0.9041301860821441
+  },
+  {
+   "block": "category",
+   "feature": "Mécatronique",
+   "unit": "present",
+   "postings_with_it": 13,
+   "pay >= 1000": 1.0282319953278356,
+   "pay >= 1500": 0.974565710890969,
+   "pay >= 2000": 0.7389941231092507,
+   "geometric_mean": 0.9047204528785314
+  },
+  {
+   "block": "region",
+   "feature": "Médenine",
+   "unit": "present",
+   "postings_with_it": 13,
+   "pay >= 1000": 0.8213554492513188,
+   "pay >= 1500": 0.926623629110223,
+   "pay >= 2000": 0.9920142631467147,
+   "geometric_mean": 0.9105786778386528
+  },
+  {
+   "block": "region",
+   "feature": "Sousse",
+   "unit": "present",
+   "postings_with_it": 227,
+   "pay >= 1000": 0.983034573373855,
+   "pay >= 1500": 0.9482957545996159,
+   "pay >= 2000": 0.8403016545612854,
+   "geometric_mean": 0.921826677562534
+  },
+  {
+   "block": "region",
+   "feature": "TUNIS - Ariana",
+   "unit": "present",
+   "postings_with_it": 2,
+   "pay >= 1000": 1.054131063268942,
+   "pay >= 1500": 0.8410094419502312,
+   "pay >= 2000": 0.8864389715389063,
+   "geometric_mean": 0.9228152752343856
+  },
+  {
+   "block": "contract",
+   "feature": "CDD",
+   "unit": "present",
+   "postings_with_it": 321,
+   "pay >= 1000": 1.190679888032296,
+   "pay >= 1500": 0.6338052310064132,
+   "pay >= 2000": 1.047358626041803,
+   "geometric_mean": 0.9245890598529122
+  },
+  {
+   "block": "region",
+   "feature": "Jendouba",
+   "unit": "present",
+   "postings_with_it": 4,
+   "pay >= 1000": 1.0592587256677182,
+   "pay >= 1500": 0.8531757548533708,
+   "pay >= 2000": 0.88482280398022,
+   "geometric_mean": 0.9281801737309632
+  },
+  {
+   "block": "category",
+   "feature": "Stratégie-Planification",
+   "unit": "present",
+   "postings_with_it": 5,
+   "pay >= 1000": 0.8384136340626085,
+   "pay >= 1500": 1.0443426906497806,
+   "pay >= 2000": 0.9327680339496495,
+   "geometric_mean": 0.9347418185685301
+  },
+  {
+   "block": "category",
+   "feature": "Transport",
+   "unit": "present",
+   "postings_with_it": 36,
+   "pay >= 1000": 1.9060573804776044,
+   "pay >= 1500": 0.5794578622030699,
+   "pay >= 2000": 0.7898195634555042,
+   "geometric_mean": 0.9554953380199428
+  },
+  {
+   "block": "category",
+   "feature": "Electricité",
+   "unit": "present",
+   "postings_with_it": 42,
+   "pay >= 1000": 1.7249635987399623,
+   "pay >= 1500": 0.704008634365608,
+   "pay >= 2000": 0.7267220125206703,
+   "geometric_mean": 0.9591990615715613
+  },
+  {
+   "block": "category",
+   "feature": "Documentation",
+   "unit": "present",
+   "postings_with_it": 8,
+   "pay >= 1000": 1.0661600293361082,
+   "pay >= 1500": 0.9955006368018688,
+   "pay >= 2000": 0.8540580594168068,
+   "geometric_mean": 0.9677959002908517
+  },
+  {
+   "block": "category",
+   "feature": "Architecture  d’intérieur",
+   "unit": "present",
+   "postings_with_it": 15,
+   "pay >= 1000": 0.7746696241871975,
+   "pay >= 1500": 0.9982141488348426,
+   "pay >= 2000": 1.1834269734512468,
+   "geometric_mean": 0.9708688580450299
+  },
+  {
+   "block": "region",
+   "feature": "Bizerte",
+   "unit": "present",
+   "postings_with_it": 21,
+   "pay >= 1000": 1.3771148296891853,
+   "pay >= 1500": 0.809493361416626,
+   "pay >= 2000": 0.8320454685792804,
+   "geometric_mean": 0.9752369975982289
+  },
+  {
+   "block": "category",
+   "feature": "Media-Journalisme",
+   "unit": "present",
+   "postings_with_it": 7,
+   "pay >= 1000": 0.9724777483687118,
+   "pay >= 1500": 1.1387308239313867,
+   "pay >= 2000": 0.8710934251351454,
+   "geometric_mean": 0.9880717785055756
+  },
+  {
+   "block": "category",
+   "feature": "Agroalimentaire",
+   "unit": "present",
+   "postings_with_it": 46,
+   "pay >= 1000": 0.9606929865837597,
+   "pay >= 1500": 0.9837244277392931,
+   "pay >= 2000": 1.0325688156044226,
+   "geometric_mean": 0.9918797570630368
+  },
+  {
+   "block": "category",
+   "feature": "Pétrolière",
+   "unit": "present",
+   "postings_with_it": 2,
+   "pay >= 1000": 1.090978805771914,
+   "pay >= 1500": 0.9396380007741295,
+   "pay >= 2000": 0.9680569166919989,
+   "geometric_mean": 0.9974533487623144
+  },
+  {
+   "block": "category",
+   "feature": "Esthétique",
+   "unit": "present",
+   "postings_with_it": 22,
+   "pay >= 1000": 1.2528544351597672,
+   "pay >= 1500": 1.144990487296985,
+   "pay >= 2000": 0.6936518544994013,
+   "geometric_mean": 0.9983466117286375
+  },
+  {
+   "block": "region",
+   "feature": "Zaghouan",
+   "unit": "present",
+   "postings_with_it": 15,
+   "pay >= 1000": 1.2424250930744127,
+   "pay >= 1500": 1.202968992283038,
+   "pay >= 2000": 0.6709030326333063,
+   "geometric_mean": 1.0009094756773045
+  },
+  {
+   "block": "language",
+   "feature": "Espagnol",
+   "unit": "present",
+   "postings_with_it": 5,
+   "pay >= 1000": 1.3750776234199045,
+   "pay >= 1500": 0.7874512535780037,
+   "pay >= 2000": 0.9322060419182114,
+   "geometric_mean": 1.0031231866142984
+  },
+  {
+   "block": "category",
+   "feature": "Recherche",
+   "unit": "present",
+   "postings_with_it": 2,
+   "pay >= 1000": 0.8739609419086576,
+   "pay >= 1500": 1.208219144796879,
+   "pay >= 2000": 0.9565951717180671,
+   "geometric_mean": 1.0033565894432415
+  },
+  {
+   "block": "category",
+   "feature": "Services veterinaires",
+   "unit": "present",
+   "postings_with_it": 6,
+   "pay >= 1000": 0.9304433223377022,
+   "pay >= 1500": 0.915521525492243,
+   "pay >= 2000": 1.2153130995003882,
+   "geometric_mean": 1.0116156841776354
+  },
+  {
+   "block": "category",
+   "feature": "Sport et Fitness",
+   "unit": "present",
+   "postings_with_it": 6,
+   "pay >= 1000": 0.888867215834831,
+   "pay >= 1500": 1.0255476741142584,
+   "pay >= 2000": 1.1455750718268944,
+   "geometric_mean": 1.0145468318119137
+  },
+  {
+   "block": "category",
+   "feature": "Technologie de l'information",
+   "unit": "present",
+   "postings_with_it": 25,
+   "pay >= 1000": 1.2210065112094382,
+   "pay >= 1500": 0.7007842813735443,
+   "pay >= 2000": 1.2411536241023458,
+   "geometric_mean": 1.0202563126006385
+  },
+  {
+   "block": "category",
+   "feature": "Pharmaceutiques",
+   "unit": "present",
+   "postings_with_it": 37,
+   "pay >= 1000": 1.031286766679886,
+   "pay >= 1500": 0.7821516911748694,
+   "pay >= 2000": 1.3313655857555782,
+   "geometric_mean": 1.0240533598596333
+  },
+  {
+   "block": "category",
+   "feature": "Recherche  et Analyse de données",
+   "unit": "present",
+   "postings_with_it": 4,
+   "pay >= 1000": 1.1050709243390555,
+   "pay >= 1500": 1.0415004953639202,
+   "pay >= 2000": 0.9495506187963569,
+   "geometric_mean": 1.0300443353481747
+  },
+  {
+   "block": "category",
+   "feature": "Automatisme",
+   "unit": "present",
+   "postings_with_it": 10,
+   "pay >= 1000": 1.4148369775445693,
+   "pay >= 1500": 0.7655335554986146,
+   "pay >= 2000": 1.0101436545989293,
+   "geometric_mean": 1.030428648284933
+  },
+  {
+   "block": "language",
+   "feature": "Chinois",
+   "unit": "present",
+   "postings_with_it": 2,
+   "pay >= 1000": 1.319510105889561,
+   "pay >= 1500": 0.8722843450731257,
+   "pay >= 2000": 0.9554517862933389,
+   "geometric_mean": 1.0321905022456854
+  },
+  {
+   "block": "language",
+   "feature": "Français",
+   "unit": "present",
+   "postings_with_it": 1416,
+   "pay >= 1000": 1.7684947843795265,
+   "pay >= 1500": 0.9712275941008658,
+   "pay >= 2000": 0.6621135932180889,
+   "geometric_mean": 1.0438043444074543
+  },
+  {
+   "block": "category",
+   "feature": "Juridique",
+   "unit": "present",
+   "postings_with_it": 10,
+   "pay >= 1000": 0.6243103088143255,
+   "pay >= 1500": 1.2323091725202622,
+   "pay >= 2000": 1.4895857866391913,
+   "geometric_mean": 1.04647430453667
+  },
+  {
+   "block": "category",
+   "feature": "Mécanique",
+   "unit": "present",
+   "postings_with_it": 38,
+   "pay >= 1000": 1.485663805396652,
+   "pay >= 1500": 0.8523909654111633,
+   "pay >= 2000": 0.9083015081292258,
+   "geometric_mean": 1.0477631947497656
+  },
+  {
+   "block": "region",
+   "feature": "Tunis",
+   "unit": "present",
+   "postings_with_it": 681,
+   "pay >= 1000": 1.2893375342245978,
+   "pay >= 1500": 1.3097592124013686,
+   "pay >= 2000": 0.697064690993957,
+   "geometric_mean": 1.0558698543289606
+  },
+  {
+   "block": "category",
+   "feature": "Commerce de détail",
+   "unit": "present",
+   "postings_with_it": 79,
+   "pay >= 1000": 0.7730476747941278,
+   "pay >= 1500": 1.2831989602812426,
+   "pay >= 2000": 1.1955436105480208,
+   "geometric_mean": 1.058494404782094
+  },
+  {
+   "block": "category",
+   "feature": "Comptabilité",
+   "unit": "present",
+   "postings_with_it": 113,
+   "pay >= 1000": 1.417982439237258,
+   "pay >= 1500": 0.8396307065715927,
+   "pay >= 2000": 1.0509508706076514,
+   "geometric_mean": 1.0775742212758341
+  },
+  {
+   "block": "language",
+   "feature": "Anglais",
+   "unit": "present",
+   "postings_with_it": 656,
+   "pay >= 1000": 1.0421761938108436,
+   "pay >= 1500": 0.9804841042986429,
+   "pay >= 2000": 1.2520884315790695,
+   "geometric_mean": 1.0856060032022716
+  },
+  {
+   "block": "category",
+   "feature": "Chimie",
+   "unit": "present",
+   "postings_with_it": 19,
+   "pay >= 1000": 0.7485075286738435,
+   "pay >= 1500": 1.1729852631719662,
+   "pay >= 2000": 1.459484989969513,
+   "geometric_mean": 1.0861657911912885
+  },
+  {
+   "block": "category",
+   "feature": "Aide Humanitaire et Protection Civile",
+   "unit": "present",
+   "postings_with_it": 2,
+   "pay >= 1000": 1.22417670448734,
+   "pay >= 1500": 1.1580920847551803,
+   "pay >= 2000": 0.9243707481209626,
+   "geometric_mean": 1.0943203260804146
+  },
+  {
+   "block": "region",
+   "feature": "Siliana",
+   "unit": "present",
+   "postings_with_it": 2,
+   "pay >= 1000": 0.9506326684655809,
+   "pay >= 1500": 1.1061924222808484,
+   "pay >= 2000": 1.2462307995274449,
+   "geometric_mean": 1.0943274622923098
+  },
+  {
+   "block": "category",
+   "feature": "Controle Qualite",
+   "unit": "present",
+   "postings_with_it": 14,
+   "pay >= 1000": 1.0364840493925904,
+   "pay >= 1500": 1.0271529185922261,
+   "pay >= 2000": 1.2484766393480677,
+   "geometric_mean": 1.099493626074899
+  },
+  {
+   "block": "region",
+   "feature": "Béja",
+   "unit": "present",
+   "postings_with_it": 6,
+   "pay >= 1000": 1.2453797858700653,
+   "pay >= 1500": 1.2648148326444284,
+   "pay >= 2000": 0.845718564614947,
+   "geometric_mean": 1.1003179776026875
+  },
+  {
+   "block": "category",
+   "feature": "Supply chain",
+   "unit": "present",
+   "postings_with_it": 13,
+   "pay >= 1000": 1.1515834935501945,
+   "pay >= 1500": 1.238629729864474,
+   "pay >= 2000": 0.9462001669445184,
+   "geometric_mean": 1.105112905066832
+  },
+  {
+   "block": "category",
+   "feature": "Electronique",
+   "unit": "present",
+   "postings_with_it": 31,
+   "pay >= 1000": 1.007495781113026,
+   "pay >= 1500": 1.1206606460474138,
+   "pay >= 2000": 1.2041691922879354,
+   "geometric_mean": 1.1078176745793957
+  },
+  {
+   "block": "category",
+   "feature": "Biotechnologie",
+   "unit": "present",
+   "postings_with_it": 9,
+   "pay >= 1000": 1.1528629529511132,
+   "pay >= 1500": 1.063017294805515,
+   "pay >= 2000": 1.1173983132181189,
+   "geometric_mean": 1.1104747169452474
+  },
+  {
+   "block": "category",
+   "feature": "Services a la clientele",
+   "unit": "present",
+   "postings_with_it": 73,
+   "pay >= 1000": 1.4127341653276977,
+   "pay >= 1500": 0.9016834895335332,
+   "pay >= 2000": 1.1670548832364718,
+   "geometric_mean": 1.1413056010745224
+  },
+  {
+   "block": "category",
+   "feature": "Textile",
+   "unit": "present",
+   "postings_with_it": 37,
+   "pay >= 1000": 1.7553639032782422,
+   "pay >= 1500": 1.3963386721035562,
+   "pay >= 2000": 0.6297720130055958,
+   "geometric_mean": 1.1557052747119025
+  },
+  {
+   "block": "category",
+   "feature": "Commerce",
+   "unit": "present",
+   "postings_with_it": 276,
+   "pay >= 1000": 0.8512065049408304,
+   "pay >= 1500": 1.3443585541190144,
+   "pay >= 2000": 1.4052282293326768,
+   "geometric_mean": 1.17156297490233
+  },
+  {
+   "block": "category",
+   "feature": "Distribution",
+   "unit": "present",
+   "postings_with_it": 44,
+   "pay >= 1000": 1.1903427675477676,
+   "pay >= 1500": 1.3955822850970887,
+   "pay >= 2000": 0.976280520382693,
+   "geometric_mean": 1.174899457291581
+  },
+  {
+   "block": "category",
+   "feature": "Marketing",
+   "unit": "present",
+   "postings_with_it": 115,
+   "pay >= 1000": 0.8120842049527832,
+   "pay >= 1500": 1.4553692301041081,
+   "pay >= 2000": 1.3928510006779582,
+   "geometric_mean": 1.180754576635752
+  },
+  {
+   "block": "contract",
+   "feature": "Temps plein",
+   "unit": "present",
+   "postings_with_it": 901,
+   "pay >= 1000": 1.3762397747204242,
+   "pay >= 1500": 1.3361542035971758,
+   "pay >= 2000": 0.9467499761689216,
+   "geometric_mean": 1.202989943432521
+  },
+  {
+   "block": "category",
+   "feature": "Installation-Entretien-Reparation",
+   "unit": "present",
+   "postings_with_it": 26,
+   "pay >= 1000": 1.0790716011825983,
+   "pay >= 1500": 1.2766097987006129,
+   "pay >= 2000": 1.2759206710638007,
+   "geometric_mean": 1.2068242731803311
+  },
+  {
+   "block": "category",
+   "feature": "Constrution métallique",
+   "unit": "present",
+   "postings_with_it": 18,
+   "pay >= 1000": 1.6294952961260307,
+   "pay >= 1500": 0.8985115741520419,
+   "pay >= 2000": 1.2092971296953219,
+   "geometric_mean": 1.209771278720658
+  },
+  {
+   "block": "category",
+   "feature": "Automobile",
+   "unit": "present",
+   "postings_with_it": 40,
+   "pay >= 1000": 1.6066265677074494,
+   "pay >= 1500": 0.8407595667884472,
+   "pay >= 2000": 1.360592242351107,
+   "geometric_mean": 1.224912079579158
+  },
+  {
+   "block": "category",
+   "feature": "Gestion",
+   "unit": "present",
+   "postings_with_it": 73,
+   "pay >= 1000": 0.9676708632116479,
+   "pay >= 1500": 1.2791820522594617,
+   "pay >= 2000": 1.515051891319656,
+   "geometric_mean": 1.2331876779729043
+  },
+  {
+   "block": "category",
+   "feature": "Informatique",
+   "unit": "present",
+   "postings_with_it": 103,
+   "pay >= 1000": 1.1405264241852748,
+   "pay >= 1500": 1.3889666175225432,
+   "pay >= 2000": 1.2092362988333487,
+   "geometric_mean": 1.241946186657992
+  },
+  {
+   "block": "category",
+   "feature": "Industrie",
+   "unit": "present",
+   "postings_with_it": 160,
+   "pay >= 1000": 1.3865322779773421,
+   "pay >= 1500": 1.2026211504524884,
+   "pay >= 2000": 1.1985439217795752,
+   "geometric_mean": 1.2596143274046314
+  },
+  {
+   "block": "contract",
+   "feature": "Intérim",
+   "unit": "present",
+   "postings_with_it": 13,
+   "pay >= 1000": 2.031718130712151,
+   "pay >= 1500": 0.8757689287739603,
+   "pay >= 2000": 1.1573215917516115,
+   "geometric_mean": 1.2722399091279426
+  },
+  {
+   "block": "numeric",
+   "feature": "education_level",
+   "unit": "one more year of study asked (Bac+N)",
+   "postings_with_it": 1777,
+   "pay >= 1000": 1.3699178000337828,
+   "pay >= 1500": 1.3112142591185443,
+   "pay >= 2000": 1.1850302751503774,
+   "geometric_mean": 1.2863699096968753
+  },
+  {
+   "block": "contract",
+   "feature": "Saisonnier",
+   "unit": "present",
+   "postings_with_it": 24,
+   "pay >= 1000": 1.1881792338274308,
+   "pay >= 1500": 1.4987860854153123,
+   "pay >= 2000": 1.1959132925696663,
+   "geometric_mean": 1.2865907789399036
+  },
+  {
+   "block": "category",
+   "feature": "Banque",
+   "unit": "present",
+   "postings_with_it": 16,
+   "pay >= 1000": 0.6869863446169282,
+   "pay >= 1500": 1.4625883858121405,
+   "pay >= 2000": 2.1842034513770616,
+   "geometric_mean": 1.2995343734817553
+  },
+  {
+   "block": "region",
+   "feature": "Tozeur",
+   "unit": "present",
+   "postings_with_it": 2,
+   "pay >= 1000": 1.1352554657006155,
+   "pay >= 1500": 1.6738889329046198,
+   "pay >= 2000": 1.1639862953286013,
+   "geometric_mean": 1.3029348551465545
+  },
+  {
+   "block": "category",
+   "feature": "Assurances",
+   "unit": "present",
+   "postings_with_it": 21,
+   "pay >= 1000": 1.4845920962626011,
+   "pay >= 1500": 1.136048700635685,
+   "pay >= 2000": 1.3544393907953316,
+   "geometric_mean": 1.3170064130309587
+  },
+  {
+   "block": "category",
+   "feature": "Hôtellerie et Tourisme",
+   "unit": "present",
+   "postings_with_it": 78,
+   "pay >= 1000": 1.904103687332761,
+   "pay >= 1500": 0.8984056554189905,
+   "pay >= 2000": 1.3503860245908716,
+   "geometric_mean": 1.3219255661630323
+  },
+  {
+   "block": "category",
+   "feature": "Ingenierie",
+   "unit": "present",
+   "postings_with_it": 54,
+   "pay >= 1000": 1.3560881511845122,
+   "pay >= 1500": 1.2010381597294464,
+   "pay >= 2000": 1.4471713814394103,
+   "geometric_mean": 1.330826880584049
+  },
+  {
+   "block": "region",
+   "feature": "Paris",
+   "unit": "present",
+   "postings_with_it": 5,
+   "pay >= 1000": 1.1849685051660204,
+   "pay >= 1500": 1.3104714458886437,
+   "pay >= 2000": 1.7819309026274155,
+   "geometric_mean": 1.4039180029204377
+  },
+  {
+   "block": "region",
+   "feature": "Kinshasa",
+   "unit": "present",
+   "postings_with_it": 4,
+   "pay >= 1000": 1.0633475120579565,
+   "pay >= 1500": 1.4122783963986365,
+   "pay >= 2000": 1.9513146284011984,
+   "geometric_mean": 1.4310043209599692
+  },
+  {
+   "block": "category",
+   "feature": "Education Physique",
+   "unit": "present",
+   "postings_with_it": 5,
+   "pay >= 1000": 1.2489834898397363,
+   "pay >= 1500": 1.700378482417257,
+   "pay >= 2000": 1.4529422362455362,
+   "geometric_mean": 1.455850842869652
+  },
+  {
+   "block": "numeric",
+   "feature": "experience_missing",
+   "unit": "experience not stated",
+   "postings_with_it": 1777,
+   "pay >= 1000": 0.9013262905542909,
+   "pay >= 1500": 1.679265532456239,
+   "pay >= 2000": 2.1845803580469507,
+   "geometric_mean": 1.489783451650533
+  },
+  {
+   "block": "category",
+   "feature": "Télécommunications",
+   "unit": "present",
+   "postings_with_it": 38,
+   "pay >= 1000": 1.119477931951913,
+   "pay >= 1500": 3.1218431741302752,
+   "pay >= 2000": 0.9888545955485618,
+   "geometric_mean": 1.5118882268339764
+  },
+  {
+   "block": "category",
+   "feature": "Sécurité",
+   "unit": "present",
+   "postings_with_it": 15,
+   "pay >= 1000": 1.0175173926052592,
+   "pay >= 1500": 1.5627710332951603,
+   "pay >= 2000": 2.179819779011179,
+   "geometric_mean": 1.513396043938793
+  },
+  {
+   "block": "category",
+   "feature": "Sante",
+   "unit": "present",
+   "postings_with_it": 68,
+   "pay >= 1000": 1.141370611767419,
+   "pay >= 1500": 1.7938387501313748,
+   "pay >= 2000": 1.6974431059928015,
+   "geometric_mean": 1.5147295737302904
+  },
+  {
+   "block": "numeric",
+   "feature": "log_desc_len",
+   "unit": "description e = 2.7 times longer",
+   "postings_with_it": 1777,
+   "pay >= 1000": 1.427263111302613,
+   "pay >= 1500": 1.4853024742770662,
+   "pay >= 2000": 1.9194260035877586,
+   "geometric_mean": 1.59647984457286
+  },
+  {
+   "block": "category",
+   "feature": "Construction",
+   "unit": "present",
+   "postings_with_it": 38,
+   "pay >= 1000": 1.864269888386299,
+   "pay >= 1500": 1.3358369796118403,
+   "pay >= 2000": 1.6622158375402656,
+   "geometric_mean": 1.6056463172831148
+  },
+  {
+   "block": "category",
+   "feature": "Science",
+   "unit": "present",
+   "postings_with_it": 10,
+   "pay >= 1000": 1.3138397896831173,
+   "pay >= 1500": 1.9005284875916788,
+   "pay >= 2000": 1.6981304014107441,
+   "geometric_mean": 1.6185617656624636
+  },
+  {
+   "block": "region",
+   "feature": "Gabès",
+   "unit": "present",
+   "postings_with_it": 10,
+   "pay >= 1000": 1.6819518447045836,
+   "pay >= 1500": 1.623269941249181,
+   "pay >= 2000": 2.003496945399452,
+   "geometric_mean": 1.7619665648255702
+  },
+  {
+   "block": "numeric",
+   "feature": "experience_min_years",
+   "unit": "one more year of experience asked",
+   "postings_with_it": 1777,
+   "pay >= 1000": 2.1103510655506366,
+   "pay >= 1500": 1.713853289711714,
+   "pay >= 2000": 1.6900378790605084,
+   "geometric_mean": 1.8284156490823607
+  },
+  {
+   "block": "category",
+   "feature": "Ressources humaines",
+   "unit": "present",
+   "postings_with_it": 31,
+   "pay >= 1000": 1.418635242979328,
+   "pay >= 1500": 1.5841739549578029,
+   "pay >= 2000": 2.9160469259782853,
+   "geometric_mean": 1.8713543916714044
+  },
+  {
+   "block": "category",
+   "feature": "Developpement des affaires",
+   "unit": "present",
+   "postings_with_it": 45,
+   "pay >= 1000": 2.0782383240576388,
+   "pay >= 1500": 1.6917183958999318,
+   "pay >= 2000": 2.0994082264760934,
+   "geometric_mean": 1.9470335658118074
+  },
+  {
+   "block": "language",
+   "feature": "Allemand",
+   "unit": "present",
+   "postings_with_it": 31,
+   "pay >= 1000": 3.026530860842032,
+   "pay >= 1500": 2.460183460360392,
+   "pay >= 2000": 1.017741610515427,
+   "geometric_mean": 1.9641894651675134
+  },
+  {
+   "block": "contract",
+   "feature": "CDI",
+   "unit": "present",
+   "postings_with_it": 1276,
+   "pay >= 1000": 3.748930007217707,
+   "pay >= 1500": 1.7011412995938147,
+   "pay >= 2000": 1.2044773038468444,
+   "geometric_mean": 1.9730985639006837
+  },
+  {
+   "block": "region",
+   "feature": "Doha",
+   "unit": "present",
+   "postings_with_it": 3,
+   "pay >= 1000": 1.776266142562719,
+   "pay >= 1500": 2.1008877077600743,
+   "pay >= 2000": 2.1707148908265483,
+   "geometric_mean": 2.008343003969705
+  },
+  {
+   "block": "category",
+   "feature": "Centres d'appels",
+   "unit": "present",
+   "postings_with_it": 222,
+   "pay >= 1000": 5.500568648208269,
+   "pay >= 1500": 2.1881296467713582,
+   "pay >= 2000": 1.518669644914518,
+   "geometric_mean": 2.634195381455701
+  },
+  {
+   "block": "contract",
+   "feature": "Freelance / Indépendant",
+   "unit": "present",
+   "postings_with_it": 118,
+   "pay >= 1000": 3.625985008903634,
+   "pay >= 1500": 2.9780342023265676,
+   "pay >= 2000": 3.1426561210785438,
+   "geometric_mean": 3.237557689407638
+  }
+ ]
 }

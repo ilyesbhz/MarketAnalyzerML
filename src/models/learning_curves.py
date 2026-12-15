@@ -22,6 +22,8 @@ underfitting.
    includes the gap between the rules' labels and the truth).
 
 Writes data/models/learning_curves.json and five figures in data/models/figures/.
+
+    python -m src.models.learning_curves --salary-only   # recompute 1-2, keep the saved seniority results
 """
 import json
 import sys
@@ -258,11 +260,15 @@ def main():
         print(f"Redrew 5 figures in {FIG_DIR}")
         return
     labeled, y, groups = salary_data()
-    print("Salary bracket model")
+    print(f"Salary bracket model ({len(labeled)} postings with a stated bracket)")
     salary = salary_curve(labeled, y, groups)
     validation = salary_validation_curve(labeled, y, groups)
-    print("Seniority")
-    seniority, rules, held_out = seniority_curve()
+    if "--salary-only" in sys.argv:          # seniority results do not depend on the salary model
+        saved = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+        seniority, rules, held_out = saved["seniority"], saved["seniority_rules"], "saved"
+    else:
+        print("Seniority")
+        seniority, rules, held_out = seniority_curve()
 
     best_c = plot_all(salary, validation, seniority, rules)
 
@@ -281,7 +287,8 @@ def main():
                                        for m in ("accuracy", "macro_f1")})
     print(f"  rules: accuracy {rules['accuracy']:.3f} | macro F1 {rules['macro_f1']:.3f}")
 
-    OUT_JSON.write_text(json.dumps({"salary": salary, "salary_validation_curve": validation,
+    OUT_JSON.write_text(json.dumps({"salary_postings": len(labeled), "salary": salary,
+                                    "salary_validation_curve": validation,
                                     "salary_best_C": best_c, "salary_C_used": CHOSEN_C,
                                     "seniority": seniority, "seniority_rules": rules}, indent=1), encoding="utf-8")
     print(f"\nSaved: {OUT_JSON} and 5 figures in {FIG_DIR}")

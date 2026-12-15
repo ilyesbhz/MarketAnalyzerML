@@ -132,6 +132,78 @@ and settled by the Legend).
 The rules' 32 false juniors: 17 more "beginners welcome" wordings, 7 "une premiere experience est un
 atout", 4 "avec ou sans experience". Not fixed, so this set stays held out.
 
+**Learned seniority classifier** (`python -m src.models.seniority_classifier`): trained on 556 hand
+labels outside the 500 (and optionally 7,152 rule labels), tested once on the 500.
+
+| Method | Accuracy | Macro F1 |
+|---|---|---|
+| Rules | 0.904 | 0.917 |
+| TF-IDF + logistic regression, full text | 0.598 | 0.514 |
+| Same on "experience sentences" (title + sentences about experience, years, level) | 0.734 | 0.716 |
+| Same + 7,152 weak (rule) labels | 0.858 | 0.867 |
+| Rules + that model when p >= 0.95 (threshold from training CV) | 0.906 | 0.919 |
+| Sentence embeddings (multilingual-e5-base), hand + weak labels | 0.708 | 0.744 |
+| Embeddings + TF-IDF, hand + weak labels (`seniority_embeddings`) | 0.866 | 0.878 |
+| Rules + that model when p >= 0.95 | 0.904 | 0.918 |
+| CamemBERT fine-tuned, hand + weak labels (`seniority_finetune`, GPU) | 0.894 | 0.910 |
+| Rules + CamemBERT when p >= 0.95 | 0.906 | 0.924 |
+| qwen3.5:4b | 0.698 | 0.659 |
+
+Fine-tuned CamemBERT (almanach/camembert-base, 3 epochs, ~7 min on an RTX 4050) is statistically tied
+with the rules (accuracy difference 95% CI -0.03 to +0.01), the only learned model to get there.
+It needs a CUDA build of PyTorch.
+
+Embeddings alone blur the exact numbers that decide a level ("3 ans" vs "5 ans"); with TF-IDF they
+give the best learned model, still 4-7 points below the rules (`sentence-transformers` is needed).
+
+## Salary models: complete evaluation
+
+`python -m src.models.evaluate_salary` (bracket classifier, 1,777 postings, 5-fold CV grouped by
+company, mean ± std over the folds):
+
+| Metric | Final (mixed ordinal) | Previous (logistic regression) | Majority class | Final better on |
+|---|---|---|---|---|
+| Accuracy | 0.642 ± 0.050 | 0.622 ± 0.036 | 0.483 | 4 / 5 folds |
+| Macro F1 | 0.536 ± 0.071 | 0.502 ± 0.039 | 0.162 | 4 / 5 |
+| ROC-AUC (one vs rest) | 0.827 ± 0.021 | 0.815 ± 0.022 | 0.500 | 5 / 5 |
+| Log loss | 0.868 ± 0.076 | 0.941 ± 0.096 | 14.29 | 5 / 5 |
+| RMSE (brackets) | 0.763 ± 0.068 | 0.844 ± 0.062 | 1.278 | 5 / 5 |
+| Within one bracket | 0.945 ± 0.015 | 0.912 ± 0.018 | 0.790 | 5 / 5 |
+| Calibration error | 0.071 ± 0.016 | 0.101 ± 0.032 | 0.517 | 4 / 5 |
+
+Decision rule: a gap smaller than one fold standard deviation is a tie, and the simpler model wins a
+tie. Exact accuracy and macro F1 tie (gaps 0.02 and 0.03 against std 0.05 and 0.07); the final model
+is kept because it is ahead by more than one std on RMSE, within one bracket and calibration (0.033
+against 0.097 over all out-of-fold predictions). Per bracket F1: 0.80, 0.58, 0.35, 0.42. Figures:
+confusion matrix and ROC curves.
+
+`python -m src.models.salary_regression` (Adzuna postings with an exact yearly salary, one model per
+country, log target, 5-fold CV grouped by company, mean ± std over the folds):
+
+| Country (postings) | Ridge RMSE | MAE | R2 | R2 (log) | Median abs. error | lambda chosen | Median baseline R2 |
+|---|---|---|---|---|---|---|---|
+| France (8,161) | 17,249 EUR | 9,351 | 0.362 ± 0.121 | 0.384 ± 0.196 | 14.5% | 3 (1 in one fold) | -0.058 |
+| UK (15,601) | 19,030 GBP | 9,274 | 0.477 ± 0.031 | 0.570 ± 0.030 | 13.7% | 3 | -0.085 |
+| Canada (2,873) | 22,623 CAD | 13,643 | 0.467 ± 0.096 | 0.535 ± 0.043 | 15.4% | 1 | -0.089 |
+| Germany (293) | 26,786 EUR | 17,888 | -0.004 ± 0.261 | 0.002 ± 0.222 | 24.6% | 3 or 10 | -0.294 |
+
+- Ridge, not plain least squares: every country has more feature columns than postings (34,574 for
+  8,161 French postings), so X'X is singular. The penalty lambda (0.1 to 30) is chosen inside each
+  outer training fold by an inner 3-fold company-grouped CV (nested CV), and the training and
+  validation R2 of every lambda give `salary_ridge_validation_curve.png`: in France, lambda = 0.1
+  gives R2 (log) 0.99 on training postings but 0.28 on other companies (overfitting), lambda = 30
+  gives 0.57 and 0.31 (underfitting), the chosen lambda = 3 gives 0.83 and 0.38.
+- Ridge beats gradient boosting (the better tree model) by more than one fold std and on all 5 folds
+  in the UK (R2 log 0.570 vs 0.525) and Canada (0.535 vs 0.424). In France the gap to both tree
+  models (0.384 vs 0.366) is far below the fold std (0.12 to 0.20): a tie, and the simpler ridge is
+  kept (the script applies this decision rule).
+- Gradient boosting is unstable: runs that only read the postings in another order moved its mean
+  R2 (log) by up to 0.03 in France, the UK and Canada, ridge not at all. The query now sorts the postings, so results are
+  reproducible.
+- The French spread comes from one fold where a single company with 209 postings (median 52,000 EUR)
+  is predicted at about half its pay; without it that fold scores 0.50 instead of 0.00.
+- Germany is too small for a useful model.
+
 ## Salary bracket model
 
 Tanitjobs gives salaries only as brackets (TND / month), and about 20% of postings state
@@ -144,7 +216,9 @@ python -m src.models.train_salary --write-db   same, and store them in the datab
 
 - Classes: `<1000`, `1000-1500`, `1500-2000`, `>=2000` (the small top/bottom brackets are merged).
 - Features: title and description (TF-IDF), experience years, education level, category,
-  region, contract types, languages. Rule-based seniority and tools were tested and did
+  region, contract types, languages. Missing experience and education are filled with the median
+  of the training postings, inside the model's pipeline (a median taken on the whole file would let
+  the evaluation postings leak into training). Rule-based seniority and tools were tested and did
   not improve the score; rerun that comparison with `--compare-features`.
 - Model: the average of a balanced logistic regression and an ordinal one; the prediction is the
   median bracket, the confidence its probability.
@@ -155,13 +229,16 @@ python -m src.models.train_salary --write-db   same, and store them in the datab
 
 | Accuracy / macro F1 / within one bracket | New model | Previous (logistic regression) | Majority class |
 |---|---|---|---|
-| Cross-validation (1,458 jobs) | 0.62 / 0.51 / 0.94 | 0.62 / 0.50 / 0.92 | 0.48 / 0.16 / 0.79 |
-| Newest postings (296 jobs) | 0.65 / 0.53 / 0.95 | 0.63 / 0.54 / 0.94 | 0.51 / 0.17 / 0.85 |
-| Newest, unseen companies (164 jobs) | 0.63 / 0.48 / 0.94 | 0.57 / 0.40 / 0.92 | 0.53 / 0.17 / 0.88 |
+| Cross-validation (1,777 jobs, fold means) | 0.64 / 0.54 / 0.95 | 0.62 / 0.50 / 0.91 | 0.48 / 0.16 / 0.79 |
+| Newest postings (364 jobs) | 0.665 / 0.592 / 0.956 | 0.670 / 0.621 / 0.934 | 0.475 / 0.161 / 0.775 |
+| Newest, unseen companies (204 jobs) | 0.667 / 0.568 / 0.971 | 0.676 / 0.612 / 0.956 | 0.525 / 0.172 / 0.819 |
 
-- The confidence is off by about 4 points on average (9 before). `1500-2000` stays the weakest
-  class: right about 28% of the time when predicted. The design was chosen using these same jobs,
-  so expect slightly lower scores on new data.
+- On exact accuracy the two learned models tie; the previous one even finds the rare high brackets a
+  little more often on the newest postings (higher macro F1). The new model is kept for its smaller
+  errors (more often within one bracket) and its confidence, which is off by about 3 points on
+  average (10 for the previous model). `1500-2000` stays the weakest class: right about 32% of the
+  time when predicted. The design was chosen using these same jobs, so expect slightly lower scores
+  on new data.
 - Output: `data/models/salary_bracket_*` (model, metrics, predictions) and the table
   `core.job_salary_prediction`. Estimates are kept apart from stated salaries in
   `core.fact_job` and from Adzuna's own estimates; show them as "estimated" and consider
@@ -200,19 +277,20 @@ labeled 'unspecified' in its training data. As a fallback it changed 3 answers, 
 (a level guessed from the type of job). The rules stay the method used.
 
 **Learning curves and validation curve** (accuracy and log loss, on training and validation
-postings; run of 2 December 2026, 1,646 salary postings). Salary model, company-grouped
+postings; run of 15 December 2026, 1,777 salary postings). Salary model, company-grouped
 cross-validation with 10% to 100% of the training companies:
 
 | Final model | 10% of companies | 50% | 100% |
 |---|---|---|---|
-| Validation accuracy | 0.590 | 0.617 | 0.628 |
-| Training / validation log loss | 0.39 / 1.04 | 0.44 / 0.91 | 0.47 / 0.88 |
+| Validation accuracy | 0.581 | 0.628 | 0.642 |
+| Training / validation log loss | 0.38 / 1.04 | 0.44 / 0.91 | 0.47 / 0.87 |
 
 It overfits moderately, and the gap narrows with more data while the validation loss is still
 falling slowly. The previous logistic regression overfits much more (training loss 0.24,
-validation 0.96). Validation curve over C: underfitting at C = 0.01 (losses 0.93 / 0.98),
-overfitting from C = 10 (training accuracy 1.00, validation loss 1.07 to 1.42), lowest validation
-loss at C = 0.3 (0.879), practically equal to the C = 0.5 used (0.883, best validation accuracy).
+validation 0.94). Validation curve over C: underfitting at C = 0.01 (losses 0.92 / 0.97),
+overfitting from C = 10 (training accuracy 1.00, validation loss 1.05 to 1.40), lowest validation
+loss at C = 0.3 (0.866), practically equal to the C = 0.5 used (0.868, best validation accuracy).
+`python -m src.models.learning_curves --salary-only` reruns only the salary part.
 Seniority: a model on hand labels stays at the majority-class level up to 236 labels; on the
 rules' labels it improves with more postings (macro F1 0.22 to 0.64 with 5,892). Its overfitting
 gap (training vs held-out rule labels) shrinks from 0.37 to 0.14, but the gap between held-out rule
@@ -220,12 +298,30 @@ labels and hand labels stays at about 0.23: more rule-labeled data makes a bette
 not a better model than them. `python -m src.models.learning_curves --plot-only` redraws the figures.
 
 **What drives the salary model.** Shuffling a group of features on held-out postings costs exact
-accuracy: experience asked 7.5 points, contract types 7.2 (SIVP and internships lower the bracket,
-freelance and CDI raise it), job category 2.2, education 1.3, region 1.2; title and description
-about 1 point each, because they carry overlapping information (shuffling one leaves the other).
-Pay-raising words and categories include *responsable*, *directeur*, *sales*, *consultant*, call
-centres, human resources and business development; *technicien*, *agent*, *assistante*,
-*vendeur/vendeuse* and teaching lower it. These are the model's associations, not causes.
+accuracy: experience asked 7.7 points, contract types 7.6, job category 4.2; the other groups 1.3 to
+1.6 points each, about their variation between folds (title and description overlap, so shuffling
+one leaves the other). Pay-raising words and categories include *responsable*, *sales*,
+*executive*, *directeur*, call centres, business development and human resources; *agent*,
+*technicien*, *assistante*, *comptable*, *vendeur/vendeuse*, finance, teaching and administration
+lower it.
+
+Odds ratios of the three "pay above 1,000 / 1,500 / 2,000 TND" logistic regressions (exp of the
+coefficient, other features fixed; experience and education per year, after undoing the scaling):
+
+| Feature (postings) | >= 1,000 | >= 1,500 | >= 2,000 |
+|---|---|---|---|
+| SIVP first-job contract (797) | 0.37 | 0.26 | 0.16 |
+| CDI (1,276) | 3.75 | 1.70 | 1.20 |
+| Freelance (118) | 3.63 | 2.98 | 3.14 |
+| One more year of experience asked | 2.11 | 1.71 | 1.69 |
+| One more year of study asked (Bac+N) | 1.37 | 1.31 | 1.19 |
+| Call centres (222) | 5.50 | 2.19 | 1.52 |
+| German (31) | 3.03 | 2.46 | 1.02 |
+| Arabic (716) | 0.64 | 0.57 | 0.58 |
+
+They are conditional on everything else in the posting (words included) and shrunk toward 1 by the
+regularisation: the model's associations, not causes. All of them, for fields in at least 30
+postings, are printed by `explain_salary` and saved in `salary_explanation.json`.
 
 ## Folder structure
 
