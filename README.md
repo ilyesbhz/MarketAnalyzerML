@@ -224,7 +224,7 @@ python -m src.models.train_salary --write-db   same, and store them in the datab
   median bracket, the confidence its probability.
 - Evaluation: 5-fold cross-validation grouped by company, then a time-based hold-out (train on
   older postings, test on the newest 20%), reported for all postings and for companies the model
-  has never seen. The second is closer to real use: about 85% of the postings without a stated
+  has never seen. The second is closer to real use: 82% of the postings without a stated
   salary come from companies that never state one.
 
 | Accuracy / macro F1 / within one bracket | New model | Previous (logistic regression) | Majority class |
@@ -254,9 +254,13 @@ The daily pipeline retrains the model and refreshes the table (step `salary_mode
 python -m src.models.weak_seniority     seniority classifier trained on the rules' labels
 python -m src.models.learning_curves    would more labeled data help?
 python -m src.models.explain_salary     what the salary model relies on
+python -m src.models.explore_data       class balance, rank correlations, Adzuna outliers
+python -m src.models.selection_bias     do the postings that state a salary look like the others?
+python -m src.models.decision_trees     pruned decision trees as readable baselines
 ```
 
-Outputs: `data/models/{weak_seniority,learning_curves,salary_explanation}*` and figures in
+Outputs: `data/models/{weak_seniority,learning_curves,salary_explanation}*`,
+`data/models/{data_exploration,selection_bias,decision_tree_metrics}.json` and figures in
 `data/models/figures/`.
 
 **Weak supervision.** A TF-IDF + class-balanced logistic regression is trained on 7,170 postings
@@ -323,6 +327,55 @@ They are conditional on everything else in the posting (words included) and shru
 regularisation: the model's associations, not causes. All of them, for fields in at least 30
 postings, are printed by `explain_salary` and saved in `salary_explanation.json`.
 
+**Data exploration** (`explore_data`, run of 15 December 2026).
+- Brackets: 858 / 546 / 198 / 175 postings (48% / 31% / 11% / 10%). Always answering `<1000` already
+  gives 0.483 accuracy, so models are also compared on macro F1 and per-bracket scores, and the
+  multinomial part of the salary model uses `class_weight="balanced"`.
+- Spearman correlation with the bracket: experience asked 0.54, education 0.26, description length
+  0.30 (Pearson within 0.02 of each). Within SIVP postings education drops to 0.16 (0.36 for the
+  others): 68% of SIVP postings pay under 1,000 TND, so the bracket has little room to vary.
+- Adzuna outliers: the IQR rule on the log salary, per country, flags 1,110 postings (France 42 low /
+  379 high, UK 166 / 476). Most are real: doctors, lawyers, directors and contractors at the top,
+  part-time jobs at the bottom. The fixed 8,000-400,000 bounds of `salary_regression` remove only 94
+  of them (83 UK postings, 72 at exactly 5,000 GBP, and 11 above 400,000); the rest are kept.
+  Figure `adzuna_salary_outliers.png`.
+
+**Selection bias** (`selection_bias`). The 1,777 postings that state a bracket ask for less than the
+6,832 others (experience 1.17 vs 1.80 years, education Bac+2.37 vs 3.14, SIVP 45% vs 35%), and a
+classifier tells the two groups apart with ROC-AUC 0.74 (company-grouped CV). Each labeled posting is
+reweighted by P(not stated | x) / P(stated | x), clipped to [0.1, 10] (effective sample 1,036 of
+1,777); `SalaryMix.fit` takes an optional `sample_weight` for this. Same folds as `evaluate_salary`:
+
+| Salary model | Accuracy | Reweighted accuracy | Macro F1 | MAE (brackets) |
+|---|---|---|---|---|
+| Final model | 0.642 ± 0.050 | 0.607 ± 0.053 | 0.536 | 0.426 |
+| Trained with the weights | 0.622 ± 0.043 | 0.594 ± 0.064 | 0.509 | 0.446 |
+
+Training with the weights is worse on every measure, so the model is unchanged; the reweighted score
+estimates its accuracy on postings like the ones without a salary (about 0.61). Those postings
+probably pay more: the mean predicted probability of `>=2000` is 17% on them, against 9.8% among the
+stated brackets (counting predicted brackets gives 11%: the median decision pulls toward the middle).
+All of this assumes equal pay for equal features in both groups, which the data cannot check.
+
+**Decision trees** (`decision_trees`): cost-complexity pruning, alpha chosen by 5-fold CV. Seniority,
+on the evidence the rules read, learned from the 556 hand labels and tested on the 500 held-out
+postings:
+
+| Seniority | Leaves | CV accuracy | Test accuracy | Same answer as the rules |
+|---|---|---|---|---|
+| Rules | - | - | 0.904 | - |
+| Unpruned tree | 32 | 0.879 ± 0.038 | 0.874 | 95.0% |
+| Pruned, best CV accuracy | 7 | 0.888 ± 0.041 | 0.882 | 94.4% |
+| Pruned, smallest within one std | 5 | 0.863 ± 0.031 | 0.780 | 84.2% |
+
+The 7-leaf tree (`seniority_tree.png`) relearns the rules (no years asked: junior word -> junior, intern
+title -> intern, 'senior' title -> senior; years: up to 1 junior, 2-3 mid, 4+ senior, where the rules
+say 5+) but stays below them (accuracy difference 95% CI -0.042 to -0.002). The 5-leaf tree drops
+'senior' in the title and 'up to 1 year = junior', rare in the hand labels but common in the test set.
+Salary bracket, structured fields only, alpha by nested grouped CV (`salary_tree.png`): accuracy
+0.579 ± 0.032, macro F1 0.406, ROC-AUC 0.741, against 0.608 / 0.513 / 0.807 for the final model on the
+same fields and 0.642 / 0.536 / 0.827 with the text too.
+
 ## Folder structure
 
 ```
@@ -336,7 +389,8 @@ src/
   database/          schema setup, loading, extraction, summaries
   extraction/        rules.py (dictionary and rules), llm_extract.py (Ollama)
   evaluation/        labeling samples and scoring
-  models/            train_classifiers.py (rules vs trained models), train_salary.py (salary bracket)
+  models/            train_classifiers.py (rules vs trained models), train_salary.py (salary bracket),
+                     evaluation and analysis scripts (see Model analysis)
   quality/           data-quality checks
   export/            JSON exports and web app import
   pipeline/          run_daily.py

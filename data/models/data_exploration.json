@@ -1,0 +1,255 @@
+{
+ "salary_class_balance": {
+  "postings": 1777,
+  "brackets": {
+   "<1000": {
+    "postings": 858,
+    "share": 0.48283624085537424
+   },
+   "1000-1500": {
+    "postings": 546,
+    "share": 0.3072594259988745
+   },
+   "1500-2000": {
+    "postings": 198,
+    "share": 0.11142374788970175
+   },
+   ">=2000": {
+    "postings": 175,
+    "share": 0.09848058525604952
+   }
+  },
+  "largest_to_smallest": 4.902857142857143,
+  "majority_class_accuracy": 0.48283624085537424
+ },
+ "rank_correlations": {
+  "experience asked (years)": {
+   "postings": 1646,
+   "spearman": 0.5411714313005768,
+   "pearson": 0.5441559856590253,
+   "SIVP postings": {
+    "postings": 742,
+    "spearman": 0.37196174477828775
+   },
+   "other postings": {
+    "postings": 904,
+    "spearman": 0.49388744776678806
+   }
+  },
+  "education asked (Bac+N)": {
+   "postings": 1417,
+   "spearman": 0.2637997834657069,
+   "pearson": 0.2530907094211024,
+   "SIVP postings": {
+    "postings": 673,
+    "spearman": 0.16434728642963664
+   },
+   "other postings": {
+    "postings": 744,
+    "spearman": 0.3601146098296347
+   }
+  },
+  "description length (log)": {
+   "postings": 1777,
+   "spearman": 0.2956058465499433,
+   "pearson": 0.2771024777605234,
+   "SIVP postings": {
+    "postings": 797,
+    "spearman": 0.16773526250257204
+   },
+   "other postings": {
+    "postings": 980,
+    "spearman": 0.29435144928305873
+   }
+  }
+ },
+ "adzuna_outliers": {
+  "fr": {
+   "country": "France (EUR)",
+   "postings": 8164,
+   "median": 37500.0,
+   "q1": 30550.0,
+   "q3": 47000.0,
+   "raw_scale": {
+    "upper_fence": 71675.0,
+    "flagged_high": 636,
+    "flagged_low": 0
+   },
+   "log_scale": {
+    "lower_fence": 16009.628323683859,
+    "upper_fence": 89686.65424142768,
+    "flagged_low": 42,
+    "flagged_high": 379,
+    "part_time_share_flagged_low": 0.35714285714285715,
+    "part_time_share_all": 0.03294953454189123,
+    "lowest": [
+     {
+      "salary": 15000.0,
+      "title": "CHARGÉ DE MARKETING DIGITAL /X H/F"
+     },
+     {
+      "salary": 15000.0,
+      "title": "UNE RESPONSABLE D’ÉQUIPE VIE ASSOCIATIVEE H/F"
+     },
+     {
+      "salary": 15000.0,
+      "title": "CDD - Conseiller(e) de Vente Etienne Marcel (H/F) Temps par"
+     }
+    ],
+    "highest": [
+     {
+      "salary": 600000.0,
+      "title": "Account Executive - Acquisition"
+     },
+     {
+      "salary": 517764.0,
+      "title": "Spécialiste Pricing Epicerie (F/H)"
+     },
+     {
+      "salary": 425514.5,
+      "title": "Sales (France)"
+     }
+    ]
+   },
+   "removed_by_bounds": {
+    "below": 0,
+    "above": 3
+   }
+  },
+  "gb": {
+   "country": "United Kingdom (GBP)",
+   "postings": 15686,
+   "median": 34320.0,
+   "q1": 28000.0,
+   "q3": 47500.0,
+   "raw_scale": {
+    "upper_fence": 76750.0,
+    "flagged_high": 1033,
+    "flagged_low": 0
+   },
+   "log_scale": {
+    "lower_fence": 12672.277187889109,
+    "upper_fence": 104953.51232303231,
+    "flagged_low": 166,
+    "flagged_high": 476,
+    "part_time_share_flagged_low": 0.30120481927710846,
+    "part_time_share_all": 0.11838582175188066,
+    "lowest": [
+     {
+      "salary": 5000.0,
+      "title": "Admin Support Assistant - ABS48859"
+     },
+     {
+      "salary": 5000.0,
+      "title": "Cleaner - Woodfarm High School - ERN06672"
+     },
+     {
+      "salary": 5000.0,
+      "title": "Cleaner - DGA13814"
+     }
+    ],
+    "highest": [
+     {
+      "salary": 500000.0,
+      "title": "Complex Injury Large Loss Lawyer"
+     },
+     {
+      "salary": 432000.0,
+      "title": "Wedding Manager"
+     },
+     {
+      "salary": 400000.0,
+      "title": "Corporate Partnerships Manager"
+     }
+    ]
+   },
+   "removed_by_bounds": {
+    "below": 83,
+    "above": 2
+   }
+  },
+  "ca": {
+   "country": "Canada (CAD)",
+   "postings": 2879,
+   "median": 55000.0,
+   "q1": 42640.0,
+   "q3": 75920.0,
+   "raw_scale": {
+    "upper_fence": 125840.0,
+    "flagged_high": 131,
+    "flagged_low": 0
+   },
+   "log_scale": {
+    "lower_fence": 17947.695426419337,
+    "upper_fence": 180370.16581163634,
+    "flagged_low": 2,
+    "flagged_high": 43,
+    "part_time_share_flagged_low": 0.5,
+    "part_time_share_all": 0.15317818687044113,
+    "lowest": [
+     {
+      "salary": 16640.0,
+      "title": "Unit Clerk (Peri-Anaesthesia Care Unit)"
+     },
+     {
+      "salary": 17180.0,
+      "title": "Bus Driver - HHardcastle"
+     }
+    ],
+    "highest": [
+     {
+      "salary": 585000.0,
+      "title": "Professional Development Facilitator, Edmonton Area (1099 Contract, Flexible Schedule)"
+     },
+     {
+      "salary": 540800.0,
+      "title": "Data Scientist - Remote"
+     },
+     {
+      "salary": 520000.0,
+      "title": "Full Stack Engineer"
+     }
+    ]
+   },
+   "removed_by_bounds": {
+    "below": 0,
+    "above": 6
+   }
+  },
+  "de": {
+   "country": "Germany (EUR)",
+   "postings": 293,
+   "median": 52500.0,
+   "q1": 37440.0,
+   "q3": 69000.0,
+   "raw_scale": {
+    "upper_fence": 116340.0,
+    "flagged_high": 8,
+    "flagged_low": 0
+   },
+   "log_scale": {
+    "lower_fence": 14964.629333855684,
+    "upper_fence": 172631.07173362823,
+    "flagged_low": 0,
+    "flagged_high": 2,
+    "part_time_share_flagged_low": null,
+    "part_time_share_all": 0.03754266211604096,
+    "lowest": [],
+    "highest": [
+     {
+      "salary": 325000.0,
+      "title": "Förderexperte Fördermittelmanagement (m/w/d)"
+     },
+     {
+      "salary": 177500.0,
+      "title": "Leiter Entwicklung (m/w/d)High-Tech für die Halbl"
+     }
+    ]
+   },
+   "removed_by_bounds": {
+    "below": 0,
+    "above": 0
+   }
+  }
+ }
+}

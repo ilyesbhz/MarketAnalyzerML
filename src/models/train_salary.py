@@ -151,10 +151,12 @@ class SalaryMix:
         self.features = features(extra)
         self.C = C
 
-    def fit(self, X, y):
+    def fit(self, X, y, sample_weight=None):
+        """sample_weight (optional): a weight per posting, used by selection_bias to reweight them."""
         Z = self.features.fit_transform(X)
-        self.multinomial = LogisticRegression(max_iter=3000, C=self.C, class_weight="balanced").fit(Z, y)
-        self.thresholds = [LogisticRegression(max_iter=3000, C=self.C).fit(Z, y > k)
+        self.multinomial = LogisticRegression(max_iter=3000, C=self.C, class_weight="balanced").fit(
+            Z, y, sample_weight=sample_weight)
+        self.thresholds = [LogisticRegression(max_iter=3000, C=self.C).fit(Z, y > k, sample_weight=sample_weight)
                            for k in range(len(BRACKETS) - 1)]
         return self
 
