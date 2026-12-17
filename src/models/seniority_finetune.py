@@ -52,22 +52,14 @@ def predict_proba(model, tok, texts, device):
     return np.vstack(out)
 
 
-def main():
-    if not torch.cuda.is_available():
-        raise SystemExit("No CUDA GPU visible to PyTorch: install a CUDA build of torch first.")
-    torch.manual_seed(SEED)
-    np.random.seed(SEED)
-    device = torch.device("cuda")
-    hand, weak, test = load()
-    hand_tr, hand_va = train_test_split(hand, test_size=0.2, stratify=hand["seniority"], random_state=SEED)
-    train = pd.concat([weak, hand_tr], ignore_index=True)
-    weights = np.r_[np.ones(len(weak)), np.full(len(hand_tr), HAND_WEIGHT)]
+def fine_tune(train, weights, validation, device, seed=SEED, log=print):
+    """CamemBERT fine-tuned on train["cue"] / train["seniority"] (one weight per posting); the epoch with the
+    best accuracy on validation is kept. Returns the model, its tokenizer and the history."""
+    torch.manual_seed(seed)
+    np.random.seed(seed)
     y = train["seniority"].map(CLASSES.index).to_numpy()
     counts = np.bincount(y, minlength=len(CLASSES))
     class_w = torch.tensor(len(y) / (len(CLASSES) * np.maximum(counts, 1)), dtype=torch.float, device=device)
-    print(f"Train: {len(weak)} weak + {len(hand_tr)} hand | validation: {len(hand_va)} hand | test: {len(test)} "
-          f"| GPU: {torch.cuda.get_device_name(0)}")
-
     tok = AutoTokenizer.from_pretrained(MODEL)
     model = AutoModelForSequenceClassification.from_pretrained(MODEL, num_labels=len(CLASSES)).to(device)
     ids, mask = encode(tok, train["cue"])
@@ -96,16 +88,30 @@ def main():
             sched.step()
             total += loss.item()
             if b % 100 == 0:
-                print(f"  epoch {epoch} batch {b}/{len(loader)} loss {total / b:.3f}")
-        p_va = predict_proba(model, tok, hand_va["cue"], device)
-        acc = accuracy_score(hand_va["seniority"], np.asarray(CLASSES)[p_va.argmax(axis=1)])
+                log(f"  epoch {epoch} batch {b}/{len(loader)} loss {total / b:.3f}")
+        p_va = predict_proba(model, tok, validation["cue"], device)
+        acc = accuracy_score(validation["seniority"], np.asarray(CLASSES)[p_va.argmax(axis=1)])
         history.append({"epoch": epoch, "train_loss": total / len(loader), "validation_accuracy": acc})
-        print(f"epoch {epoch}: train loss {total / len(loader):.3f} | validation accuracy {acc:.3f} | "
-              f"{time.time() - t0:.0f} s")
+        log(f"epoch {epoch}: train loss {total / len(loader):.3f} | validation accuracy {acc:.3f} | "
+            f"{time.time() - t0:.0f} s")
         if acc > best_acc:
             best_acc = acc
             best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
     model.load_state_dict(best_state)
+    return model, tok, history
+
+
+def main():
+    if not torch.cuda.is_available():
+        raise SystemExit("No CUDA GPU visible to PyTorch: install a CUDA build of torch first.")
+    device = torch.device("cuda")
+    hand, weak, test = load()
+    hand_tr, hand_va = train_test_split(hand, test_size=0.2, stratify=hand["seniority"], random_state=SEED)
+    train = pd.concat([weak, hand_tr], ignore_index=True)
+    weights = np.r_[np.ones(len(weak)), np.full(len(hand_tr), HAND_WEIGHT)]
+    print(f"Train: {len(weak)} weak + {len(hand_tr)} hand | validation: {len(hand_va)} hand | test: {len(test)} "
+          f"| GPU: {torch.cuda.get_device_name(0)}")
+    model, tok, history = fine_tune(train, weights, hand_va, device)
     best_epoch = max(history, key=lambda h: h["validation_accuracy"])["epoch"]
 
     p_va = predict_proba(model, tok, hand_va["cue"], device)

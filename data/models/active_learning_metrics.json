@@ -1,0 +1,370 @@
+{
+ "pool": 7429,
+ "labels": 300,
+ "who_is_right": {
+  "disagreement": {
+   "postings": 200,
+   "rules_right": 115,
+   "camembert_right": 76,
+   "both_right": 0,
+   "neither": 9,
+   "rules_label_wrong_share": 0.425
+  },
+  "random": {
+   "postings": 100,
+   "rules_right": 97,
+   "camembert_right": 97,
+   "both_right": 97,
+   "neither": 3,
+   "rules_label_wrong_share": 0.03
+  }
+ },
+ "rules": {
+  "accuracy": 0.904,
+  "macro_f1": 0.9170116038880242
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "runs": {
+  "none": [
+   {
+    "seed": 0,
+    "new_labels": 0,
+    "threshold": 0.95,
+    "best_epoch": 3,
+    "camembert": {
+     "accuracy": 0.888,
+     "macro_f1": 0.9
+    },
+    "hybrid": {
+     "accuracy": 0.886,
+     "macro_f1": 0.898
+    },
+    "restored_from_log": true
+   },
+   {
+    "seed": 1,
+    "new_labels": 0,
+    "threshold": 0.95,
+    "best_epoch": 2,
+    "camembert": {
+     "accuracy": 0.896,
+     "macro_f1": 0.91
+    },
+    "hybrid": {
+     "accuracy": 0.9,
+     "macro_f1": 0.918
+    },
+    "restored_from_log": true
+   },
+   {
+    "seed": 2,
+    "new_labels": 0,
+    "threshold": 0.95,
+    "best_epoch": 2,
+    "camembert": {
+     "accuracy": 0.89,
+     "macro_f1": 0.904
+    },
+    "hybrid": {
+     "accuracy": 0.91,
+     "macro_f1": 0.926
+    },
+    "restored_from_log": true
+   }
+  ],
+  "100 random postings": [
+   {
+    "seed": 0,
+    "new_labels": 100,
+    "threshold": 0.8,
+    "best_epoch": 3,
+    "camembert": {
+     "accuracy": 0.894,
+     "macro_f1": 0.912
+    },
+    "hybrid": {
+     "accuracy": 0.9,
+     "macro_f1": 0.915
+    },
+    "restored_from_log": true
+   },
+   {
+    "seed": 1,
+    "new_labels": 100,
+    "threshold": 0.85,
+    "best_epoch": 3,
+    "camembert": {
+     "accuracy": 0.888,
+     "macro_f1": 0.909
+    },
+    "hybrid": {
+     "accuracy": 0.894,
+     "macro_f1": 0.915
+    },
+    "restored_from_log": true
+   },
+   {
+    "seed": 2,
+    "new_labels": 100,
+    "threshold": 0.85,
+    "best_epoch": 3,
+    "camembert": {
+     "accuracy": 0.898,
+     "macro_f1": 0.913
+    },
+    "hybrid": {
+     "accuracy": 0.902,
+     "macro_f1": 0.919
+    },
+    "restored_from_log": true
+   }
+  ],
+  "100 disagreements": [
+   {
+    "seed": 0,
+    "new_labels": 100,
+    "threshold": 0.95,
+    "best_epoch": 2,
+    "camembert": {
+     "accuracy": 0.912,
+     "macro_f1": 0.918
+    },
+    "hybrid": {
+     "accuracy": 0.922,
+     "macro_f1": 0.931
+    },
+    "restored_from_log": true
+   },
+   {
+    "seed": 1,
+    "new_labels": 100,
+    "threshold": 0.95,
+    "best_epoch": 2,
+    "camembert": {
+     "accuracy": 0.9,
+     "macro_f1": 0.9080110645664103
+    },
+    "hybrid": {
+     "accuracy": 0.906,
+     "macro_f1": 0.9151461331176343
+    }
+   },
+   {
+    "seed": 2,
+    "new_labels": 100,
+    "threshold": 0.7,
+    "best_epoch": 2,
+    "camembert": {
+     "accuracy": 0.878,
+     "macro_f1": 0.8900721616080224
+    },
+    "hybrid": {
+     "accuracy": 0.882,
+     "macro_f1": 0.8934134563656515
+    }
+   }
+  ],
+  "200 disagreements": [
+   {
+    "seed": 0,
+    "new_labels": 200,
+    "threshold": 0.8,
+    "best_epoch": 1,
+    "camembert": {
+     "accuracy": 0.87,
+     "macro_f1": 0.886669587432514
+    },
+    "hybrid": {
+     "accuracy": 0.894,
+     "macro_f1": 0.9111156273381191
+    }
+   },
+   {
+    "seed": 1,
+    "new_labels": 200,
+    "threshold": 0.95,
+    "best_epoch": 2,
+    "camembert": {
+     "accuracy": 0.912,
+     "macro_f1": 0.9156456584625599
+    },
+    "hybrid": {
+     "accuracy": 0.914,
+     "macro_f1": 0.9208677710457194
+    }
+   },
+   {
+    "seed": 2,
+    "new_labels": 200,
+    "threshold": 0.7,
+    "best_epoch": 2,
+    "camembert": {
+     "accuracy": 0.914,
+     "macro_f1": 0.9217774111899004
+    },
+    "hybrid": {
+     "accuracy": 0.914,
+     "macro_f1": 0.9217774111899004
+    }
+   }
+  ]
+ },
+ "summary": {
+  "none": {
+   "camembert accuracy": {
+    "mean": 0.8913333333333333,
+    "std": 0.003399346342395193,
+    "values": [
+     0.888,
+     0.896,
+     0.89
+    ]
+   },
+   "camembert macro_f1": {
+    "mean": 0.9046666666666666,
+    "std": 0.0041096093353126546,
+    "values": [
+     0.9,
+     0.91,
+     0.904
+    ]
+   },
+   "hybrid accuracy": {
+    "mean": 0.8986666666666667,
+    "std": 0.009843215373488942,
+    "values": [
+     0.886,
+     0.9,
+     0.91
+    ]
+   },
+   "hybrid macro_f1": {
+    "mean": 0.914,
+    "std": 0.011775681155103806,
+    "values": [
+     0.898,
+     0.918,
+     0.926
+    ]
+   }
+  },
+  "100 random postings": {
+   "camembert accuracy": {
+    "mean": 0.8933333333333334,
+    "std": 0.0041096093353126546,
+    "values": [
+     0.894,
+     0.888,
+     0.898
+    ]
+   },
+   "camembert macro_f1": {
+    "mean": 0.9113333333333333,
+    "std": 0.0016996731711975963,
+    "values": [
+     0.912,
+     0.909,
+     0.913
+    ]
+   },
+   "hybrid accuracy": {
+    "mean": 0.8986666666666667,
+    "std": 0.003399346342395193,
+    "values": [
+     0.9,
+     0.894,
+     0.902
+    ]
+   },
+   "hybrid macro_f1": {
+    "mean": 0.9163333333333333,
+    "std": 0.0018856180831641283,
+    "values": [
+     0.915,
+     0.915,
+     0.919
+    ]
+   }
+  },
+  "100 disagreements": {
+   "camembert accuracy": {
+    "mean": 0.8966666666666666,
+    "std": 0.01407914138796193,
+    "values": [
+     0.912,
+     0.9,
+     0.878
+    ]
+   },
+   "camembert macro_f1": {
+    "mean": 0.9053610753914776,
+    "std": 0.011554447088532647,
+    "values": [
+     0.918,
+     0.9080110645664103,
+     0.8900721616080224
+    ]
+   },
+   "hybrid accuracy": {
+    "mean": 0.9033333333333333,
+    "std": 0.016438437341250618,
+    "values": [
+     0.922,
+     0.906,
+     0.882
+    ]
+   },
+   "hybrid macro_f1": {
+    "mean": 0.913186529827762,
+    "std": 0.015407078446490228,
+    "values": [
+     0.931,
+     0.9151461331176343,
+     0.8934134563656515
+    ]
+   }
+  },
+  "200 disagreements": {
+   "camembert accuracy": {
+    "mean": 0.8986666666666667,
+    "std": 0.02028683207293727,
+    "values": [
+     0.87,
+     0.912,
+     0.914
+    ]
+   },
+   "camembert macro_f1": {
+    "mean": 0.9080308856949914,
+    "std": 0.015310745583221451,
+    "values": [
+     0.886669587432514,
+     0.9156456584625599,
+     0.9217774111899004
+    ]
+   },
+   "hybrid accuracy": {
+    "mean": 0.9073333333333333,
+    "std": 0.009428090415820642,
+    "values": [
+     0.894,
+     0.914,
+     0.914
+    ]
+   },
+   "hybrid macro_f1": {
+    "mean": 0.917920269857913,
+    "std": 0.004825918300497581,
+    "values": [
+     0.9111156273381191,
+     0.9208677710457194,
+     0.9217774111899004
+    ]
+   }
+  }
+ }
+}

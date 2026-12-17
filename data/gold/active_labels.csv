@@ -1,0 +1,301 @@
+n,job_id,seniority,evidence,uncertain
+1,2069441,unspecified,"diplômé ou ayant une expérience, no years",0
+2,2067298,intern,Stagiaires in title,0
+3,2070414,unspecified,conseiller senior only as a career step,0
+4,2066564,unspecified,Débutant(e)s accepté(e)s alone,0
+5,2064890,unspecified,no level or years,0
+6,2058367,unspecified,no level or years,0
+7,2070451,unspecified,conseiller senior only as a career step,0
+8,2057717,intern,"recrute Master Qualité, stagiaire",0
+9,2059519,unspecified,senior refers to colleagues,0
+10,1978690,unspecified,no level or years,0
+11,2063761,unspecified,moins de 3 ans = children's age,0
+12,2068613,junior,au moins une année d'expérience,0
+13,2051978,mid,2 à 4 ans (lower 2),0
+14,2067334,unspecified,"training course of 2 years, not experience",1
+15,2067025,junior,"Seniority: Junior / Early Mid-Level (lower), though minimum 2 years",1
+16,2080742,unspecified,no level or years,0
+17,2061446,junior,"expérience souhaitable (1-2 ans), lower 1",0
+18,2069365,junior,Expérience : à partir d'un an,0
+19,2078743,unspecified,no level or years,0
+20,2064753,mid,Entre 3 et 5 ans,0
+21,2068134,unspecified,no level or years,0
+22,2072649,unspecified,no level or years,0
+23,2083102,unspecified,débutant(e) accepté(e) alone,1
+24,2064772,unspecified,no level or years,0
+25,2079183,unspecified,"expérience patient, not experience asked",0
+26,2056460,unspecified,no level or years,0
+27,2050606,mid,entre 3 et 5 ans,0
+28,2057379,senior,Commercial(e) B2B Sénior,0
+29,2075700,junior,moins d'un an d'expérience,0
+30,2060828,unspecified,no level or years,0
+31,2023460,unspecified,SIVP or CDI if experienced: both welcome,0
+32,2078787,mid,expérience minimale de trois ans,0
+33,2077672,senior,SENIOR in title,0
+34,2077602,unspecified,"expérience un atout, débutants acceptés",0
+35,1945716,junior,minimum 1 an (Confirmé alone not evidence),0
+36,2067491,unspecified,no level or years,0
+37,2062857,senior,10 ans d'expérience ou plus,0
+38,2081993,unspecified,débutant(e) accepté(e) alone,0
+39,2071401,unspecified,âge 40 ans = person age; experience without years,0
+40,2083446,senior,5 à 8 ans d'expérience,0
+41,2067794,senior,au moins 5 ans,0
+42,2054836,junior,nouvellement diplômé(e),0
+43,2058259,junior,minimum 1 an d'expérience,0
+44,2067296,unspecified,"juniors et stagiaires acceptés / bienvenus, CDI/CDD/Stage: welcome wording",1
+45,2047390,unspecified,no level or years,0
+46,2061993,unspecified,"stages as prior experience, atout",0
+47,2077363,junior,au moins un an souhaitée,0
+48,2066296,unspecified,no level or years,0
+49,2077528,junior,1 à 3 ans (lower 1),0
+50,2079369,unspecified,no level or years,0
+51,2069089,senior,5 à 10 ans,0
+52,2082061,senior,5 ans d'expérience in title,0
+53,2080679,unspecified,3 ans = children's age; expérience exigée alone,0
+54,2033906,junior,1 to 3 years (lower 1),0
+55,2018298,junior,Juniors in title,0
+56,2063490,unspecified,"solide expérience, no years",0
+57,2075159,junior,à partir d'un an,0
+58,2062862,unspecified,débutant(e) accepté(e) alone,0
+59,2053219,senior,au moins dix ans,0
+60,2052788,senior,5 à 10 ans,0
+61,2057162,unspecified,ni stage ni débutant: no level word or years,0
+62,2079152,unspecified,"expérience atout, débutants bienvenus",0
+63,2053968,unspecified,no level or years,0
+64,2053220,senior,au moins dix ans,0
+65,2049397,unspecified,"débutants ou expérimentés, CIVP",0
+66,2075602,unspecified,CIVP alone; prior stage appreciated,0
+67,2036836,unspecified,no level or years,0
+68,2049504,unspecified,sans ou avec expérience,0
+69,2080293,junior,"Comptable junior in title, though 2 à 3 ans",1
+70,2063369,unspecified,40 ans = company age,0
+71,2064280,unspecified,80 ans = company age,0
+72,1986919,unspecified,100 ans = company age,0
+73,2050303,unspecified,80 ans = company age,0
+74,2078828,unspecified,no level or years,0
+75,2078946,unspecified,no level or years,0
+76,2082623,unspecified,no level or years,0
+77,2059211,junior,expérience de 0 à 12 mois,0
+78,2057292,unspecified,no level or years,0
+79,2058865,unspecified,expérience pas obligatoire,0
+80,2054486,mid,"Mid-Level to Senior, minimum 4 years",0
+81,2069819,unspecified,no level or years,0
+82,2074258,unspecified,"supervises stages and PFE, not an internship",0
+83,2063493,unspecified,no level or years,0
+84,2046997,intern,recherchons une stagiaire,0
+85,2067078,junior,Jeune Chef de projet in title,1
+86,2060028,junior,au moins un an,0
+87,2067331,unspecified,"training course of 2 years, not experience",1
+88,2051005,senior,"""Senior"" in title",0
+89,2078590,mid,au moins 2 ans,0
+90,2075160,junior,minimum d'un an,0
+91,2051796,unspecified,no level or years,0
+92,2064341,junior,minimum 6 mois (19 ans = company age),0
+93,2070553,unspecified,"débutants acceptés, jeunes diplômés encouragés",0
+94,2053249,mid,minimum de deux ans d'expérience,0
+95,2061332,senior,"auditeur comptable senior, though 2 à 3 ans",1
+96,2050419,junior,au moins une année d'expérience,0
+97,2075457,unspecified,juniors are the people supervised,0
+98,2056357,junior,minimum 6 mois,0
+99,2059179,junior,expérience de 0 à 12 mois,0
+100,1850320,unspecified,"manages an alternance programme, not an alternance post",0
+101,2081622,junior,récemment diplômé(e),0
+102,2081805,unspecified,no level or years,0
+103,2082643,unspecified,no level or years,0
+104,1494990,junior,expérience minimum un an,0
+105,2079529,junior,6 mois d'expérience in title,0
+106,2061886,senior,Consultant SAP FICO senior,0
+107,2077206,unspecified,SIVP alone,0
+108,2066316,mid,2 à 4 ans,0
+109,1988738,unspecified,100 ans = company age,0
+110,2075382,unspecified,no level or years,0
+111,2047138,senior,Country Growth Lead senior,0
+112,2055584,unspecified,"expérimenté(e), expérience confirmée, no years",0
+113,2059910,unspecified,no level or years,0
+114,2008503,unspecified,100 ans = company age,0
+115,2080822,unspecified,no level or years,0
+116,2072364,unspecified,confirmé(e) / expérimenté(e) alone,0
+117,2050587,senior,Senior Consultant in title (4 to 6 years),0
+118,2050053,unspecified,80 ans = company age,0
+119,2057120,mid,exp 2-3 ans in title,0
+120,2047729,senior,recherche un Product Owner sénior (sentence missing from the sheet: accented sénior),0
+121,2050418,unspecified,no level or years,0
+122,2083540,unspecified,Bac+3 à Bac+5 = education,0
+123,2059883,unspecified,education levels only,0
+124,2030232,unspecified,première expérience un plus,0
+125,2075643,unspecified,no level or years,0
+126,2068564,unspecified,confirmé(e) alone,0
+127,2053218,senior,au moins dix ans,0
+128,2053217,senior,au moins dix ans,0
+129,2040838,unspecified,débutantes and expérimentées both welcome,0
+130,2069933,unspecified,no level or years,0
+131,2050534,unspecified,no level or years,0
+132,2065684,senior,Juriste Sénior,0
+133,2007763,unspecified,SIVP alone,0
+134,2082497,unspecified,no level or years,0
+135,2073042,junior,à partir d'un an,0
+136,2065902,senior,8 à 10 ans minimum,0
+137,2067795,senior,5 à 8 ans,0
+138,2072365,unspecified,première expérience souhaitée,0
+139,2058465,junior,au moins un an ou nouvellement diplômés,0
+140,2068145,unspecified,no level or years,0
+141,2056654,junior,Auditeur Junior in title,0
+142,2037601,junior,0 à 2 ans d'expérience,0
+143,2067791,mid,au moins trois ans,0
+144,2080313,unspecified,no level or years,0
+145,1834010,unspecified,30 ans = company age,0
+146,2040776,senior,un rôle sénior (sentence missing from the sheet: accented sénior),0
+147,2054736,unspecified,23 ans = person age; expérience non obligatoire,0
+148,2060426,senior,minimum de 5 ans,0
+149,2064901,unspecified,"pas d'expérience exigée, débutants acceptés",0
+150,2070664,unspecified,no level or years,0
+151,2034543,unspecified,no level or years,0
+152,2051113,unspecified,18 à 40 ans = person age,0
+153,2069823,unspecified,"expérience souhaitable, no years",0
+154,2060661,senior,minimum 5 years,0
+155,2066993,senior,Comptabilité Sénior in title,0
+156,2053223,junior,Nouvelle Diplômée,0
+157,2059873,senior,Senior Talent Acquisition Specialist,0
+158,2063041,unspecified,"all levels: débutants, confirmés et seniors",0
+159,2065207,unspecified,(Sans Expérience): no experience asked,1
+160,2053956,senior,Content Manager Senior,0
+161,2057470,mid,au moins 3 ans,0
+162,2071202,senior,minimale de 5 ans,0
+163,2060129,intern,technicien supérieur ou architecte stagiaire,1
+164,2068766,unspecified,senior refers to the manager,0
+165,1955169,unspecified,no level or years,0
+166,2078322,unspecified,no level or years,0
+167,2033056,unspecified,no level or years,0
+168,2062469,unspecified,no level or years,0
+169,2068117,unspecified,no level or years,0
+170,2075737,unspecified,"débutant(e) accepté(e), expérience pas exigée",0
+171,2082615,senior,5 à 10 ans d'expérience in title,0
+172,1031333,unspecified,15 ans = company age,0
+173,2063569,unspecified,no level or years,0
+174,2063362,unspecified,40 ans = company age,0
+175,2048000,unspecified,no level or years,0
+176,2062833,junior,nouveau diplômé éligible CIVP,0
+177,2061845,senior,Développeur(se) Senior,0
+178,2067361,unspecified,no level or years,0
+179,2060319,unspecified,"expérience confirmée, no years",0
+180,2071322,unspecified,no level or years,0
+181,2057501,unspecified,no level or years,0
+182,2081723,junior,1 à 2 ans in title,0
+183,2073922,junior,Profil : débutant(e) motivé(e),1
+184,2073034,unspecified,no level or years,0
+185,2063179,unspecified,no level or years,0
+186,2076941,unspecified,niveaux = fluid levels,0
+187,2071802,unspecified,no level or years,0
+188,1933781,unspecified,débutant accepté alone,0
+189,2056930,unspecified,premier niveau = support level,0
+190,2073158,mid,expérience minimum trois ans,0
+191,2060318,unspecified,conducteur expérimenté = driving,0
+192,2079362,unspecified,juniors and experienced both considered,0
+193,2070504,unspecified,no level or years,0
+194,2067326,unspecified,débutante acceptée alone,0
+195,2064476,mid,au moins 3 ans,0
+196,1694330,unspecified,"expérience réussie, no years",0
+197,2069864,senior,au moins 5 ans,0
+198,2058258,junior,minimum 1 an d'expérience,0
+199,2072096,senior,minimum 5 ans,0
+200,2048943,unspecified,no level or years,0
+201,2074998,junior,Expérience 0 ans,1
+202,2054481,mid,"Mid-Level to Senior, minimum 4 years",0
+203,2067788,mid,au moins trois ans,0
+204,1994672,unspecified,100 ans = company age,0
+205,2064292,unspecified,no level or years,0
+206,2053935,unspecified,apprentis are the people trained,0
+207,2036516,unspecified,juniors are colleagues,0
+208,2082120,senior,s'adresse à un professionnel senior,0
+209,2081998,mid,2 ans d'expérience,0
+210,2061979,unspecified,no level or years,0
+211,2074990,unspecified,"expérience souhaitée, no years",0
+212,2073518,mid,au moins trois ans,0
+213,2075773,unspecified,no level or years,0
+214,2056537,unspecified,premier niveau = maintenance level,0
+215,2007788,unspecified,100 ans = company age,0
+216,2082533,intern,ce stage,0
+217,2049735,unspecified,no level or years,0
+218,2056042,junior,1 à 5 ans (lower 1),0
+219,2056390,unspecified,no level or years,0
+220,2056434,unspecified,no level or years,0
+221,2083563,senior,5 ans d'expérience in title,0
+222,2055957,unspecified,no level or years,0
+223,2083391,unspecified,jeunes diplômées acceptées alone,0
+224,2067407,unspecified,"aucune expérience, jeunes diplômés bienvenus",0
+225,2055372,unspecified,no level or years,0
+226,2076549,senior,Responsable du Service Financier Senior,0
+227,2062325,unspecified,"experienced and retired teachers welcome, no years",0
+228,2069333,unspecified,no level or years,0
+229,2075793,senior,Senior Hardware Engineer,0
+230,2060475,unspecified,"experienced only, no years (expérimenté alone)",0
+231,2051448,unspecified,25 ans = person age,0
+232,2078573,unspecified,100 ans = company age,0
+233,2065246,mid,au moins deux ans,0
+234,2082081,unspecified,débutant(e) accepté(e); opportunity for recent graduates (welcome wording),1
+235,2076422,senior,7 à 8 ans minimum,0
+236,1980186,unspecified,no level or years,0
+237,2074037,unspecified,profils juniors bienvenus,0
+238,2052283,unspecified,no level or years,0
+239,2072066,unspecified,Senior Mechanic is the boss,0
+240,2060316,unspecified,no level or years,0
+241,2063298,unspecified,no level or years,0
+242,2068120,unspecified,no level or years,0
+243,2081728,unspecified,no level or years,0
+244,2074743,senior,Responsable Export Senior,0
+245,2074882,junior,junior in title,0
+246,2075644,unspecified,expérience utilisateur,0
+247,2069519,senior,plus de cinq ans,0
+248,2062883,unspecified,3 ans = children's age,0
+249,2074793,senior,5 à 8 ans minimum,0
+250,2067546,unspecified,100 ans = company age,0
+251,1963147,intern,(Alternance) in title,0
+252,2060098,unspecified,no level or years,0
+253,2080531,mid,2 à 3 ans in title,0
+254,2064294,unspecified,no level or years,0
+255,2067790,mid,au moins deux ans,0
+256,2056139,unspecified,no level or years,0
+257,2060835,unspecified,no level or years,0
+258,2074289,junior,récemment diplômé(e),0
+259,2080001,unspecified,expérimentés et débutants,0
+260,2074201,mid,2 à 3 ans,0
+261,2079757,unspecified,5 ans = farm history; stagiaires are hosted,0
+262,2061412,unspecified,débutant accepté alone,0
+263,2058488,unspecified,"diplômé ou expérience, no years",0
+264,2061731,unspecified,no level or years,0
+265,2081617,unspecified,débutant(e) accepté(e) alone,0
+266,1991225,unspecified,100 ans = company age,0
+267,2063360,unspecified,6-12 ans = children's age,0
+268,2052028,junior,expérience de 1 à 4 ans (lower 1),0
+269,2065808,unspecified,"SIVP, or CDI if experienced: both welcome",0
+270,2049725,unspecified,no level or years,0
+271,2049229,unspecified,10 ans = company age,0
+272,2007715,unspecified,no level or years,0
+273,2038595,intern,"Intern, paid internship",0
+274,2019197,senior,minimum 5 ans,0
+275,2066282,senior,5 ans minimum,0
+276,2049213,senior,(senior) in title,0
+277,2072352,senior,5 à 10 ans,0
+278,2062329,unspecified,no level or years,0
+279,2052164,mid,03 ans minimum,0
+280,2056649,mid,au moins 2 ans,0
+281,2055435,unspecified,no level or years,0
+282,2073058,junior,minimale de 1 an; 1 à 2 ans,0
+283,1993696,unspecified,no level or years,0
+284,2048705,unspecified,no level or years,0
+285,2055393,intern,"ouvrier apprenti, contrat SIVP",1
+286,2067010,unspecified,no level or years,0
+287,2037868,unspecified,no level or years,0
+288,2081731,unspecified,no level or years,0
+289,2071342,unspecified,no level or years,0
+290,2057836,mid,2+ ans in title,0
+291,2069024,unspecified,"experienced welcome, PFE applicants included (welcome wording)",1
+292,2062544,unspecified,no level or years,0
+293,2036803,unspecified,CIVP; première expérience un plus,0
+294,2077649,unspecified,100 ans = company age,0
+295,1963143,intern,(Alternance) in title,0
+296,2069354,unspecified,30 ans = company age,0
+297,2070542,unspecified,"débutant accepté, aucune expérience exigée",0
+298,2068634,unspecified,no level or years,0
+299,2041167,unspecified,débutantes and expérimentés both welcome,0
+300,2080974,junior,récemment diplômé(e),0

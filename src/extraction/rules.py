@@ -103,11 +103,12 @@ BOTH_LEVELS = re.compile(r"debutant\w*\s+(?:\w+\s+){0,2}(?:ou|et)\s+(?:\w+\s+){0
                          # profils experimentes")
                          r"\b(?:pour les|aux|recrut\w*|recherch\w*|accept\w*)\s+(?:des\s+|les\s+)?"
                          r"(?:profils?|candidats?|candidatures?)\s+(?:\w+\s+)?(?:experimente|confirme)\w*")
-# years of experience: "3 ans", "2 a 5 ans", "2-5 years", "entre 0 et 3 ans", "up to 2 years", "plus de 5 ans"
-YEARS_RANGE = re.compile(r"(\d{1,2})\s*(?:-|to|a)\s*(\d{1,2})\s*\+?\s*(?:ans?|annees?|years?)\b|"
+# years of experience: "3 ans", "2 a 5 ans", "2-5 years", "entre 0 et 3 ans", "up to 2 years", "plus de 5 ans".
+# (?<!\d): a number never starts inside a longer one ("fort de plus de 100 ans" is not "00 ans" = 0 years)
+YEARS_RANGE = re.compile(r"(?<!\d)(\d{1,2})\s*(?:-|to|a)\s*(\d{1,2})\s*\+?\s*(?:ans?|annees?|years?)\b|"
                          r"entre\s+(\d{1,2})\s+et\s+(\d{1,2})\s*(?:ans?|annees?|years?)\b")
 YEARS_UPTO = re.compile(r"(?:jusqu'?a|up to|maximum|max\.?)\s*(\d{1,2})\s*(?:ans?|annees?|years?)\b")
-YEARS_ONE = re.compile(r"(\d{1,2})\s*\+?\s*(?:ans?|annees?|years?)\b")
+YEARS_ONE = re.compile(r"(?<!\d)(\d{1,2})\s*\+?\s*(?:ans?|annees?|years?)\b")
 EXP_CONTEXT = re.compile(r"exp|minimum|au moins|at least|\bmin\b|plus de|more than|profil|candidat")
 MAX_YEARS = 20
 # a person's age ("agee de 25 ans minimum", "aged 18 or over") is not experience either

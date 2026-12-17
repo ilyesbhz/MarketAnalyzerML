@@ -1,0 +1,675 @@
+{
+ "postings": 7873,
+ "encoder": "intfloat/multilingual-e5-base",
+ "k_scan": [
+  {
+   "k": 6,
+   "silhouette_mean": 0.06435238569974899,
+   "silhouette_std": 0.0016747861040351984,
+   "stability_ari_mean": 0.9869903262700784,
+   "stability_ari_min": 0.9828726168383909,
+   "inertia_mean": 728.7193115234375
+  },
+  {
+   "k": 8,
+   "silhouette_mean": 0.06004632413387299,
+   "silhouette_std": 0.002242098666756593,
+   "stability_ari_mean": 0.814580573872368,
+   "stability_ari_min": 0.6174947827428681,
+   "inertia_mean": 708.9655639648438
+  },
+  {
+   "k": 10,
+   "silhouette_mean": 0.06696452349424362,
+   "silhouette_std": 0.0019467104944946077,
+   "stability_ari_mean": 0.9750043425881112,
+   "stability_ari_min": 0.9513395369426523,
+   "inertia_mean": 691.4387939453125
+  },
+  {
+   "k": 12,
+   "silhouette_mean": 0.07095549702644348,
+   "silhouette_std": 0.0016904254785236558,
+   "stability_ari_mean": 0.9026221707362658,
+   "stability_ari_min": 0.8425090252523045,
+   "inertia_mean": 678.1026977539062
+  },
+  {
+   "k": 15,
+   "silhouette_mean": 0.07610478699207306,
+   "silhouette_std": 0.0028759305107576363,
+   "stability_ari_mean": 0.7688978461658698,
+   "stability_ari_min": 0.6658538934419332,
+   "inertia_mean": 661.5978393554688
+  },
+  {
+   "k": 20,
+   "silhouette_mean": 0.06732413023710251,
+   "silhouette_std": 0.0016405780545689559,
+   "stability_ari_mean": 0.6457400620380515,
+   "stability_ari_min": 0.5506664650928345,
+   "inertia_mean": 643.9841674804687
+  }
+ ],
+ "chosen_k": 12,
+ "rule": "among the k with mean stability ARI >= 0.9, the best silhouette",
+ "agreement": {
+  "nmi_with_sectors": 0.2081149136132263,
+  "ari_with_sectors": 0.11838801876589708,
+  "silhouette": 0.0711657926440239,
+  "largest_family_share": 0.11761717261526737
+ },
+ "bag_of_skills_same_k": {
+  "postings": 7604,
+  "nmi_with_sectors": 0.1864963997327679,
+  "ari_with_sectors": 0.03758818537859134,
+  "silhouette": 0.13197045145914238,
+  "largest_family_share": 0.44095213045765386
+ },
+ "families": [
+  {
+   "family": 0,
+   "postings": 500,
+   "share": 0.06350819255683983,
+   "frequent_skills": [
+    "maintenance preventive",
+    "diagnostic panne",
+    "maintenance corrective",
+    "maintenance",
+    "maintenance industrielle",
+    "diagnostic",
+    "securite",
+    "reparation equipement"
+   ],
+   "distinctive_skills": [
+    "diagnostic panne",
+    "maintenance preventive",
+    "maintenance corrective",
+    "reparation equipement",
+    "maintenance industrielle",
+    "maintenance electrique",
+    "mise service",
+    "installation electrique"
+   ],
+   "distinctive_title_words": [
+    "maintenance",
+    "preventive",
+    "electricien",
+    "industrielle",
+    "mecanicien",
+    "technicien",
+    "electrique",
+    "electromecanique"
+   ],
+   "sectors": {
+    "Industry & Manufacturing": 0.428,
+    "Engineering": 0.248,
+    "Agriculture & Agri-food": 0.086
+   },
+   "mean_experience_asked": 1.7164556962025317,
+   "sivp_share": 0.358,
+   "stating_salary": 65,
+   "stating_share": 0.13,
+   "brackets": {
+    "<1000": 0.26153846153846155,
+    "1000-1500": 0.5692307692307692,
+    "1500-2000": 0.1076923076923077,
+    ">=2000": 0.06153846153846154
+   },
+   "share_1500_or_more": 0.16923076923076924
+  },
+  {
+   "family": 1,
+   "postings": 795,
+   "share": 0.10097802616537534,
+   "frequent_skills": [
+    "prospection",
+    "negociation",
+    "developpement portefeuille client",
+    "fidelisation client",
+    "gestion portefeuille client",
+    "suivi client",
+    "developpement commercial",
+    "suivi commercial"
+   ],
+   "distinctive_skills": [
+    "developpement portefeuille client",
+    "prospection",
+    "gestion portefeuille client",
+    "developpement portefeuille",
+    "gestion portefeuille",
+    "negociation commerciale",
+    "strategie commerciale",
+    "negociation"
+   ],
+   "distinctive_title_words": [
+    "commercial",
+    "b2b",
+    "technico",
+    "prospection",
+    "delegue",
+    "terrain",
+    "sales",
+    "business"
+   ],
+   "sectors": {
+    "Sales & Retail": 0.4679245283018868,
+    "Customer Service": 0.1069182389937107,
+    "Administration & Management": 0.05786163522012579
+   },
+   "mean_experience_asked": 1.804416403785489,
+   "sivp_share": 0.33459119496855344,
+   "stating_salary": 165,
+   "stating_share": 0.20754716981132076,
+   "brackets": {
+    "<1000": 0.3090909090909091,
+    "1000-1500": 0.37575757575757573,
+    "1500-2000": 0.15151515151515152,
+    ">=2000": 0.16363636363636364
+   },
+   "share_1500_or_more": 0.3151515151515151
+  },
+  {
+   "family": 2,
+   "postings": 923,
+   "share": 0.11723612345992633,
+   "frequent_skills": [
+    "controle qualite",
+    "tool: autocad",
+    "securite",
+    "suivi chantier",
+    "respect consigne securite",
+    "lecture plan",
+    "respect norme",
+    "gestion projet"
+   ],
+   "distinctive_skills": [
+    "tool: autocad",
+    "suivi chantier",
+    "lecture plan",
+    "controle qualite",
+    "respect consigne securite",
+    "securite"
+   ],
+   "distinctive_title_words": [
+    "civil",
+    "genie",
+    "chantier",
+    "ingenieur",
+    "operateur",
+    "technicien",
+    "mecanique",
+    "superieur"
+   ],
+   "sectors": {
+    "Industry & Manufacturing": 0.27735644637053086,
+    "Construction & Property": 0.20910075839653305,
+    "Engineering": 0.15059588299024917
+   },
+   "mean_experience_asked": 1.7175989085948158,
+   "sivp_share": 0.3542795232936078,
+   "stating_salary": 155,
+   "stating_share": 0.16793066088840736,
+   "brackets": {
+    "<1000": 0.4838709677419355,
+    "1000-1500": 0.3161290322580645,
+    "1500-2000": 0.13548387096774195,
+    ">=2000": 0.06451612903225806
+   },
+   "share_1500_or_more": 0.2
+  },
+  {
+   "family": 3,
+   "postings": 610,
+   "share": 0.0774799949193446,
+   "frequent_skills": [
+    "gestion stock",
+    "inventaire",
+    "preparation commande",
+    "reception marchandise",
+    "suivi commande",
+    "controle qualite",
+    "gestion commande",
+    "suivi stock"
+   ],
+   "distinctive_skills": [
+    "reception marchandise",
+    "preparation commande",
+    "inventaire",
+    "inventaire periodique",
+    "gestion stock",
+    "stockage",
+    "organisation magasin",
+    "suivi entree sortie"
+   ],
+   "distinctive_title_words": [
+    "magasinier",
+    "stock",
+    "magasin",
+    "logistique",
+    "achats",
+    "depot",
+    "commandes",
+    "gestionnaire"
+   ],
+   "sectors": {
+    "Logistics, Transport & Supply Chain": 0.27377049180327867,
+    "Sales & Retail": 0.21639344262295082,
+    "Industry & Manufacturing": 0.19344262295081968
+   },
+   "mean_experience_asked": 1.5907335907335907,
+   "sivp_share": 0.31311475409836065,
+   "stating_salary": 107,
+   "stating_share": 0.17540983606557378,
+   "brackets": {
+    "<1000": 0.5233644859813084,
+    "1000-1500": 0.32710280373831774,
+    "1500-2000": 0.102803738317757,
+    ">=2000": 0.04672897196261682
+   },
+   "share_1500_or_more": 0.14953271028037382
+  },
+  {
+   "family": 4,
+   "postings": 432,
+   "share": 0.054871078369109615,
+   "frequent_skills": [
+    "gestion reseau sociau",
+    "creation contenu",
+    "montage video",
+    "tool: meta ads",
+    "analyse performance",
+    "reseau sociau",
+    "tool: canva",
+    "marketing digital"
+   ],
+   "distinctive_skills": [
+    "gestion reseau sociau",
+    "creation contenu",
+    "tool: meta ads",
+    "montage video",
+    "reseau sociau",
+    "campagne publicitaire",
+    "tool: capcut",
+    "tool: google ads"
+   ],
+   "distinctive_title_words": [
+    "community",
+    "digital",
+    "marketing",
+    "contenu",
+    "media",
+    "sociaux",
+    "social",
+    "creation"
+   ],
+   "sectors": {
+    "Marketing & Communication": 0.40046296296296297,
+    "Sales & Retail": 0.15046296296296297,
+    "Creative & Design": 0.14351851851851852
+   },
+   "mean_experience_asked": 1.1111111111111112,
+   "sivp_share": 0.4722222222222222,
+   "stating_salary": 106,
+   "stating_share": 0.24537037037037038,
+   "brackets": {
+    "<1000": 0.5849056603773585,
+    "1000-1500": 0.2358490566037736,
+    "1500-2000": 0.07547169811320754,
+    ">=2000": 0.10377358490566038
+   },
+   "share_1500_or_more": 0.1792452830188679
+  },
+  {
+   "family": 5,
+   "postings": 604,
+   "share": 0.07671789660866252,
+   "frequent_skills": [
+    "accueil client",
+    "conseil client",
+    "gestion stock",
+    "encaissement",
+    "vente",
+    "presentation produit",
+    "gestion caisse",
+    "conseiller client"
+   ],
+   "distinctive_skills": [
+    "accueil client",
+    "conseil client",
+    "conseiller client",
+    "vente produit",
+    "encaissement",
+    "conseil vente",
+    "mise rayon",
+    "fidelisation clientele"
+   ],
+   "distinctive_title_words": [
+    "vendeur",
+    "vendeuse",
+    "conseiller",
+    "vente",
+    "showroom",
+    "clientele",
+    "ere",
+    "client"
+   ],
+   "sectors": {
+    "Sales & Retail": 0.4370860927152318,
+    "Customer Service": 0.1456953642384106,
+    "Hospitality, Tourism & Personal Services": 0.11092715231788079
+   },
+   "mean_experience_asked": 0.7677824267782427,
+   "sivp_share": 0.5165562913907285,
+   "stating_salary": 234,
+   "stating_share": 0.38741721854304634,
+   "brackets": {
+    "<1000": 0.6666666666666666,
+    "1000-1500": 0.24358974358974358,
+    "1500-2000": 0.07264957264957266,
+    ">=2000": 0.017094017094017096
+   },
+   "share_1500_or_more": 0.08974358974358974
+  },
+  {
+   "family": 6,
+   "postings": 599,
+   "share": 0.07608281468309412,
+   "frequent_skills": [
+    "rapprochement bancaire",
+    "declaration fiscale",
+    "saisie comptable",
+    "gestion tresorerie",
+    "comptabilite",
+    "comptabilite generale",
+    "cloture comptable",
+    "gestion comptable"
+   ],
+   "distinctive_skills": [
+    "declaration fiscale",
+    "rapprochement bancaire",
+    "saisie comptable",
+    "gestion tresorerie",
+    "cloture comptable",
+    "etat financier",
+    "comptabilite generale",
+    "tresorerie"
+   ],
+   "distinctive_title_words": [
+    "comptable",
+    "financier",
+    "comptabilite",
+    "auditeur",
+    "aide",
+    "confirme",
+    "administratif",
+    "directeur"
+   ],
+   "sectors": {
+    "Finance & Accounting": 0.5559265442404007,
+    "Administration & Management": 0.22370617696160267,
+    "Industry & Manufacturing": 0.06010016694490818
+   },
+   "mean_experience_asked": 1.9006085192697768,
+   "sivp_share": 0.3989983305509182,
+   "stating_salary": 104,
+   "stating_share": 0.17362270450751252,
+   "brackets": {
+    "<1000": 0.5384615384615384,
+    "1000-1500": 0.34615384615384615,
+    "1500-2000": 0.038461538461538464,
+    ">=2000": 0.07692307692307693
+   },
+   "share_1500_or_more": 0.11538461538461539
+  },
+  {
+   "family": 7,
+   "postings": 469,
+   "share": 0.059570684618315765,
+   "frequent_skills": [
+    "communication",
+    "esprit equipe",
+    "rigueur",
+    "organisation",
+    "autonomie",
+    "maitrise francai",
+    "tool: excel",
+    "relationnel"
+   ],
+   "distinctive_skills": [
+    "sen communication",
+    "ecoute",
+    "esprit equipe",
+    "aisance relationnelle",
+    "sen organisation",
+    "maitrise francai",
+    "motivation",
+    "dynamisme"
+   ],
+   "distinctive_title_words": [
+    "teleconseiller",
+    "francais",
+    "centre",
+    "ere",
+    "trice",
+    "conseiller",
+    "assistant",
+    "agent"
+   ],
+   "sectors": {
+    "Customer Service": 0.2345415778251599,
+    "Education & Training": 0.1300639658848614,
+    "Administration & Management": 0.12153518123667377
+   },
+   "mean_experience_asked": 0.9156626506024096,
+   "sivp_share": 0.4605543710021322,
+   "stating_salary": 139,
+   "stating_share": 0.29637526652452023,
+   "brackets": {
+    "<1000": 0.37410071942446044,
+    "1000-1500": 0.35251798561151076,
+    "1500-2000": 0.15827338129496402,
+    ">=2000": 0.11510791366906475
+   },
+   "share_1500_or_more": 0.2733812949640288
+  },
+  {
+   "family": 8,
+   "postings": 926,
+   "share": 0.11761717261526737,
+   "frequent_skills": [
+    "controle qualite",
+    "amelioration continue",
+    "gestion equipe",
+    "gestion projet",
+    "kpi",
+    "coordination",
+    "audit interne",
+    "planification"
+   ],
+   "distinctive_skills": [
+    "amelioration continue",
+    "lean",
+    "audit interne",
+    "action corrective",
+    "iso 9001",
+    "gestion production",
+    "gestion non conformite",
+    "haccp"
+   ],
+   "distinctive_title_words": [
+    "qualite",
+    "production",
+    "chef",
+    "equipe",
+    "projet",
+    "responsable",
+    "industrie",
+    "directeur"
+   ],
+   "sectors": {
+    "Industry & Manufacturing": 0.3833693304535637,
+    "Agriculture & Agri-food": 0.11663066954643629,
+    "Administration & Management": 0.06371490280777538
+   },
+   "mean_experience_asked": 2.6618229854689566,
+   "sivp_share": 0.18466522678185746,
+   "stating_salary": 102,
+   "stating_share": 0.1101511879049676,
+   "brackets": {
+    "<1000": 0.21568627450980393,
+    "1000-1500": 0.3235294117647059,
+    "1500-2000": 0.18627450980392157,
+    ">=2000": 0.27450980392156865
+   },
+   "share_1500_or_more": 0.46078431372549017
+  },
+  {
+   "family": 9,
+   "postings": 744,
+   "share": 0.09450019052457767,
+   "frequent_skills": [
+    "prospection",
+    "organisation",
+    "recouvrement",
+    "communication",
+    "suivi client",
+    "livraison",
+    "vente",
+    "controle qualite"
+   ],
+   "distinctive_skills": [
+    "prospection",
+    "organisation"
+   ],
+   "distinctive_title_words": [
+    "terrain",
+    "agent",
+    "genie",
+    "technicien",
+    "ere",
+    "commercial",
+    "comptable",
+    "assistant"
+   ],
+   "sectors": {
+    "Industry & Manufacturing": 0.14516129032258066,
+    "Sales & Retail": 0.12365591397849462,
+    "Administration & Management": 0.11021505376344086
+   },
+   "mean_experience_asked": 1.2486678507992894,
+   "sivp_share": 0.42338709677419356,
+   "stating_salary": 187,
+   "stating_share": 0.2513440860215054,
+   "brackets": {
+    "<1000": 0.5294117647058824,
+    "1000-1500": 0.2887700534759358,
+    "1500-2000": 0.09090909090909091,
+    ">=2000": 0.09090909090909091
+   },
+   "share_1500_or_more": 0.18181818181818182
+  },
+  {
+   "family": 10,
+   "postings": 444,
+   "share": 0.05639527499047377,
+   "frequent_skills": [
+    "tool: python",
+    "devop",
+    "tool: sql",
+    "tool: git",
+    "ci cd",
+    "intelligence artificielle",
+    "developpement web",
+    "tool: docker"
+   ],
+   "distinctive_skills": [
+    "tool: python",
+    "tool: git",
+    "ci cd",
+    "devop",
+    "tool: sql",
+    "tool: docker",
+    "tool: javascript",
+    "tool: react"
+   ],
+   "distinctive_title_words": [
+    "developpeur",
+    "stack",
+    "python",
+    "full",
+    "engineer",
+    "data",
+    "web",
+    "ghazala"
+   ],
+   "sectors": {
+    "IT, Data & Telecom": 0.5157657657657657,
+    "Industry & Manufacturing": 0.07432432432432433,
+    "Engineering": 0.05405405405405406
+   },
+   "mean_experience_asked": 2.298050139275766,
+   "sivp_share": 0.2882882882882883,
+   "stating_salary": 62,
+   "stating_share": 0.13963963963963963,
+   "brackets": {
+    "<1000": 0.25806451612903225,
+    "1000-1500": 0.3387096774193548,
+    "1500-2000": 0.11290322580645161,
+    ">=2000": 0.2903225806451613
+   },
+   "share_1500_or_more": 0.4032258064516129
+  },
+  {
+   "family": 11,
+   "postings": 827,
+   "share": 0.10504255048901308,
+   "frequent_skills": [
+    "gestion administrative",
+    "tool: excel",
+    "suivi administratif",
+    "suivi dossier",
+    "recrutement",
+    "organisation",
+    "tool: word",
+    "facturation"
+   ],
+   "distinctive_skills": [
+    "gestion agenda",
+    "gestion administrative",
+    "suivi dossier",
+    "accueil telephonique",
+    "gestion dossier",
+    "suivi administratif",
+    "gestion appel",
+    "recrutement"
+   ],
+   "distinctive_title_words": [
+    "humaines",
+    "ressources",
+    "direction",
+    "administrative",
+    "assistant",
+    "administratif",
+    "assistante",
+    "charge"
+   ],
+   "sectors": {
+    "Administration & Management": 0.3422007255139057,
+    "Customer Service": 0.06650544135429262,
+    "Sales & Retail": 0.06408706166868199
+   },
+   "mean_experience_asked": 1.3782542113323124,
+   "sivp_share": 0.40507859733978235,
+   "stating_salary": 206,
+   "stating_share": 0.24909310761789602,
+   "brackets": {
+    "<1000": 0.5339805825242718,
+    "1000-1500": 0.2621359223300971,
+    "1500-2000": 0.12135922330097088,
+    ">=2000": 0.0825242718446602
+   },
+   "share_1500_or_more": 0.20388349514563106
+  }
+ ]
+}

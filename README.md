@@ -156,6 +156,41 @@ It needs a CUDA build of PyTorch.
 Embeddings alone blur the exact numbers that decide a level ("3 ans" vs "5 ans"); with TF-IDF they
 give the best learned model, still 4-7 points below the rules (`sentence-transformers` is needed).
 
+**Active learning** (`python -m src.models.active_learning --query`, then `--train`, GPU). Query by
+committee: label next the postings where the rules and CamemBERT disagree. CamemBERT's predictions on
+the 7,429 rule-labeled pool postings are cross-fitted (two halves split by company, each predicted by
+a model trained on the other half and the hand labels). They disagree on 215 postings (2.9%). 200 of
+them and 100 random pool postings were labeled blind, in one shuffled sheet
+(`data/gold/active_labels.csv`; the group of each posting is in `data/models/active_learning_key.csv`).
+
+| Sample | Rules right | CamemBERT right | Neither | Rule label wrong (95% CI) |
+|---|---|---|---|---|
+| 200 disagreements | 115 | 76 | 9 | 42.5% [35.9, 49.4] |
+| 100 random pool postings | 97 | 97 | 3 | 3.0% [1.0, 8.5] |
+
+The query finds wrong weak labels 14 times as often as random labeling. The rules miss levels written
+in words or months ("au moins dix ans", "minimum un an", "6 mois"), "senior" after the job name in
+the text, and graduate wordings ("récemment diplômé(e)"); CamemBERT calls junior postings that only
+welcome beginners. The 3 random errors are shared by both ("une première expérience" read as junior),
+so no disagreement points to them.
+
+The new labels then replace the weak labels of their postings and CamemBERT is fine-tuned again
+(3 seeds each, mean ± std, on the 500; `data/models/active_learning_metrics.json`):
+
+| New labels | CamemBERT accuracy | Rules + CamemBERT accuracy |
+|---|---|---|
+| none | 0.891 ± 0.003 | 0.899 ± 0.010 |
+| 100 random postings | 0.893 ± 0.004 | 0.899 ± 0.003 |
+| 100 disagreements | 0.897 ± 0.014 | 0.903 ± 0.016 |
+| 200 disagreements | 0.899 ± 0.020 | 0.907 ± 0.009 |
+
+Every gain is within the spread between seeds (rules alone: 0.904), so 200 labels do not measurably
+improve the model. Their main use was diagnostic: they found a bug in the years pattern
+("fort de plus de 100 ans d'innovation" was read as "00 ans", i.e. 0 years, so junior), now fixed in
+`src/extraction/rules.py`. The fix changes 10 postings (junior to unspecified), none in the test or
+development sets, so the rules' scores above are unchanged. Each finished run is appended to
+`data/models/active_learning_runs.jsonl`, so a stopped `--train` resumes where it was.
+
 ## Salary models: complete evaluation
 
 `python -m src.models.evaluate_salary` (bracket classifier, 1,777 postings, 5-fold CV grouped by
@@ -257,10 +292,11 @@ python -m src.models.explain_salary     what the salary model relies on
 python -m src.models.explore_data       class balance, rank correlations, Adzuna outliers
 python -m src.models.selection_bias     do the postings that state a salary look like the others?
 python -m src.models.decision_trees     pruned decision trees as readable baselines
+python -m src.models.job_families       k-means job families from the skills and tools (unsupervised)
 ```
 
 Outputs: `data/models/{weak_seniority,learning_curves,salary_explanation}*`,
-`data/models/{data_exploration,selection_bias,decision_tree_metrics}.json` and figures in
+`data/models/{data_exploration,selection_bias,decision_tree_metrics,job_families}.json` and figures in
 `data/models/figures/`.
 
 **Weak supervision.** A TF-IDF + class-balanced logistic regression is trained on 7,170 postings
@@ -375,6 +411,34 @@ say 5+) but stays below them (accuracy difference 95% CI -0.042 to -0.002). The 
 Salary bracket, structured fields only, alpha by nested grouped CV (`salary_tree.png`): accuracy
 0.579 ± 0.032, macro F1 0.406, ROC-AUC 0.741, against 0.608 / 0.513 / 0.807 for the final model on the
 same fields and 0.642 / 0.536 / 0.827 with the text too.
+
+**Job families** (`job_families`, unsupervised). Each Tunisian posting's skill list (from the LLM) and
+tools (from the dictionary) are encoded as one sentence by multilingual-e5-base (cached in
+`data/models/embeddings_skills_e5_base.npz`, not in git), then grouped by k-means. Title, sector and
+salary are not used, so they can check the groups. k is chosen by a rule fixed before looking at the
+groups: among the k whose partitions agree across 5 random starts (mean adjusted Rand index >= 0.90),
+the best mean silhouette. On 7,873 postings (16 December 2026) that gives k = 12 (silhouette 0.071,
+stability 0.90); k = 15 has a higher silhouette (0.076) but changes with the random start (0.77).
+A bag of skill phrases (TF-IDF + SVD) puts 44% of the postings in one group, so embeddings are used.
+
+| Family | Postings | States a salary | >= 1,500 TND (of those) |
+|---|---|---|---|
+| Quality and production management | 926 | 11% | 46% |
+| Construction and technical sites | 923 | 17% | 20% |
+| Administration and HR | 827 | 25% | 20% |
+| B2B sales | 795 | 21% | 32% |
+| Mixed (short or unusual skill lists) | 744 | 25% | 18% |
+| Logistics and stock | 610 | 18% | 15% |
+| Shop sales and customer advice | 604 | 39% | 9% |
+| Accounting and finance | 599 | 17% | 12% |
+| Maintenance | 500 | 13% | 17% |
+| Soft skills only (call centres, teaching) | 469 | 30% | 27% |
+| Software development | 444 | 14% | 40% |
+| Digital marketing | 432 | 25% | 18% |
+
+Agreement with the 23 sectors: NMI 0.21, ARI 0.12 (a sector says where one works, a family what one
+does). The family of each posting is in `data/models/job_families.csv`; the figure
+`job_families_k.png` shows the choice of k.
 
 ## Folder structure
 
