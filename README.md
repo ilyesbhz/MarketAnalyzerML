@@ -110,51 +110,59 @@ Held-out score of the rules: 0.900 (junior recall 26/26, mid 15/17, senior 9/12)
 then made from its errors ("beginners welcome" phrasings no longer junior, more senior wordings,
 "premiere experience" no longer cancels "minimum 3 ans"): 0.958 on this set (not held out), 65 of
 8,155 postings changed, development unchanged (0.886), fresh test 0.873 -> 0.867 (the posting lost
-says "debutant ou avec experience", unspecified by the Legend, labeled junior). Open choice:
-"premiere experience" still counts as junior when no years are asked.
+says "debutant ou avec experience", unspecified by the Legend, labeled junior). The active-learning
+additions (below) take the fresh test to 0.860 (the posting lost says "au moins deux (2) ans
+d'experience", labeled unspecified) and the development set to 0.890. Open choice: "premiere
+experience" still counts as junior when no years are asked.
 
 **500 held-out postings for seniority per level** (`make_level_sample --batch2`, then
 `llm_extract --gold --set level2` and `make_level_sample --table level2`): postings that mention a
-level or years, drawn after the last rule change. 400 were labeled by an LLM annotator (Claude) with
+level or years, drawn after the rule changes above. 400 were labeled by an LLM annotator (Claude) with
 the Legend, blind to the methods' answers; 100 by the author, blind to the annotator
 (`--agreement`: 89/100 identical, Cohen's kappa 0.846, all 11 disagreements due to two Legend rules
 and settled by the Legend).
 
 | Level (postings) | Rules recall [95% CI] / precision | qwen3.5:4b recall [95% CI] / precision |
 |---|---|---|
-| intern (28) | 0.93 [0.77-0.98] / 0.96 | 1.00 [0.88-1.00] / 0.97 |
-| junior (85) | 0.94 [0.87-0.97] / 0.71 | 0.92 [0.84-0.96] / 0.94 |
-| mid (70) | 0.94 [0.86-0.98] / 1.00 | 0.81 [0.71-0.89] / 0.74 |
-| senior (83) | 0.94 [0.87-0.97] / 0.98 | 0.54 [0.44-0.65] / 0.54 |
-| unspecified (234) | 0.86 [0.81-0.90] / 0.94 | 0.60 [0.54-0.66] / 0.92 |
-| accuracy / macro F1 | 0.904 / 0.917 | 0.698 / 0.659 |
+| intern (28) | 0.93 [0.77-0.98] / 1.00 | 1.00 [0.88-1.00] / 0.97 |
+| junior (85) | 0.96 [0.90-0.99] / 0.73 | 0.92 [0.84-0.96] / 0.94 |
+| mid (70) | 0.97 [0.90-0.99] / 1.00 | 0.81 [0.71-0.89] / 0.74 |
+| senior (83) | 0.98 [0.92-0.99] / 1.00 | 0.54 [0.44-0.65] / 0.54 |
+| unspecified (234) | 0.87 [0.82-0.91] / 0.96 | 0.60 [0.54-0.66] / 0.92 |
+| accuracy / macro F1 | 0.922 / 0.936 | 0.698 / 0.659 |
 
-The rules' 32 false juniors: 17 more "beginners welcome" wordings, 7 "une premiere experience est un
-atout", 4 "avec ou sans experience". Not fixed, so this set stays held out.
+These are the rules after the active-learning additions (see Active learning below); before them, the
+same postings scored 0.904 / 0.917. The rules' 31 false juniors: 15 more "beginners welcome" wordings,
+8 postings inviting beginners and experienced people ("experimentes ou debutants"), 7 "une premiere
+experience est un atout", 1 junior to be mentored. Not fixed, so this set stays held out.
 
 **Learned seniority classifier** (`python -m src.models.seniority_classifier`): trained on 556 hand
-labels outside the 500 (and optionally 7,152 rule labels), tested once on the 500.
+labels outside the 500 (and optionally 7,429 rule labels), tested once on the 500.
 
 | Method | Accuracy | Macro F1 |
 |---|---|---|
-| Rules | 0.904 | 0.917 |
+| Rules | 0.922 | 0.936 |
 | TF-IDF + logistic regression, full text | 0.598 | 0.514 |
 | Same on "experience sentences" (title + sentences about experience, years, level) | 0.734 | 0.716 |
-| Same + 7,152 weak (rule) labels | 0.858 | 0.867 |
-| Rules + that model when p >= 0.95 (threshold from training CV) | 0.906 | 0.919 |
-| Sentence embeddings (multilingual-e5-base), hand + weak labels | 0.708 | 0.744 |
-| Embeddings + TF-IDF, hand + weak labels (`seniority_embeddings`) | 0.866 | 0.878 |
-| Rules + that model when p >= 0.95 | 0.904 | 0.918 |
-| CamemBERT fine-tuned, hand + weak labels (`seniority_finetune`, GPU) | 0.894 | 0.910 |
-| Rules + CamemBERT when p >= 0.95 | 0.906 | 0.924 |
+| Same + 7,429 weak (rule) labels | 0.878 | 0.882 |
+| Rules + that model when p >= 0.95 (threshold from training CV) | 0.926 | 0.940 |
+| Sentence embeddings (multilingual-e5-base), hand + weak labels | 0.704 | 0.738 |
+| Embeddings + TF-IDF, hand + weak labels (`seniority_embeddings`) | 0.864 | 0.874 |
+| Rules + that model when p >= 0.95 | 0.926 | 0.940 |
+| CamemBERT fine-tuned, hand + weak labels (`seniority_finetune`, GPU) | 0.896 | 0.907 |
+| Rules + CamemBERT when p >= 0.95 | 0.904 | 0.919 |
 | qwen3.5:4b | 0.698 | 0.659 |
 
-Fine-tuned CamemBERT (almanach/camembert-base, 3 epochs, ~7 min on an RTX 4050) is statistically tied
-with the rules (accuracy difference 95% CI -0.03 to +0.01), the only learned model to get there.
-It needs a CUDA build of PyTorch.
+All models are trained on the labels of the current rules (after the active-learning additions
+below). Fine-tuned CamemBERT (almanach/camembert-base, 3 epochs, ~7 min on an RTX 4050, CUDA build of
+PyTorch needed) scores as before (0.894 with the earlier rules' labels), but the rules have improved
+and it is now below them (accuracy difference 95% CI -0.048 to -0.004); combined with the rules it
+lowers their accuracy. Only the rules + TF-IDF hybrid ties with the rules (CI -0.004 to +0.012).
+Retrained on the same postings, the TF-IDF model scores 0.864 with the earlier rules' labels and 0.878
+with the new ones.
 
-Embeddings alone blur the exact numbers that decide a level ("3 ans" vs "5 ans"); with TF-IDF they
-give the best learned model, still 4-7 points below the rules (`sentence-transformers` is needed).
+Embeddings alone blur the exact numbers that decide a level ("3 ans" vs "5 ans"); joined to TF-IDF
+they do not help (0.864 against 0.878 without them) (`sentence-transformers` is needed).
 
 **Active learning** (`python -m src.models.active_learning --query`, then `--train`, GPU). Query by
 committee: label next the postings where the rules and CamemBERT disagree. CamemBERT's predictions on
@@ -184,12 +192,41 @@ The new labels then replace the weak labels of their postings and CamemBERT is f
 | 100 disagreements | 0.897 ± 0.014 | 0.903 ± 0.016 |
 | 200 disagreements | 0.899 ± 0.020 | 0.907 ± 0.009 |
 
-Every gain is within the spread between seeds (rules alone: 0.904), so 200 labels do not measurably
-improve the model. Their main use was diagnostic: they found a bug in the years pattern
-("fort de plus de 100 ans d'innovation" was read as "00 ans", i.e. 0 years, so junior), now fixed in
-`src/extraction/rules.py`. The fix changes 10 postings (junior to unspecified), none in the test or
-development sets, so the rules' scores above are unchanged. Each finished run is appended to
-`data/models/active_learning_runs.jsonl`, so a stopped `--train` resumes where it was.
+Every gain is within the spread between seeds (the rules at the time: 0.904), so 200 labels do not
+measurably improve the model. Each finished run is appended to `data/models/active_learning_runs.jsonl`,
+so a stopped `--train` resumes where it was. The labels' main use was diagnostic: a hand label corrects
+one posting, a rule corrects every posting written the same way. They found a bug in the years pattern
+("fort de plus de 100 ans d'innovation" was read as "00 ans", i.e. 0 years, so junior), and the
+wordings the rules missed were then added to `src/extraction/rules.py`:
+
+- typographic apostrophes ("d’expérience"), years in words ("au moins trois ans", "moins d'un (1) an"),
+  months next to "expérience" ("6 mois d'expérience", "0 à 12 mois"), "2–3 ans" and "1 ou 2 années";
+- "senior" after the job name ("recrute un(e) responsable export senior", "s'adresse à un professionnel
+  senior"), plurals in the title ("Stagiaires", "Juniors"), "récemment / nouvellement diplômé(e)",
+  "Jeune chef de projet", "recherche un(e) stagiaire";
+- juniors the hire will coach ("mentor junior engineers") no longer cancel "Senior" in the title;
+  "ni un stage ni un poste pour débutant" and "les candidatures sans expérience ne seront pas
+  étudiées" are refusals; children's ages, a contract's length and the company's own experience
+  ("agence ... avec plus de 10 ans d'expérience") are not experience; "5 ans d'expérience" counts even
+  when a founding date follows;
+- a level word in the title wins over years ("Comptable junior ... 2 à 3 ans") and over an internship
+  mentioned in the text.
+
+| Labels | Before | After | Fixed / broken |
+|---|---|---|---|
+| 500 held-out postings | 0.904 (macro F1 0.917) | 0.922 (macro F1 0.936) | 12 / 3 (exact McNemar p = 0.035) |
+| 556 development hand labels | 0.897 | 0.896 | 3 / 4 |
+| 300 active-learning labels (not held out) | 0.737 | 0.957 | 67 / 1 |
+
+115 of 8,874 postings change level, mostly from unspecified to junior (39), senior (24) or mid (15).
+Each change was made for an active-learning, development or unlabeled posting. The test scores were
+printed at each step, which may have guided where to look, so a new held-out set would give a cleaner
+score; two test errors seen this way ("débutant ou première expérience" read as both levels) were left
+in place. The 4 development losses are labels that depart from the Legend: a "3–6 years" range labeled
+by its upper end, "au moins deux (2) ans" labeled unspecified, "débutant(e)s ou expérimenté(e)s"
+labeled junior, and a junior post that also accepts PFE interns labeled intern. The other models in
+this README were retrained on the new rules' weak labels; the active-learning runs above used the old
+ones.
 
 ## Salary models: complete evaluation
 
@@ -299,22 +336,22 @@ Outputs: `data/models/{weak_seniority,learning_curves,salary_explanation}*`,
 `data/models/{data_exploration,selection_bias,decision_tree_metrics,job_families}.json` and figures in
 `data/models/figures/`.
 
-**Weak supervision.** A TF-IDF + class-balanced logistic regression is trained on 7,170 postings
+**Weak supervision.** A TF-IDF + class-balanced logistic regression is trained on 8,049 postings
 labeled by the rules (no hand labels); the fresh test postings and their reposts are left out,
 and the class balancing and the fallback threshold were chosen on the development postings. On the
 fresh test set (150 random postings, reviewed labels):
 
 | Seniority | Accuracy | Macro F1 |
 |---|---|---|
-| Rules | 0.880 | 0.695 |
-| Model trained on the rules' labels | 0.820 | 0.571 |
-| Rules, then this model where the rules find no level | 0.860 | 0.675 |
+| Rules (as they are now; first held-out score 0.880) | 0.860 | 0.668 |
+| Model trained on the rules' labels | 0.820 | 0.602 |
+| Rules, then this model where the rules find no level | 0.860 | 0.679 |
 | TF-IDF trained on 236 hand labels | 0.793 | 0.288 |
 
 It is the best learned model (twice the macro F1 of hand labels, more accurate than the local LLMs
 alone) but it cannot beat the rules it learns from: the postings where the rules miss a level are
-labeled 'unspecified' in its training data. As a fallback it changed 3 answers, all wrongly
-(a level guessed from the type of job). The rules stay the method used.
+labeled 'unspecified' in its training data. As a fallback it changed 2 answers, one rightly and one
+wrongly (a level guessed from the type of job). The rules stay the method used.
 
 **Learning curves and validation curve** (accuracy and log loss, on training and validation
 postings; run of 15 December 2026, 1,777 salary postings). Salary model, company-grouped
@@ -332,9 +369,9 @@ overfitting from C = 10 (training accuracy 1.00, validation loss 1.05 to 1.40), 
 loss at C = 0.3 (0.866), practically equal to the C = 0.5 used (0.868, best validation accuracy).
 `python -m src.models.learning_curves --salary-only` reruns only the salary part.
 Seniority: a model on hand labels stays at the majority-class level up to 236 labels; on the
-rules' labels it improves with more postings (macro F1 0.22 to 0.64 with 5,892). Its overfitting
-gap (training vs held-out rule labels) shrinks from 0.37 to 0.14, but the gap between held-out rule
-labels and hand labels stays at about 0.23: more rule-labeled data makes a better copy of the rules,
+rules' labels it improves with more postings (macro F1 0.19 to 0.57 with 6,439). Its overfitting
+gap (training vs held-out rule labels) shrinks from 0.34 to 0.14, but the gap between held-out rule
+labels and hand labels does not shrink (0.15, then 0.25): more rule-labeled data makes a better copy of the rules,
 not a better model than them. `python -m src.models.learning_curves --plot-only` redraws the figures.
 
 **What drives the salary model.** Shuffling a group of features on held-out postings costs exact
@@ -399,15 +436,16 @@ postings:
 
 | Seniority | Leaves | CV accuracy | Test accuracy | Same answer as the rules |
 |---|---|---|---|---|
-| Rules | - | - | 0.904 | - |
-| Unpruned tree | 32 | 0.879 ± 0.038 | 0.874 | 95.0% |
-| Pruned, best CV accuracy | 7 | 0.888 ± 0.041 | 0.882 | 94.4% |
-| Pruned, smallest within one std | 5 | 0.863 ± 0.031 | 0.780 | 84.2% |
+| Rules | - | - | 0.922 | - |
+| Unpruned tree | 38 | 0.879 ± 0.045 | 0.876 | 93.4% |
+| Pruned, best CV accuracy | 7 | 0.883 ± 0.047 | 0.898 | 94.2% |
+| Pruned, smallest within one std | 4 | 0.840 ± 0.029 | 0.710 | 75.2% |
 
 The 7-leaf tree (`seniority_tree.png`) relearns the rules (no years asked: junior word -> junior, intern
 title -> intern, 'senior' title -> senior; years: up to 1 junior, 2-3 mid, 4+ senior, where the rules
-say 5+) but stays below them (accuracy difference 95% CI -0.042 to -0.002). The 5-leaf tree drops
-'senior' in the title and 'up to 1 year = junior', rare in the hand labels but common in the test set.
+say 5+) but stays below them (accuracy difference 95% CI -0.044 to -0.004). The 4-leaf tree drops
+'senior' in the title and every split on the years (any number of years -> mid): years are asked in
+72 of the 556 hand labels but 145 of the 500 test postings.
 Salary bracket, structured fields only, alpha by nested grouped CV (`salary_tree.png`): accuracy
 0.579 ± 0.032, macro F1 0.406, ROC-AUC 0.741, against 0.608 / 0.513 / 0.807 for the final model on the
 same fields and 0.642 / 0.536 / 0.827 with the text too.

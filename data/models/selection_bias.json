@@ -71,24 +71,24 @@
    "does not": 779.0000000000001
   },
   "seniority (rules): intern": {
-   "states a bracket": 0.011254924029262802,
-   "does not": 0.01668618266978923
+   "states a bracket": 0.011817670230725942,
+   "does not": 0.016832552693208432
   },
   "seniority (rules): junior": {
-   "states a bracket": 0.07597073719752391,
-   "does not": 0.06454918032786885
+   "states a bracket": 0.07540799099606077,
+   "does not": 0.0661592505854801
   },
   "seniority (rules): mid": {
-   "states a bracket": 0.030388294879009566,
-   "does not": 0.03439695550351288
+   "states a bracket": 0.030951041080472707,
+   "does not": 0.036592505854800936
   },
   "seniority (rules): senior": {
-   "states a bracket": 0.015194147439504783,
-   "does not": 0.043179156908665105
+   "states a bracket": 0.016319639842431063,
+   "does not": 0.04552107728337237
   },
   "seniority (rules): unspecified": {
-   "states a bracket": 0.867191896454699,
-   "does not": 0.8411885245901639
+   "states a bracket": 0.8655036578503095,
+   "does not": 0.8348946135831382
   },
   "category: Centres d'appels": {
    "states a bracket": 0.12492965672481711,

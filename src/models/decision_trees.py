@@ -46,8 +46,8 @@ from src.models.train_salary import BRACKETS, MULTI, SalaryMix, bracket_of, load
 OUT = config.MODEL_DIR / "decision_tree_metrics.json"
 FIG_DIR = config.MODEL_DIR / "figures"
 MAX_ALPHAS = 40                      # candidate alphas tried (spread along the pruning path)
-SIGNALS = ["intern word in title", "end-of-studies internship in text", "'senior' in title",
-           "senior profile in text", "junior word", "'first experience'", "beginners welcome",
+SIGNALS = ["intern word in title", "internship in text", "'senior' in title",
+           "senior profile in text", "junior word", "junior word in title", "'first experience'", "beginners welcome",
            "beginners and experienced invited", "manager title", "years asked (-1 = none)"]
 SALARY_NUMERIC = ["experience_min_years", "education_level", "log_desc_len"]
 SALARY_NAMES = {"experience_min_years": "experience asked (years)",       # -1 when not stated
@@ -86,14 +86,10 @@ def size(tree):
 # ----------------------------------------------------------------------------------------- seniority
 def signals(title, description):
     """The evidence the seniority rules look at, as features (rules.rule_seniority combines it by hand)."""
-    t, d = R.fold(title), R.fold(description)
-    text = t + "\n" + d
-    years = R.years_of_experience(text)
-    cleaned = R.NO_BEGINNERS.sub("", R.BEGINNERS_OK.sub("", text))
-    return [bool(R.INTERN_TITLE.search(t)), bool(R.INTERN_TEXT.search(d) and not R.NOT_INTERN.search(d)),
-            bool(R.SENIOR_TITLE.search(t)), bool(R.SENIOR_TEXT.search(d)), bool(R.JUNIOR.search(cleaned)),
-            bool(R.JUNIOR_WEAK.search(cleaned)), bool(R.BEGINNERS_OK.search(text)), bool(R.BOTH_LEVELS.search(text)),
-            R.is_managerial(title), -1 if years is None else years]
+    e = R.seniority_evidence(title, description)
+    return [e["intern_title"], e["intern_text"], e["senior_title"], e["senior_text"], e["junior_word"], e["junior_title"],
+            e["first_experience"], e["beginners_welcome"], e["both_levels"], R.is_managerial(title),
+            -1 if e["years"] is None else e["years"]]
 
 
 def signal_matrix(df):

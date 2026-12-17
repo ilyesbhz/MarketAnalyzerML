@@ -1,93 +1,93 @@
 {
   "task": "seniority, weak supervision (classifier trained on the rules' labels)",
-  "weak_training_postings": 7170,
+  "weak_training_postings": 8049,
   "weak_label_counts": {
-    "unspecified": 6076,
-    "junior": 519,
-    "senior": 275,
-    "mid": 206,
-    "intern": 94
+    "unspecified": 6793,
+    "junior": 535,
+    "senior": 316,
+    "mid": 283,
+    "intern": 122
   },
   "development_postings": 236,
   "test_postings": 150,
   "test_set": "fresh_reviewed, random part",
-  "threshold": 0.5,
+  "threshold": 0.55,
   "threshold_curve_development": [
     {
       "threshold": 0.3,
-      "accuracy": 0.8898305084745762,
-      "macro_f1": 0.8206703661181274
+      "accuracy": 0.8813559322033898,
+      "macro_f1": 0.7995969964832239
     },
     {
       "threshold": 0.35,
-      "accuracy": 0.885593220338983,
-      "macro_f1": 0.8167513628781234
+      "accuracy": 0.8813559322033898,
+      "macro_f1": 0.7995969964832239
     },
     {
       "threshold": 0.4,
       "accuracy": 0.8898305084745762,
-      "macro_f1": 0.8196407466585509
+      "macro_f1": 0.8070013802622498
     },
     {
       "threshold": 0.45,
-      "accuracy": 0.8898305084745762,
-      "macro_f1": 0.8185448061684397
+      "accuracy": 0.8940677966101694,
+      "macro_f1": 0.809024760883168
     },
     {
       "threshold": 0.5,
-      "accuracy": 0.8898305084745762,
-      "macro_f1": 0.8185448061684397
+      "accuracy": 0.8940677966101694,
+      "macro_f1": 0.809024760883168
     },
     {
       "threshold": 0.55,
-      "accuracy": 0.885593220338983,
-      "macro_f1": 0.8143968318287896
+      "accuracy": 0.8940677966101694,
+      "macro_f1": 0.809024760883168
     },
     {
       "threshold": 0.6,
-      "accuracy": 0.885593220338983,
-      "macro_f1": 0.8143968318287896
+      "accuracy": 0.8898305084745762,
+      "macro_f1": 0.8048366013071895
     },
     {
       "threshold": 0.65,
-      "accuracy": 0.885593220338983,
-      "macro_f1": 0.8143968318287896
+      "accuracy": 0.8898305084745762,
+      "macro_f1": 0.8048366013071895
     },
     {
       "threshold": 0.7,
-      "accuracy": 0.885593220338983,
-      "macro_f1": 0.8143968318287896
+      "accuracy": 0.8898305084745762,
+      "macro_f1": 0.8048366013071895
     },
     {
       "threshold": 0.75,
-      "accuracy": 0.885593220338983,
-      "macro_f1": 0.8143968318287896
+      "accuracy": 0.8898305084745762,
+      "macro_f1": 0.8048366013071895
     },
     {
       "threshold": 0.8,
-      "accuracy": 0.885593220338983,
-      "macro_f1": 0.8143968318287896
+      "accuracy": 0.8898305084745762,
+      "macro_f1": 0.8048366013071895
     },
     {
       "threshold": 0.85,
-      "accuracy": 0.885593220338983,
-      "macro_f1": 0.8143968318287896
+      "accuracy": 0.8898305084745762,
+      "macro_f1": 0.8048366013071895
     },
     {
       "threshold": 0.9,
-      "accuracy": 0.885593220338983,
-      "macro_f1": 0.8143968318287896
+      "accuracy": 0.8898305084745762,
+      "macro_f1": 0.8048366013071895
     },
     {
       "threshold": 0.95,
-      "accuracy": 0.885593220338983,
-      "macro_f1": 0.8143968318287896
+      "accuracy": 0.8898305084745762,
+      "macro_f1": 0.8048366013071895
     }
   ],
   "test": {
     "rules": {
-      "accuracy": 0.88,
-      "macro_f1": 0.6948213908264638,
+      "accuracy": 0.86,
+      "macro_f1": 0.6681887933038828,
       "recall_per_level": {
         "intern": {
           "postings": 2,
@@ -95,7 +95,7 @@
         },
         "junior": {
           "postings": 12,
-          "recall": 0.4166666666666667
+          "recall": 0.3333333333333333
         },
         "mid": {
           "postings": 11,
@@ -103,17 +103,17 @@
         },
         "senior": {
           "postings": 6,
-          "recall": 0.6666666666666666
+          "recall": 0.5
         },
         "unspecified": {
           "postings": 119,
-          "recall": 0.9915966386554622
+          "recall": 0.9831932773109243
         }
       }
     },
     "weak_model_alone": {
       "accuracy": 0.82,
-      "macro_f1": 0.5709003277424329,
+      "macro_f1": 0.6015873015873014,
       "recall_per_level": {
         "intern": {
           "postings": 2,
@@ -129,21 +129,21 @@
         },
         "senior": {
           "postings": 6,
-          "recall": 0.5
+          "recall": 0.3333333333333333
         },
         "unspecified": {
           "postings": 119,
-          "recall": 0.9411764705882353
+          "recall": 0.9495798319327731
         }
       },
       "accuracy_minus_rules_ci95": [
-        -0.09999999999999998,
-        -0.026666666666666616
+        -0.07999999999999996,
+        -0.006666666666666599
       ]
     },
     "rules_then_weak_model": {
       "accuracy": 0.86,
-      "macro_f1": 0.6746109175377468,
+      "macro_f1": 0.6792146247545702,
       "recall_per_level": {
         "intern": {
           "postings": 2,
@@ -159,16 +159,16 @@
         },
         "senior": {
           "postings": 6,
-          "recall": 0.6666666666666666
+          "recall": 0.5
         },
         "unspecified": {
           "postings": 119,
-          "recall": 0.9663865546218487
+          "recall": 0.9747899159663865
         }
       },
       "accuracy_minus_rules_ci95": [
-        -0.046666666666666634,
-        0.0
+        -0.020000000000000018,
+        0.020000000000000018
       ]
     },
     "tfidf_on_hand_labels": {

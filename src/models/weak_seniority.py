@@ -40,7 +40,8 @@ def make_model(C=4.0):
     """Digits are kept as tokens: "5 ans" and "3 years" are the strongest level evidence.
 
     Class balancing was chosen on the development postings (the test set was not used): alone, it
-    raised development accuracy from 0.831 to 0.881 and macro F1 from 0.641 to 0.804. Dropping the
+    raised development accuracy from 0.843 to 0.873 and macro F1 from 0.705 to 0.788 (rules of
+    17 December 2026; 0.831 to 0.881 with the earlier rules). Dropping the
     training postings the rules probably mislabeled (an 'unspecified' with a level word or years)
     did not help further."""
     return Pipeline([

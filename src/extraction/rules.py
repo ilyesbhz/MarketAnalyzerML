@@ -79,41 +79,85 @@ def detect_remote(text):
 #   - the words junior / debutant / jeune diplome, or under 2 years -> junior
 # "experimente", "confirme" and job names like "Responsable X" are NOT levels (checked against 200
 # hand-labeled jobs): a manager title is reported separately by is_managerial().
-INTERN_TITLE = re.compile(r"\b(stage|stagiaire|pfe|alternance|alternant|internship|intern)\b")
-INTERN_TEXT = re.compile(r"\b(pfe|stage de fin d'etudes?)\b")
+# Additions from the 300 active-learning labels (postings where the rules and CamemBERT disagree, plus
+# 100 random ones): plurals in the title ("Stagiaires", "Juniors"), "senior" after the job name ("recrute un(e)
+# responsable export senior"), graduate wordings ("recemment diplome(e)"), years in words or months
+# ("au moins trois ans", "6 mois d'experience"), and juniors the hire will coach, not juniors hired.
+INTERN_TITLE = re.compile(r"\b(stages?|stagiaires?|pfe|alternance|alternant\w*|internships?|interns?|apprenti\w*)\b")
+INTERN_TEXT = re.compile(r"\b(pfe|stage de fin d'etudes?)\b|"
+                         r"(?:recrut\w*|recherch\w*)\s+(?:d')?(?:un|une|des)(?:\(e\)|·e)?\s+stagiaires?\b|"  # "recrute un(e) stagiaire"
+                         r"\b(?:architecte|avocat|comptable|auditeur\w*|juriste|ingenieur\w*)\s+stagiaires?\b")
 NOT_INTERN = re.compile(r"hors (stage|pfe|alternance)|sans (stage|alternance)")
-SENIOR_TITLE = re.compile(r"\bsenior\b")
+# supervising interns or running a work-study programme is not an internship: removed before the search
+INTERN_DUTY = re.compile(r"encadr\w*\s+(?:des\s+|les\s+|de\s+)?(?:stages?|stagiaires?|pfe)(?:\s+et\s+(?:des\s+)?(?:stages?|pfe))?|"
+                         r"programmes?\s+d'alternance")
+SENIOR_TITLE = re.compile(r"\bseniors?\b")
+# words that end the job name: "un(e) consultant(e) qui travaillera avec nos experts seniors" is not a senior post
+_JOB_WORD = r"(?:(?!(?:qui|que|avec|pour|sous|aupres|nos|vos|les|des|dont|afin|chez|with|under|for|to)\b)[^\s.,;:!?]+\s+)"
 SENIOR_TEXT = re.compile(r"\b(profil|niveau|poste|role|level|profile)\s+(de\s+)?senior\b|\bsenior\s+(level|profile|profil|niveau)\b|"
                          r"\bprofil\s+(?:\w+\s+){1,2}senior\b|"                    # "profil operationnel senior"
-                         r"(?:recherch\w*|recrut\w*)\s+(?:un|une|des)\s+(?:\S+\s+){1,4}seniors?\b")  # "recherche un directeur d'usine senior"
+                         r"(?:recherch\w*|recrut\w*)\s+(?:d')?(?:(?:un|une|des)(?:\(e\))?\s+|[\"“”«»]\s*)"
+                         r"(?:\S+\s+){0,4}seniors?\b|"                              # "recherche un directeur d'usine senior"
+                         r"\bun\(e\)\s+" + _JOB_WORD + r"{0,7}seniors?\b|"          # "un(e) responsable export senior"
+                         r"s'adresse\s+a\s+(?:un|une)(?:\(e\))?\s+(?:\S+\s+){0,2}senior\b")  # "s'adresse a un professionnel senior"
 JUNIOR = re.compile(r"\b(debutant[es]*|jeunes? diplome[es]*|junior|sans experience|entry[- ]level|"
-                    r"nouveaux? diplome[es]*|recently graduated|"
+                    r"nouveaux? diplome[es]*|nouvel(?:le)?s? diplome[es]*|(?:nouvellement|recemment) diplome[es]*|"
+                    r"recently graduated|newly graduated|recent graduates?|"
                     r"young graduate|fresh graduate|fraichement diplome[es]*)\b")
+# "juniors" counts only in the title: in the text it is the team ("encadrer les ingenieurs juniors") or a welcome
+JUNIOR_TITLE = re.compile(r"^\s*jeunes?\s|\bjuniors\b")                          # "Jeune chef de projet", "2 architectes juniors"
+# juniors the hire will coach ("mentor junior engineers", "coaching and development of junior team members")
+JUNIOR_OTHERS = re.compile(r"\b(?:mentor(?:ing)?|coach(?:ing)?|counsel(?:ing)?|train(?:ing)?|supervis(?:e|ing)|guid(?:e|ing)|"
+                           r"manag(?:e|ing)|lead(?:ing)?|encadr(?:er|ement)|accompagn(?:er|ement)|former|formation)\s+"
+                           r"(?:(?:and|et|&)\s+\w+\s+)?(?:(?:of|the|des|les|de|nos|our)\s+)?juniors?\b")
 # "une premiere experience" is weak: it counts as junior only when no number of years is asked
 JUNIOR_WEAK = re.compile(r"\b(premiere experience|first experience)\b")
 # "beginners welcome / accepted / considered" opens the door to beginners but does not describe a junior post
-BEGINNERS_OK = re.compile(r"(?:debutant\w*|jeunes? diplome\w*)[\s()es]*(?:\w+\s+){0,3}"
+BEGINNERS_OK = re.compile(r"(?:debutant\w*|(?:jeunes?|nouveaux?|nouvel(?:le)?s?|nouvellement|recemment|fraichement) diplome\w*|"
+                          r"(?:recent|fresh|young) graduates?)[\s()es]*(?:\w+\s+){0,4}"
                           r"(?:accepte|bienvenu|encourage|welcome|etudie|considere)\w*|"
                           r"(?:accepte|ouvert|ouverte|accueill)\w*\s+(?:aux?\s+)?(?:les\s+)?(?:debutant|jeunes? diplome)\w*")
-# "on ne recrute pas les debutants": a refused beginner is not a junior post
-NO_BEGINNERS = re.compile(r"\b(?:ne|n')\s*(?:\w+\s+){0,2}pas\s+(?:de\s+|les\s+|des\s+)?debutant\w*|\bpas de debutant\w*")
+# "on ne recrute pas les debutants", "ni un poste pour debutant", "les candidatures sans experience ne seront pas
+# etudiees": a refused beginner is not a junior post
+NO_BEGINNERS = re.compile(r"\b(?:ne|n')\s*(?:\w+\s+){0,2}pas\s+(?:de\s+|les\s+|des\s+)?debutant\w*|\bpas de debutant\w*|"
+                          r"\bni\s+(?:\w+\s+){0,3}debutant\w*|\bcandidatures?\s+sans experience")
 # beginners AND experienced profiles both invited: no single level
-BOTH_LEVELS = re.compile(r"debutant\w*\s+(?:\w+\s+){0,2}(?:ou|et)\s+(?:\w+\s+){0,3}(?:experimente|confirme|experience)\w*|"
+BOTH_LEVELS = re.compile(r"debutant\w*(?:\(e\)s?)?[\s,]+(?:\w+\s+){0,2}(?:(?:ou|et)\s+)?(?:\w+\s+){0,3}"
+                         r"(?:experimente|confirme|experience)\w*|\btous (?:les )?niveaux\b|"
                          # experienced CANDIDATES ("pour les profils experimentes"), not mentors ("accompagne par des
                          # profils experimentes")
                          r"\b(?:pour les|aux|recrut\w*|recherch\w*|accept\w*)\s+(?:des\s+|les\s+)?"
                          r"(?:profils?|candidats?|candidatures?)\s+(?:\w+\s+)?(?:experimente|confirme)\w*")
 # years of experience: "3 ans", "2 a 5 ans", "2-5 years", "entre 0 et 3 ans", "up to 2 years", "plus de 5 ans".
 # (?<!\d): a number never starts inside a longer one ("fort de plus de 100 ans" is not "00 ans" = 0 years)
-YEARS_RANGE = re.compile(r"(?<!\d)(\d{1,2})\s*(?:-|to|a)\s*(\d{1,2})\s*\+?\s*(?:ans?|annees?|years?)\b|"
+YEARS_RANGE = re.compile(r"(?<!\d)(\d{1,2})\s*(?:-|–|to|a|ou|or)\s*(\d{1,2})\s*\+?\s*(?:ans?|annees?|years?)\b|"
                          r"entre\s+(\d{1,2})\s+et\s+(\d{1,2})\s*(?:ans?|annees?|years?)\b")
 YEARS_UPTO = re.compile(r"(?:jusqu'?a|up to|maximum|max\.?)\s*(\d{1,2})\s*(?:ans?|annees?|years?)\b")
 YEARS_ONE = re.compile(r"(?<!\d)(\d{1,2})\s*\+?\s*(?:ans?|annees?|years?)\b")
+# months, only right next to the word experience: "6 mois d'experience", "experience de 0 a 12 mois"
+MONTHS = re.compile(r"(?<!\d)(\d{1,2})\s*(?:(?:-|–|a|to)\s*\d{1,2}\s*)?(?:mois|months?)\b")
+NOT_MONTHS = re.compile(r"stage|essai|contrat|conge|cdd|formation|duree|periode|mission|internship|trial|probation|salaire")
+# numbers written as words: "au moins trois ans", "moins d'un (1) an", "deux (2) ans"
+NUMBER_WORDS = {"un": 1, "une": 1, "one": 1, "deux": 2, "two": 2, "trois": 3, "three": 3, "quatre": 4, "four": 4,
+                "cinq": 5, "five": 5, "six": 6, "sept": 7, "seven": 7, "huit": 8, "eight": 8, "neuf": 9, "nine": 9,
+                "dix": 10, "ten": 10}
+WORD_NUMBER = re.compile(r"\b(" + "|".join(NUMBER_WORDS) + r")\s+(?:\(\s*\d{1,2}\s*\)\s*)?"
+                         r"(?=(?:(?:a|ou|or|to|et|-|–)\s+(?:\d{1,2}|[a-z]+)\s+)?(?:ans?|annees?|years?|mois|months?)\b)")  # "une ou deux ans"
+DIGIT_AND_WORD = re.compile(r"(?<!\d)(\d{1,2})\s*\(\s*[a-z]+\s*\)\s*(?=(?:ans?|annees?|years?)\b)")   # "2 (deux) ans"
 EXP_CONTEXT = re.compile(r"exp|minimum|au moins|at least|\bmin\b|plus de|more than|profil|candidat")
+STRONG_EXPERIENCE = re.compile(r"\s*(?:d'|de\s+|of\s+)?experience")      # right after "5 ans": "5 ans d'experience"
 MAX_YEARS = 20
-# a person's age ("agee de 25 ans minimum", "aged 18 or over") is not experience either
-NOT_EXPERIENCE = re.compile(r"existence|depuis|fonde|cree[e]? en|sur le marche|d'histoire|d'age|garantie|contrat|"
+# a person's age ("agee de 25 ans minimum", "aged 18 or over", "enfants de 3 ans", "selon l'age (6-8 ans)") and the
+# length of a contract ("contrat familial de deux ans") are not experience either
+NOT_EXPERIENCE = re.compile(r"existence|depuis|fonde|cree[e]? en|sur le marche|d'histoire|d'age|l'age\b|garantie|"
+                            r"contrat\s+(?:[a-z]+\s+){0,2}(?:de|d'une?(?:\s+duree\s+de)?)\s*\d|enfants?\s+(?:ages?\s+)?de\s+\d|"
                             r"\bage[e]?s?\s+(?:de|d'au moins|entre|minimum|of)\b|\baged\b")
+# the company's own experience: "agence ... avec plus de 10 ans d'experience", "fort de 15 ans d'experience, nous ..."
+COMPANY_BEFORE = re.compile(r"\b(?:agence|societe|entreprise|cabinet|groupe|bureau|structure)\b"
+                            r"(?:(?!recrut|recherch|cherch|poste|profil|candidat|vous)[^.\n]){0,50}"
+                            r"\b(?:avec|forte?|riche|cumul\w*|beneficie|dispose)\s+(?:de\s+|d')?(?:plus\s+de\s+)?$")
+COMPANY_AFTER = re.compile(r"\s*(?:d'experience|of experience)\s*,\s*(?:nous|notre|la societe|l'entreprise|le groupe|"
+                           r"le cabinet|we|our)\b")
 MANAGER_TITLE = re.compile(r"\b(responsables?|chefs?|directeurs?|directrices?|managers?|leads?|superviseu[rs]es?|"
                            r"head of|head|gerant[es]*)\b")
 # job names that contain a management word but are not management
@@ -131,39 +175,67 @@ def years_of_experience(text):
     A range gives its lower bound; 'up to N years' means beginners are fine (0).
     MAX_YEARS or more is a company's age ("plus de 40 ans de savoir-faire", "56 years of experience
     serving 22 countries"), not a requirement: Tanitjobs' own highest choice is "plus 10 ans"."""
+    text = DIGIT_AND_WORD.sub(r"\1 ", WORD_NUMBER.sub(lambda w: f"{NUMBER_WORDS[w.group(1)]} ", text))
     for m in YEARS_UPTO.finditer(text):
         return 0
-    found = []
+
+    def rejected(m, years):
+        """True when the match is not the candidate's experience."""
+        before, after = text[max(0, m.start() - 70): m.start()], text[m.end():]
+        if years >= MAX_YEARS or COMPANY_BEFORE.search(before) or COMPANY_AFTER.match(after):
+            return True
+        ctx = text[max(0, m.start() - 45): m.end() + 45]
+        if STRONG_EXPERIENCE.match(after):
+            # "5 ans d'experience | ... fondee en 1998": the words after the number cannot cancel it
+            return bool(NOT_EXPERIENCE.search(text[max(0, m.start() - 45): m.end()]))
+        return bool(NOT_EXPERIENCE.search(ctx) or not EXP_CONTEXT.search(ctx))
+
     for m in YEARS_RANGE.finditer(text):
-        ctx = text[max(0, m.start() - 45): m.end() + 45]
-        if NOT_EXPERIENCE.search(ctx) or not EXP_CONTEXT.search(ctx) or int(m.group(1) or m.group(3)) >= MAX_YEARS:
-            continue
-        found.append(int(m.group(1) or m.group(3)))
-    if found:
-        return found[0]
+        if not rejected(m, int(m.group(1) or m.group(3))):
+            return int(m.group(1) or m.group(3))
     for m in YEARS_ONE.finditer(text):
-        ctx = text[max(0, m.start() - 45): m.end() + 45]
         before = text[max(0, m.start() - 14): m.start()]          # "junior a 3 ans": 3 is the TOP of a junior range
-        if (NOT_EXPERIENCE.search(ctx) or not EXP_CONTEXT.search(ctx) or re.search(r"junior|debutant", before)
-                or int(m.group(1)) >= MAX_YEARS):
-            continue
-        return int(m.group(1))
+        if not (rejected(m, int(m.group(1))) or re.search(r"junior|debutant", before)):
+            return int(m.group(1))
+    for m in MONTHS.finditer(text):
+        near = text[max(0, m.start() - 30): m.end() + 25]
+        if "exp" in near and not NOT_MONTHS.search(near):
+            return int(m.group(1)) // 12
     return None
+
+
+def seniority_text(s):
+    """fold(), with typographic apostrophes made plain ("d’experience" -> "d'experience")."""
+    return fold(s).replace("’", "'").replace("‘", "'")
+
+
+def seniority_evidence(title, description):
+    """The evidence rule_seniority combines (also the decision tree's features in models/decision_trees.py)."""
+    t, d = seniority_text(title), seniority_text(description)
+    text = t + "\n" + d
+    cleaned = NO_BEGINNERS.sub("", BEGINNERS_OK.sub("", t + "\n" + JUNIOR_OTHERS.sub(" ", d)))   # not "Manager Junior"
+    return {"intern_title": bool(INTERN_TITLE.search(INTERN_DUTY.sub(" ", t))),
+            "intern_text": bool(INTERN_TEXT.search(INTERN_DUTY.sub(" ", d)) and not NOT_INTERN.search(d)),
+            "senior_title": bool(SENIOR_TITLE.search(t)), "senior_text": bool(SENIOR_TEXT.search(d)),
+            "junior_word": bool(JUNIOR.search(cleaned) or JUNIOR_TITLE.search(t)),
+            "junior_title": bool(JUNIOR.search(t) or JUNIOR_TITLE.search(t)),
+            "first_experience": bool(JUNIOR_WEAK.search(cleaned)),
+            "beginners_welcome": bool(BEGINNERS_OK.search(text)), "both_levels": bool(BOTH_LEVELS.search(text)),
+            "years": years_of_experience(text)}
 
 
 def rule_seniority(title, description):
     """intern / junior / mid / senior / unspecified, from explicit evidence only."""
-    t, d = fold(title), fold(description)
-    if INTERN_TITLE.search(t):
+    e = seniority_evidence(title, description)
+    # a level word in the title wins over an internship in the text ("Ingenieur junior ... premiere experience (stage de
+    # fin d'etudes, alternance)")
+    if e["intern_title"] or (e["intern_text"] and not (e["senior_title"] or e["junior_title"])):
         return "intern"
-    if INTERN_TEXT.search(d) and not NOT_INTERN.search(d):
-        return "intern"
-    senior_word = bool(SENIOR_TITLE.search(t) or SENIOR_TEXT.search(d))
-    years = years_of_experience(t + "\n" + d)
-    without_open_doors = NO_BEGINNERS.sub("", BEGINNERS_OK.sub("", t + "\n" + d))
-    junior_word = bool(JUNIOR.search(without_open_doors)
-                       or (years is None and JUNIOR_WEAK.search(without_open_doors)))
-    if junior_word and (senior_word or (years is not None and years >= 2) or BOTH_LEVELS.search(t + "\n" + d)):
+    senior_word, years = e["senior_title"] or e["senior_text"], e["years"]
+    junior_word = e["junior_word"] or (years is None and e["first_experience"])
+    # "Comptable junior ... 2 a 3 ans d'experience": a level word in the title wins over the years
+    many_years = years is not None and years >= 2 and not e["junior_title"]
+    if junior_word and (senior_word or many_years or e["both_levels"]):
         return "unspecified"            # the posting asks for both beginners and experienced people
     if senior_word:
         return "senior"
