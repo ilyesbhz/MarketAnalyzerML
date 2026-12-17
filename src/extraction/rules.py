@@ -83,6 +83,8 @@ def detect_remote(text):
 # 100 random ones): plurals in the title ("Stagiaires", "Juniors"), "senior" after the job name ("recrute un(e)
 # responsable export senior"), graduate wordings ("recemment diplome(e)"), years in words or months
 # ("au moins trois ans", "6 mois d'experience"), and juniors the hire will coach, not juniors hired.
+# Fixed afterwards from 2 errors on the 500 test postings (so these 2 are no longer held out): "debutant ou
+# premiere experience" is one junior wording, not beginners and experienced people both invited.
 INTERN_TITLE = re.compile(r"\b(stages?|stagiaires?|pfe|alternance|alternant\w*|internships?|interns?|apprenti\w*)\b")
 INTERN_TEXT = re.compile(r"\b(pfe|stage de fin d'etudes?)\b|"
                          r"(?:recrut\w*|recherch\w*)\s+(?:d')?(?:un|une|des)(?:\(e\)|·e)?\s+stagiaires?\b|"  # "recrute un(e) stagiaire"
@@ -220,7 +222,9 @@ def seniority_evidence(title, description):
             "junior_word": bool(JUNIOR.search(cleaned) or JUNIOR_TITLE.search(t)),
             "junior_title": bool(JUNIOR.search(t) or JUNIOR_TITLE.search(t)),
             "first_experience": bool(JUNIOR_WEAK.search(cleaned)),
-            "beginners_welcome": bool(BEGINNERS_OK.search(text)), "both_levels": bool(BOTH_LEVELS.search(text)),
+            "beginners_welcome": bool(BEGINNERS_OK.search(text)),
+            # "debutant ou (avec une) premiere experience" names two junior wordings, not beginners and experienced
+            "both_levels": bool(BOTH_LEVELS.search(JUNIOR_WEAK.sub("first-job", text))),
             "years": years_of_experience(text)}
 
 

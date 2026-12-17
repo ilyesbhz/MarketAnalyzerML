@@ -2,8 +2,8 @@
   "task": "seniority, weak supervision (classifier trained on the rules' labels)",
   "weak_training_postings": 8049,
   "weak_label_counts": {
-    "unspecified": 6793,
-    "junior": 535,
+    "unspecified": 6790,
+    "junior": 538,
     "senior": 316,
     "mid": 283,
     "intern": 122
@@ -11,7 +11,7 @@
   "development_postings": 236,
   "test_postings": 150,
   "test_set": "fresh_reviewed, random part",
-  "threshold": 0.55,
+  "threshold": 0.5,
   "threshold_curve_development": [
     {
       "threshold": 0.3,
@@ -40,8 +40,8 @@
     },
     {
       "threshold": 0.55,
-      "accuracy": 0.8940677966101694,
-      "macro_f1": 0.809024760883168
+      "accuracy": 0.8898305084745762,
+      "macro_f1": 0.8048366013071895
     },
     {
       "threshold": 0.6,
@@ -112,8 +112,8 @@
       }
     },
     "weak_model_alone": {
-      "accuracy": 0.82,
-      "macro_f1": 0.6015873015873014,
+      "accuracy": 0.8133333333333334,
+      "macro_f1": 0.5968987541895908,
       "recall_per_level": {
         "intern": {
           "postings": 2,
@@ -133,12 +133,12 @@
         },
         "unspecified": {
           "postings": 119,
-          "recall": 0.9495798319327731
+          "recall": 0.9411764705882353
         }
       },
       "accuracy_minus_rules_ci95": [
-        -0.07999999999999996,
-        -0.006666666666666599
+        -0.08666666666666667,
+        -0.013333333333333308
       ]
     },
     "rules_then_weak_model": {

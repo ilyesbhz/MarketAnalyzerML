@@ -1405,9 +1405,9 @@
    "seed": 2,
    "accuracy": 0.7933333333333333,
    "macro_f1": 0.4244299008078535,
-   "train_log_loss": 0.24286802999639542,
-   "heldout_log_loss": 0.4808070436574573,
-   "test_log_loss": 0.6843558025316782
+   "train_log_loss": 0.24169265811213336,
+   "heldout_log_loss": 0.4791086437041293,
+   "test_log_loss": 0.6842395410321022
   },
   {
    "labels": "rules' labels (weak supervision)",
@@ -1433,11 +1433,11 @@
    "labels": "rules' labels (weak supervision)",
    "train_postings": 2000,
    "seed": 2,
-   "accuracy": 0.7933333333333333,
-   "macro_f1": 0.418984225269055,
-   "train_log_loss": 0.21568478279259007,
-   "heldout_log_loss": 0.42081785328723004,
-   "test_log_loss": 0.626915762430956
+   "accuracy": 0.7866666666666666,
+   "macro_f1": 0.41494938132733405,
+   "train_log_loss": 0.21596467045208986,
+   "heldout_log_loss": 0.42125049518979923,
+   "test_log_loss": 0.6279096755728583
   },
   {
    "labels": "rules' labels (weak supervision)",
@@ -1445,9 +1445,9 @@
    "seed": 0,
    "accuracy": 0.7933333333333333,
    "macro_f1": 0.5313368747233289,
-   "train_log_loss": 0.19274712256167237,
-   "heldout_log_loss": 0.35719759113222527,
-   "test_log_loss": 0.5937123379207498
+   "train_log_loss": 0.1922215742967884,
+   "heldout_log_loss": 0.3572660266201763,
+   "test_log_loss": 0.5954394603471026
   },
   {
    "labels": "rules' labels (weak supervision)",
@@ -1465,9 +1465,9 @@
    "seed": 2,
    "accuracy": 0.8066666666666666,
    "macro_f1": 0.5576479076479076,
-   "train_log_loss": 0.18889443574633885,
-   "heldout_log_loss": 0.3590087289532671,
-   "test_log_loss": 0.5976562241411901
+   "train_log_loss": 0.18874405643147832,
+   "heldout_log_loss": 0.35924877197483734,
+   "test_log_loss": 0.599303741050951
   },
   {
    "labels": "rules' labels (weak supervision)",
@@ -1475,9 +1475,9 @@
    "seed": 0,
    "accuracy": 0.82,
    "macro_f1": 0.5666704161979752,
-   "train_log_loss": 0.17325016319556075,
-   "heldout_log_loss": 0.3103812453600775,
-   "test_log_loss": 0.5615958085174776
+   "train_log_loss": 0.17379885677665632,
+   "heldout_log_loss": 0.3112413615894168,
+   "test_log_loss": 0.5630761721364113
   }
  ],
  "seniority_rules": {
