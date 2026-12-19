@@ -215,7 +215,7 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--gold", action="store_true")
     ap.add_argument("--limit", type=int, default=None)
-    ap.add_argument("--set", default="gold", choices=["gold", "test", "fresh", "level", "level2"])
+    ap.add_argument("--set", default="gold", choices=["gold", "test", "fresh", "level", "level2", "level3"])
     ap.add_argument("--model", default=None, help=f"Ollama model to use (default {config.OLLAMA_MODEL})")
     args = ap.parse_args()
     try:

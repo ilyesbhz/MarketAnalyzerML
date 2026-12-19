@@ -4,6 +4,12 @@
 -- Rules baked in: duplicates are excluded; salaries are standardized yearly full-time amounts
 -- (core.v_job_salary); "active" means still listed (Tanitjobs: seen in the sitemap in the last
 -- 3 days; Adzuna: seen in the last 14 days, because the API only returns the newest postings).
+-- Those windows end at the source's LAST successful collection, not today: when a source stops
+-- updating (site change, PC off), its last known offers stay active instead of vanishing from the
+-- dashboards and the web app (the quality checks still warn that it is stale). After 30 days without
+-- a collection (about the life of a Tanitjobs posting) the source counts as gone and nothing is active.
+-- The posting's own expiry date is not used: Tanitjobs keeps listing offers past it (540 of the 2,932
+-- listed on 10 December 2026).
 -- Adzuna sector sizes depend on our sampling (50 postings per category and day): compare
 -- sectors WITHIN a country on salary and mix, never on how many jobs they have.
 -- =====================================================================================
@@ -15,12 +21,15 @@ DROP VIEW IF EXISTS analytics.jobs CASCADE;      -- CASCADE drops every view bui
 -- values, where medians collapse to the same number everywhere), for outliers, and it needs no
 -- currency conversion, so sectors can be compared inside a country and across countries.
 CREATE OR REPLACE VIEW analytics.jobs AS
-WITH base AS (
+WITH last_run AS (
+    SELECT source_id, max(last_seen_at) AS collected_at FROM core.fact_job GROUP BY source_id
+), base AS (
     SELECT f.job_pk, s.name AS source, f.country, f.title, c.name AS company, f.region, f.city,
            d.name AS sector, f.date_posted, current_date - f.date_posted AS age_days,
            f.first_seen_at::date AS first_seen, f.last_seen_at::date AS last_seen,
-           CASE WHEN f.source_id = 1 THEN f.last_seen_at >= now() - interval '3 days'
-                ELSE f.last_seen_at >= now() - interval '14 days' END AS is_active,
+           lr.collected_at >= now() - interval '30 days'
+           AND f.last_seen_at >= lr.collected_at - CASE WHEN f.source_id = 1 THEN interval '3 days'
+                                                        ELSE interval '14 days' END AS is_active,
            e.seniority, e.remote, e.tools, e.skills,
            f.experience_min_years, f.education_level, f.employment_types, f.languages,
            f.salary_currency AS currency, f.salary_kind, v.salary_unit, v.salary_annual,
@@ -28,6 +37,7 @@ WITH base AS (
            sp.bracket AS salary_bracket_estimated, sp.confidence AS salary_estimate_confidence
     FROM core.fact_job f
     JOIN core.dim_source s ON s.source_id = f.source_id
+    JOIN last_run lr ON lr.source_id = f.source_id
     LEFT JOIN core.dim_company c ON c.company_id = f.company_id
     LEFT JOIN core.dim_sector d ON d.sector_id = f.primary_sector_id
     LEFT JOIN core.job_extraction e ON e.job_pk = f.job_pk

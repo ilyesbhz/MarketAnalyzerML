@@ -2,6 +2,8 @@
 
     python -m src.evaluation.make_level_sample            create data/gold/level_sample_labeled.xlsx
     python -m src.evaluation.make_level_sample --score    score the rules once it is labeled
+    python -m src.evaluation.make_level_sample --batch3   a third, 500-posting held-out batch (see create_batch3)
+    python -m src.evaluation.make_level_sample --agreement level3 / --table level3 / --reweight   its scores
 
 Random postings contain few junior, mid and senior posts (11 'mid' among 150), so the recall of each
 level has very wide intervals. This sheet draws 120 never-labeled postings among those whose text
@@ -52,14 +54,27 @@ LEGEND = [
 ]
 
 
-LABELED_SETS = ("gold", "expanded", "test", "fresh", "level")
+LABELED_SETS = ("gold", "expanded", "test", "fresh", "level", "level2")
+# unlabeled postings read while the seniority rules were developed (their wording guided a rule change, or
+# they were read to check one): development data, never drawn into a test set
+READ_DURING_DEV = config.GOLD_DIR / "read_during_rule_dev.csv"
 
 
-def pick(n=N, seed=SEED, exclude=LABELED_SETS):
+def seen_elsewhere():
+    """job_ids outside the labeled sheets that must not enter a test set: the active-learning sheet and the
+    postings read during rule development."""
+    ids = set()
+    for path in (config.GOLD_DIR / "active_sample.csv", READ_DURING_DEV):
+        if path.exists():
+            ids |= set(pd.read_csv(path, dtype={"job_id": str})["job_id"])
+    return ids
+
+
+def pick(n=N, seed=SEED, exclude=LABELED_SETS, extra=frozenset()):
     df = pd.read_csv(config.JOBS_CLEAN_CSV, dtype={"job_id": str})
     df["key"] = (df["company_key"].fillna("") + "|"
                  + df["title"].fillna("").str.lower().str.replace(r"\W+", " ", regex=True).str.strip())
-    labeled = set()
+    labeled = set(extra)
     for prefix in exclude:
         if labels_path(prefix).exists() or labels_path(prefix).with_suffix(".csv").exists():
             labeled |= set(load_gold(prefix)[0]["job_id"])
@@ -183,24 +198,32 @@ def level_table(prefix="level2"):
     print(f"Saved: {path}")
 
 
-def agreement():
-    """Agreement between the author's blind labels (level2_blind) and the LLM annotator's labels
-    (data/gold/level2_claude_labels.csv) on the same postings: Cohen's kappa and the disagreements."""
+def agreement(prefix="level2"):
+    """Agreement between the author's blind labels (<prefix>_blind) and the LLM annotator's labels
+    (data/gold/<prefix>_claude_labels.csv) on the same postings: Cohen's kappa and the disagreements."""
     from sklearn.metrics import cohen_kappa_score
-    human, _ = load_gold("level2_blind")
+    human, _ = load_gold(f"{prefix}_blind")
     human = human[human["seniority"].isin(LEVELS + ["unspecified"])]
     if human.empty:
-        raise SystemExit("level2_blind_sample_labeled.xlsx has no labels yet.")
-    llm = pd.read_csv(config.GOLD_DIR / "level2_claude_labels.csv", dtype=str)
+        raise SystemExit(f"{prefix}_blind_sample_labeled.xlsx has no labels yet.")
+    llm = pd.read_csv(config.GOLD_DIR / f"{prefix}_claude_labels.csv", dtype=str)
+    if "annotator" not in llm.columns:      # level3 was split between two annotators, level2 was not
+        llm["annotator"] = "-"
     m = human[["job_id", "title", "seniority", "review_note"]].merge(
-        llm[["job_id", "seniority", "evidence", "uncertain"]], on="job_id", suffixes=("_author", "_llm"))
+        llm[["job_id", "seniority", "evidence", "uncertain", "annotator"]], on="job_id", suffixes=("_author", "_llm"))
     same = m["seniority_author"] == m["seniority_llm"]
     kappa = cohen_kappa_score(m["seniority_author"], m["seniority_llm"])
     print(f"{len(m)} postings labeled by both | raw agreement {same.mean():.3f} | Cohen's kappa {kappa:.3f}")
+    for name, g in m.groupby("annotator"):
+        if m["annotator"].nunique() > 1:
+            print(f"  annotator {name}: {len(g)} postings | agreement "
+                  f"{(g['seniority_author'] == g['seniority_llm']).mean():.3f} | "
+                  f"kappa {cohen_kappa_score(g['seniority_author'], g['seniority_llm']):.3f}")
     print(pd.crosstab(m["seniority_author"], m["seniority_llm"], rownames=["author"], colnames=["LLM annotator"]).to_string())
     print(f"\n{int((~same).sum())} disagreements to review:")
     for r in m[~same].itertuples():
-        print(f"  {r.job_id} | {r.title[:55]} | author {r.seniority_author} | LLM {r.seniority_llm} ({r.evidence})")
+        print(f"  {r.job_id} | {r.title[:55]} | author {r.seniority_author} | LLM {r.seniority_llm} ({r.evidence})"
+              + (f" [annotator {r.annotator}]" if r.annotator != "-" else ""))
 
 
 def create_batch2(n=500, blind=100, seed=2028):
@@ -211,21 +234,81 @@ def create_batch2(n=500, blind=100, seed=2028):
     create("level2_blind", picked.sample(n=blind, random_state=seed).reset_index(drop=True))
 
 
+def create_batch3(n=500, blind=100, seed=2029):
+    """Third targeted batch (17 December 2026), drawn after the rules were changed using the 500 level2
+    postings, to score the current rules on postings nobody has labeled or read: every labeled sheet, the
+    active-learning sheet, the postings read during rule development and the reposts of all of them are
+    left out. level3 is labeled by an LLM annotator and level3_blind (a random 100) by the author, as for
+    level2."""
+    picked = pick(n=n, seed=seed, exclude=LABELED_SETS, extra=seen_elsewhere())
+    if len(picked) < n:
+        raise SystemExit(f"Only {len(picked)} postings left in the pool.")
+    create("level3", picked)
+    create("level3_blind", picked.sample(n=blind, random_state=seed).reset_index(drop=True))
+
+
+def reweighted(prefix="level3"):
+    """level3 was drawn AFTER active learning had labeled (and so taken out of the pool) most of the postings
+    where the rules and CamemBERT disagree, the postings the rules most often get wrong: it measures the rules
+    on the 'agree' part of the targeted pool only. Weight the two parts back to their share of the pool:
+    the 'agree' part scored on level3, the 'disagree' part on the active-learning labels. Done for the rules
+    as they were at the query (the pool's stored answers) and as they are now; the rules were changed using
+    those active-learning labels, so the current rules' 'disagree' score is in-sample (an upper bound)."""
+    import json
+    jobs = pd.read_csv(config.JOBS_CLEAN_CSV, dtype={"job_id": str},
+                       usecols=["job_id", "title", "description", "is_duplicate", "low_quality_desc"])
+    pool = pd.read_csv(config.MODEL_DIR / "active_learning_pool.csv", dtype={"job_id": str}).merge(jobs, on="job_id")
+    text = pool["title"].fillna("") + "\n" + pool["description"].fillna("")
+    pool = pool[~pool["is_duplicate"] & ~pool["low_quality_desc"]
+                & text.map(lambda s: bool(re.search(LEVEL_SHOWN, s) or re.search(YEARS, s)))]   # as pick()
+    pool = pool.rename(columns={"rules": "query_rules"})
+    hard_ids = set(pool.loc[pool["query_rules"] != pool["camembert"], "job_id"])
+    al = pd.read_csv(config.GOLD_DIR / "active_labels.csv", dtype={"job_id": str})[["job_id", "seniority"]]
+    hard = pool[pool["job_id"].isin(hard_ids)].merge(al, on="job_id")
+    hard["rules"] = [rule_seniority(t, d) for t, d in zip(hard["title"].fillna(""), hard["description"].fillna(""))]
+    test = labeled_with_rules(prefix).merge(pool[["job_id", "query_rules"]], on="job_id")
+    easy = test[~test["job_id"].isin(hard_ids)]
+    w = len(hard_ids) / len(pool)
+    out = {"set": prefix, "pool": int(len(pool)), "disagree_in_pool": len(hard_ids), "disagree_share": w,
+           "disagree_in_set": int(test["job_id"].isin(hard_ids).sum()), "disagree_labeled": int(len(hard)),
+           "agree_scored": int(len(easy))}
+    print(f"targeted pool {len(pool)} | rules and CamemBERT disagree on {len(hard_ids)} ({w:.1%}), "
+          f"{len(hard)} of them labeled by active learning | in {prefix}: {out['disagree_in_set']} of {len(test)}")
+    for name, col in [("rules at the query", "query_rules"), ("rules now", "rules")]:
+        a, b = float((easy[col] == easy["seniority"]).mean()), float((hard[col] == hard["seniority"]).mean())
+        est = (1 - w) * a + w * b
+        se = np.sqrt((1 - w) ** 2 * a * (1 - a) / len(easy) + w ** 2 * b * (1 - b) / len(hard))
+        out[name] = {"agree_part": a, "disagree_part": b, "pool_accuracy": est, "ci95": [est - 1.96 * se, est + 1.96 * se]}
+        print(f"  {name:<19} agree part {a:.3f} (n {len(easy)}) | disagree part {b:.3f} (n {len(hard)}) "
+              f"-> pool {est:.3f} [{est - 1.96 * se:.3f}, {est + 1.96 * se:.3f}]")
+    path = config.MODEL_DIR / f"{prefix}_reweighted.json"
+    path.write_text(json.dumps(out, indent=1), encoding="utf-8")
+    print("Saved:", path)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--score", action="store_true")
     ap.add_argument("--batch2", action="store_true", help="create the 500-posting second batch and its blind subset")
-    ap.add_argument("--agreement", action="store_true", help="author's blind labels vs the LLM annotator's")
+    ap.add_argument("--batch3", action="store_true", help="create the third 500-posting batch and its blind subset")
+    ap.add_argument("--agreement", nargs="?", const="level2", metavar="SET",
+                    help="author's blind labels vs the LLM annotator's (level2 by default, or level3)")
     ap.add_argument("--table", metavar="SET", help="per-level table of rules and LLM on a labeled set, e.g. level2")
+    ap.add_argument("--reweight", nargs="?", const="level3", metavar="SET",
+                    help="pool accuracy with the active-learning 'disagree' postings weighted back (level3)")
     args = ap.parse_args()
     if args.score:
         score()
+    elif args.reweight:
+        reweighted(args.reweight)
     elif args.table:
         level_table(args.table)
     elif args.agreement:
-        agreement()
+        agreement(args.agreement)
     elif args.batch2:
         create_batch2()
+    elif args.batch3:
+        create_batch3()
     else:
         create()
 

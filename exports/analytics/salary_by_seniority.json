@@ -2,36 +2,36 @@
  {
   "country": "tn",
   "seniority": "intern",
-  "jobs_with_salary": 20,
+  "jobs_with_salary": 21,
   "median_salary_per_year": 3000,
-  "avg_pay_percentile": 12.3
+  "avg_pay_percentile": 12.9
  },
  {
   "country": "tn",
   "seniority": "junior",
-  "jobs_with_salary": 134,
+  "jobs_with_salary": 143,
   "median_salary_per_year": 9000,
-  "avg_pay_percentile": 43.5
+  "avg_pay_percentile": 42.6
  },
  {
   "country": "tn",
   "seniority": "unspecified",
-  "jobs_with_salary": 1517,
+  "jobs_with_salary": 1578,
   "median_salary_per_year": 15000,
-  "avg_pay_percentile": 50
+  "avg_pay_percentile": 49.9
  },
  {
   "country": "tn",
   "seniority": "mid",
-  "jobs_with_salary": 53,
+  "jobs_with_salary": 59,
   "median_salary_per_year": 15000,
-  "avg_pay_percentile": 71.6
+  "avg_pay_percentile": 73.9
  },
  {
   "country": "tn",
   "seniority": "senior",
-  "jobs_with_salary": 27,
-  "median_salary_per_year": 21000,
-  "avg_pay_percentile": 80.4
+  "jobs_with_salary": 34,
+  "median_salary_per_year": 25500,
+  "avg_pay_percentile": 81.1
  }
 ]

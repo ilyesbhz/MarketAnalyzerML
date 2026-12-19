@@ -1,0 +1,27 @@
+{
+ "set": "level3",
+ "pool": 1251,
+ "disagree_in_pool": 141,
+ "disagree_share": 0.11270983213429256,
+ "disagree_in_set": 4,
+ "disagree_labeled": 132,
+ "agree_scored": 496,
+ "rules at the query": {
+  "agree_part": 0.9495967741935484,
+  "disagree_part": 0.6893939393939394,
+  "pool_accuracy": 0.9202693563624175,
+  "ci95": [
+   0.9010075841315379,
+   0.939531128593297
+  ]
+ },
+ "rules now": {
+  "agree_part": 0.9495967741935484,
+  "disagree_part": 0.9318181818181818,
+  "pool_accuracy": 0.9475929520313369,
+  "ci95": [
+   0.9298351757545227,
+   0.965350728308151
+  ]
+ }
+}

@@ -7,15 +7,33 @@ import requests
 
 import config
 
+URL_ENTRY = re.compile(r"<url>\s*<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>", re.S)
+
+
+def fetch(url):
+    r = requests.get(url, headers={"User-Agent": config.USER_AGENT}, timeout=60)
+    r.raise_for_status()
+    return r.text
+
+
+def job_entries(url=config.SITEMAP_URL):
+    """{job url: lastmod}. Since mid-December 2026 sitemap.xml is a sitemap INDEX: the job URLs moved to a
+    sub-sitemap (sitemap_offres.xml), next to the companies', cities' and sectors' ones. Follow the index,
+    reading only the job sub-sitemaps (all of them if none is named after jobs)."""
+    text = fetch(url)
+    if "<sitemapindex" in text:
+        subs = re.findall(r"<sitemap>\s*<loc>(.*?)</loc>", text, re.S)
+        subs = [s for s in subs if re.search(r"offre|job", s)] or subs
+        entries = [e for s in subs for e in URL_ENTRY.findall(fetch(s))]
+    else:
+        entries = URL_ENTRY.findall(text)
+    return {u: d for u, d in entries if "/job/" in u}
+
 
 def main():
     config.INTERIM_DIR.mkdir(parents=True, exist_ok=True)
     today = datetime.now(timezone.utc).date().isoformat()
-    r = requests.get(config.SITEMAP_URL, headers={"User-Agent": config.USER_AGENT}, timeout=60)
-    r.raise_for_status()
-
-    entries = re.findall(r"<url>\s*<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>", r.text, re.S)
-    current = {u: d for u, d in entries if "/job/" in u}
+    current = job_entries()
     if not current:
         raise SystemExit("No job URLs found in the sitemap: not touching the saved list.")
 

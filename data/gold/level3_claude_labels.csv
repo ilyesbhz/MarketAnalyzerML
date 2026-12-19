@@ -1,0 +1,501 @@
+﻿n,job_id,seniority,evidence,uncertain,annotator
+1,2062491,unspecified,confirmé(e) alone,no,A
+2,2081213,unspecified,débutant accepté alone (title),no,A
+3,2070975,intern,stage de 3 mois; Stagiaire in title,no,A
+4,2069407,senior,Comptable Senior in title,no,A
+5,2063699,unspecified,Agent commercial confirmé: confirmé alone,no,A
+6,2073038,junior,Junior in title,no,A
+7,2061482,unspecified,confirmé alone; no years,no,A
+8,2067558,junior,"Expert-comptable junior, nouvellement diplômé(e)",no,A
+9,2068288,senior,expérience confirmée de plus de 5 ans,no,A
+10,2068281,unspecified,"both beginners (étudiants, toute personne) and experienced welcome",no,A
+11,2059546,mid,Minimum 3 ans d'expérience,no,A
+12,2077490,unspecified,même débutant / Débutant accepté alone,no,A
+13,2079314,junior,nous recherchons un(e) Technicien(ne) CNC débutant(e); unsure because title says only débutant accepté,yes,A
+14,2047638,mid,2ans minimum,no,A
+15,2059551,senior,Ingénieur IT Senior; au moins 5 ans,no,A
+16,2054398,intern,stage pré-embauche,no,A
+17,2054432,unspecified,company age only (25 ans d'expertise),no,A
+18,2075930,junior,une première expérience souhaitée; jeunes diplômées encouragées; unsure: no years and beginners only encouraged,yes,A
+19,2059191,junior,1 à 3 ans,no,A
+20,2077447,senior,minimum 5 à 6 ans,no,A
+21,2076189,intern,Stagiaire PFE,no,A
+22,2050492,mid,minimum 2 ans,no,A
+23,2080536,unspecified,confirmé(e) / expérimenté(e) alone,no,A
+24,2056872,mid,3 ans minimum,no,A
+25,2076903,mid,3 to 4 years,no,A
+26,2074963,intern,Stage PFE; stagiaires,no,A
+27,2077926,unspecified,expérimentés / expérience confirmée alone,no,A
+28,2083257,senior,7 ans d'expérience in title,no,A
+29,2057786,junior,Jeune diplômée,no,A
+30,2064979,unspecified,expérimentés alone,no,A
+31,2072614,unspecified,no level word or years,no,A
+32,2073044,mid,expérience de 3 ans minimum,no,A
+33,2071609,senior,Brand Manager senior; 15 ans d'expérience,no,A
+34,2028033,senior,Référenceur Web Senior,no,A
+35,2057547,junior,minimum 1 an d'expérience (expérimentés alone not evidence),no,A
+36,2064421,mid,2 à 5 ans,no,A
+37,2079323,unspecified,débutant accepté and expérimenté alone,no,A
+38,2070010,intern,stage; étudiant(e) en architecture,no,A
+39,2067485,mid,3 à 5 ans,no,A
+40,2078183,junior,0 à 10 ans: lower number 0; unsure: may mean open to all levels,yes,A
+41,2083244,mid,3 ans d'expérience minimum in title,no,A
+42,2070682,unspecified,no level word or years,no,A
+43,2057780,junior,Jeune diplômée,no,A
+44,2058956,unspecified,expérimenté alone,no,A
+45,2063019,mid,au moins 2 ans,no,A
+46,2067458,unspecified,company age only (45 years),no,A
+47,2080209,mid,2 à 3 ans,no,A
+48,2076944,unspecified,Débutant(e) accepté(e) alone; première expérience un atout,no,A
+49,2074001,mid,2 ans d'expérience,no,A
+50,2076971,unspecified,company age only (25 ans d'expérience du cabinet),no,A
+51,2081656,unspecified,profils expérimentés alone,no,A
+52,2048725,unspecified,expérimenté alone,no,A
+53,2048645,mid,minimum de 2 ans,no,A
+54,2083018,unspecified,no level word or years,no,A
+55,2067872,unspecified,expert alone; company age (30 ans),no,A
+56,2062067,senior,Graphiste Senior in title,no,A
+57,2058170,junior,Junior fraîchement diplômé(e),no,A
+58,2066874,junior,Modéliste Junior,no,A
+59,2050922,unspecified,company age only (30 ans),no,A
+60,2043213,unspecified,expérimenté(e) alone,no,A
+61,2050349,junior,auditeur junior,no,A
+62,2054400,intern,stage PFE,no,A
+63,2070986,mid,3–4 years,no,A
+64,2074533,intern,stagiaires pour un stage ou PFE,no,A
+65,2068913,unspecified,expérimenté alone,no,A
+66,2056446,unspecified,no level word or years,no,A
+67,2080462,senior,Senior; à partir de 5 ans,no,A
+68,2059157,unspecified,no level word or years (Expérimenter is a verb),no,A
+69,2046684,unspecified,confirmé(e) alone,no,A
+70,2080299,senior,10 ans d'expérience in title,no,A
+71,2067960,junior,fraîchement diplômé(e),no,A
+72,2079996,unspecified,débutant accepté alone (title),no,A
+73,2077690,junior,Profil Junior in title,no,A
+74,2059419,unspecified,expérimenté alone,no,A
+75,2080950,intern,stagiaire PFE,no,A
+76,1967649,junior,Junior Crop Manager,no,A
+77,2070532,senior,Senior technical team leader,no,A
+78,2030772,junior,0 à 5 ans: lower number 0; unsure: may mean open to all levels,yes,A
+79,2074058,unspecified,expérimenté(e) alone,no,A
+80,2032263,senior,Recrutement Senior in title,no,A
+81,2078931,junior,jeune diplômé,no,A
+82,2063740,unspecified,avec ou sans expérience; débutants acceptés,no,A
+83,2055965,senior,10 ans d'expérience minimum,no,A
+84,2078496,mid,2 ans d'expérience in title,no,A
+85,2025102,mid,2 ans minimum,no,A
+86,2051021,intern,STAGE in title,no,A
+87,2080917,senior,5 ans d'expérience in title,no,A
+88,2046403,unspecified,company age only (25 ans),no,A
+89,2082396,mid,3 à 5 ans in title,no,A
+90,2061534,unspecified,salary for débutant and selon expérience: both welcome,no,A
+91,2063427,junior,jeunes diplômé.es,no,A
+92,2080169,unspecified,expérience exigée / confirmée alone,no,A
+93,2064959,senior,Comptable Senior,no,A
+94,2081671,mid,3 ans d'expérience in title,no,A
+95,2066892,senior,PMO Senior,no,A
+96,2057416,junior,Dépanneur Junior; jeune diplômé(e),no,A
+97,2055865,junior,Junior in title,no,A
+98,2064296,senior,5 ans d'expérience minimum,no,A
+99,2082525,senior,5 ans d'expérience in title,no,A
+100,2074448,intern,Stage PFE,no,A
+101,2049934,junior,Jeune Diplômé(e),no,A
+102,2028914,unspecified,expérimenté alone,no,A
+103,2036148,mid,3 à 5 ans,no,A
+104,2065490,unspecified,expérimentée / expérience obligatoire alone,no,A
+105,1986830,unspecified,expérience confirmée alone,no,A
+106,2024645,junior,jeune diplômé(e) ou première expérience,no,A
+107,2080048,unspecified,expérimenté(e) alone,no,A
+108,2061419,intern,stagiaire,no,A
+109,2066220,junior,Débutant in title; opérateurs de saisie débutants,no,A
+110,2067402,intern,stage in title,no,A
+111,2079525,unspecified,débutant accepté alone (title),no,A
+112,2083219,mid,2 à 5 ans in title,no,A
+113,2053759,unspecified,no level word or years,no,A
+114,2077644,mid,3 ans minimum,no,A
+115,2055751,unspecified,Confirmed alone,no,A
+116,2058558,unspecified,company age only (30 ans),no,A
+117,2062632,senior,Senior; at least 5 years,no,A
+118,2081649,mid,3 ans d'expérience in title,no,A
+119,2071410,junior,1 à 2 ans,no,A
+120,2076678,intern,stagiaire PFE,no,A
+121,2061554,unspecified,ingénieur expérimenté alone,no,A
+122,2062673,junior,Junior in title; débutant ou première expérience,no,A
+123,2046358,mid,expérience minimale de 3 ans,no,A
+124,2067335,junior,1 à 2 ans,no,A
+125,2025665,unspecified,expérimentés alone,no,A
+126,2067299,unspecified,expérimenté / expérience confirmée alone,no,A
+127,2072796,mid,au moins 3 ans,no,A
+128,2019979,unspecified,expérimenté alone,no,A
+129,2081315,unspecified,expérimenté alone,no,A
+130,2081191,unspecified,solide expérience alone (school grade levels are not seniority),no,A
+131,2080432,unspecified,expérimenté(e) alone,no,A
+132,2083613,senior,5 ans d'expérience in title,no,A
+133,2065725,mid,au moins 2 ans,no,A
+134,2053776,unspecified,expérimentée / expérience significative alone,no,A
+135,2065719,mid,3 ans minimum,no,A
+136,2048964,senior,au moins 10 ans,no,A
+137,2025881,senior,Senior; plus de 5 ans,no,A
+138,2075724,mid,3 ans minimum,no,A
+139,2055859,junior,première expérience d'au moins 1 an,no,A
+140,2057048,senior,Senior; minimum 10 ans,no,A
+141,2004573,junior,1 à 3 ans in title,no,A
+142,2073877,intern,Stagiaire; stage,no,A
+143,2073007,junior,Technicien débutant in title,no,A
+144,2063132,senior,Expérience : 5 ans,no,A
+145,2069393,unspecified,company age only (25 ans),no,A
+146,2074958,unspecified,expérimenté(e) alone,no,A
+147,2075030,senior,Senior; plus de 8 ans,no,A
+148,2059094,unspecified,expérience confirmée alone,no,A
+149,2069309,unspecified,expérimenté alone,no,A
+150,2075394,unspecified,company age only (30 ans),no,A
+151,2072579,junior,1 à 2 ans,no,A
+152,2075876,unspecified,expérimenté(e) alone,no,A
+153,2077729,unspecified,no level word or years (Expérimenter is a verb),no,A
+154,2075255,unspecified,pratique confirmée alone; niveau 2/3 is support level,no,A
+155,2071289,junior,1 à 2 ans,no,A
+156,2080790,mid,3 à 5 ans in title,no,A
+157,2047765,unspecified,Senior refers to the manager (Rattaché au Senior BIM Engineer),no,A
+158,2065671,junior,Agent administratif junior,no,A
+159,2062717,unspecified,expérimenté(e) alone,no,A
+160,2066184,unspecified,expérience confirmée alone,no,A
+161,2080945,intern,stagiaires PFE,no,A
+162,2002246,mid,Minimum of 3 year,no,A
+163,2073986,senior,At least 5-7 years,no,A
+164,2076174,intern,Stage PFE,no,A
+165,2074337,intern,Stage PFE,no,A
+166,2081661,junior,1 an d'expérience in title,no,A
+167,2079613,unspecified,expérimenté(e) alone,no,A
+168,2051136,unspecified,expérimenté alone,no,A
+169,2039048,unspecified,expérimenté / expérience significative alone,no,A
+170,2065736,unspecified,company age only (plus de 40 ans),no,A
+171,1986460,unspecified,expérimenté alone,no,A
+172,2053016,unspecified,title role expérimenté alone; body lists other roles: coffreurs min 3 ans and ferrailleurs min 1 an,yes,A
+173,2083416,mid,3 à 5 ans in title,no,A
+174,2072093,unspecified,expérimenté(e) alone (niveau 1 is support level),no,A
+175,2049228,unspecified,avec ou sans expérience; débutante acceptée,no,A
+176,2081712,junior,junior in title,no,A
+177,2018432,unspecified,two posts: débutant or max 2 ans and min 3 ans: both beginners and experienced,yes,A
+178,2051130,mid,3 à 5 ans,no,A
+179,2054699,unspecified,expérimenté(e) alone,no,A
+180,2072992,unspecified,expérimenté alone; beginners excluded but no years,no,A
+181,2070000,unspecified,avec ou sans expérience,no,A
+182,2076659,senior,Senior; environ 10 ans,no,A
+183,2070285,unspecified,expérimenté(e) alone,no,A
+184,2066668,unspecified,débutants peuvent postuler alone,no,A
+185,2066213,senior,Tech Lead Senior,no,A
+186,2073741,junior,Débutant(e) ou première expérience,no,A
+187,2082674,mid,3 à 5 ans in title,no,A
+188,2053944,unspecified,expérimenté(e) / expérience confirmée alone,no,A
+189,2050576,senior,Consultant Senior; unsure because 3 à 5 ans would be mid,yes,A
+190,2074919,unspecified,expérience confirmée alone,no,A
+191,2078947,senior,05 ans au minimum,no,A
+192,2072735,senior,5 ans d'expérience in title,no,A
+193,2024622,unspecified,expérimentée alone,no,A
+194,2062119,junior,jeune diplômé(e),no,A
+195,2083155,unspecified,Débutant(e) accepté(e) alone; aucune expérience exigée,no,A
+196,2057056,junior,dessinateur junior,no,A
+197,2069927,senior,formateur senior,no,A
+198,2079239,mid,3 à 5 ans in title,no,A
+199,2083010,senior,5 ans d'expérience in title,no,A
+200,2082558,intern,Stagiaire PFE,no,A
+201,2040460,unspecified,both beginners and experienced (Débutants acceptés; Profils expérimentés),no,A
+202,2056817,mid,minimum 2 ans in title,no,A
+203,2041376,unspecified,company age only (19 years),no,A
+204,2073848,intern,Stagiaire,no,A
+205,2053718,senior,Senior in title,no,A
+206,2016938,junior,opportunity for junior candidates,no,A
+207,2067665,mid,Minimum 2 ans,no,A
+208,2061964,unspecified,expérience confirmé alone,no,A
+209,2072315,mid,3 ans d'expérience in title,no,A
+210,2048695,unspecified,expérience exigée / confirmée alone,no,A
+211,2074887,unspecified,expérience confirmée alone,no,A
+212,2082614,unspecified,expérimentés alone (minimums are RAM and hours),no,A
+213,2062514,unspecified,expérimentés alone,no,A
+214,2080220,senior,SDR senior,no,A
+215,2073840,unspecified,expérimenté(e) alone,no,A
+216,2048962,unspecified,two posts: Architecte Junior and Architecte Expérimenté(e): both levels,yes,A
+217,2079274,senior,minimale de 5 ans,no,A
+218,2079521,junior,CIVP ou 1 à 2 ans,no,A
+219,2053972,intern,stagiaire de fin d'études,no,A
+220,2053568,unspecified,avec ou sans expérience,no,A
+221,1608372,mid,minimum 2 ans,no,A
+222,2074814,unspecified,company age only (45 ans),no,A
+223,2074443,intern,Stage PFE,no,A
+224,2075033,senior,Senior; plus de 7 ans,no,A
+225,1986285,senior,Comptable senior,no,A
+226,2070505,unspecified,expérimenté(e) alone,no,A
+227,2059937,senior,5 ans minimum,no,A
+228,2062120,unspecified,no level word or years,no,A
+229,2042167,senior,Consultant SAP FICO senior,no,A
+230,2075768,mid,3 à 5 ans minimum,no,A
+231,2052420,unspecified,expérimenté alone,no,A
+232,2071579,unspecified,expérience confirmée alone,no,A
+233,2045801,mid,Minimum 2-3 years,no,A
+234,2054756,unspecified,expérience confirmée alone,no,A
+235,2046836,unspecified,jeunes diplômé(e)s but also différents niveaux d'expérience: both welcome,yes,A
+236,2083241,senior,5 ans d'expérience minimum in title,no,A
+237,2027371,unspecified,expérimenté alone,no,A
+238,2082753,mid,3 ans d'expérience in title,no,A
+239,2074795,unspecified,expérimenté / expérience confirmée alone,no,A
+240,2076159,intern,Stagiaire PFE,no,A
+241,2075838,unspecified,expérience confirmée alone,no,A
+242,2077902,mid,minimum de 3 ans,no,A
+243,2069408,junior,graphiste e-commerce junior,no,A
+244,2051247,unspecified,expérience confirmée alone,no,A
+245,2083137,mid,3 ans d'expérience in title,no,A
+246,2076557,junior,junior in title; CIVP,no,A
+247,2052859,junior,Débutant(e) in title,no,A
+248,2058973,unspecified,expérimentée alone,no,A
+249,2080491,unspecified,débutant accepté alone (title),no,A
+250,2072993,junior,Junior in title; Jeune diplômé,no,A
+251,2073791,senior,10 à 15 ans d'expérience,no,B
+252,2059218,unspecified,expérience confirmée alone,no,B
+253,2072569,mid,au moins 3 ans d'expérience,no,B
+254,2043738,senior,Senior in title,no,B
+255,2078478,junior,Junior in title,no,B
+256,2050025,unspecified,expérimentée alone,no,B
+257,2046604,unspecified,expérimenté(e) alone,no,B
+258,2080236,intern,stage conventionné de 6 mois; stagiaire,no,B
+259,1982148,mid,expérience minimale de 2 ans,no,B
+260,2054384,intern,stage pré-embauche,no,B
+261,2057552,senior,minimum 6 ans d'expérience,no,B
+262,2048558,unspecified,confirmé(e) alone,no,B
+263,2069891,intern,stagiaire in title,no,B
+264,2083387,junior,1 à 2 ans d'expérience in title,no,B
+265,2082682,unspecified,no level word or years (plus de 12 ans is company age),no,B
+266,2049646,intern,freelance ou stage; stagiaire in title (freelance option has no level),yes,B
+267,2076357,intern,stagiaire PFE,no,B
+268,2068609,unspecified,débutantes acceptées alone; première expérience est un plus,no,B
+269,2065666,intern,stage ingénieur,no,B
+270,2047644,unspecified,confirmé alone,no,B
+271,2027258,unspecified,confirmé(e) alone,no,B
+272,2079938,senior,5 ans d'expérience in title,no,B
+273,2083197,unspecified,débutant(e) accepté(e) alone,no,B
+274,2083058,unspecified,coaching si vous êtes débutant: beginners welcome only,no,B
+275,2060854,mid,minimum 3 ans d'expérience,no,B
+276,2081391,unspecified,expérimentés alone,no,B
+277,2082555,junior,expérience de 1 à 2 ans,no,B
+278,2079852,junior,Junior in title; récemment diplômé ou débutant,no,B
+279,2063921,unspecified,expérimenté(e) alone,no,B
+280,2079171,junior,Comptable junior,no,B
+281,2059857,unspecified,expérimenté(e) alone,no,B
+282,2071633,junior,junior in title,no,B
+283,2077521,unspecified,no level word or years,no,B
+284,2080265,unspecified,débutant accepté alone,no,B
+285,2083182,junior,junior in title,no,B
+286,2050565,intern,stage de pré embauche; stagiaire,no,B
+287,2076308,unspecified,expérimenté(e) alone,no,B
+288,2080351,unspecified,expérimenté(e) alone,no,B
+289,2082681,senior,5 ans d'expérience in title,no,B
+290,2068707,unspecified,confirmé(e) alone,no,B
+291,2078642,senior,5 à 10 ans d'expérience,no,B
+292,2068861,unspecified,expérimentée alone,no,B
+293,2033477,unspecified,no level word or years (Junior Robotics is company name; 8 à 15 ans is children's age),no,B
+294,2046916,unspecified,expérimenté(e) alone,no,B
+295,2078607,junior,1 à 3 ans d'expérience in title,no,B
+296,2080559,intern,stagiaire PFE,no,B
+297,2053877,unspecified,no level word or years (25 ans is company expertise),no,B
+298,2003621,unspecified,haut niveau / pas pour un débutant: no level word or years,no,B
+299,2079523,unspecified,débutant accepté alone,no,B
+300,2079581,senior,minimum 8 à 10 ans d'expérience,no,B
+301,2012819,unspecified,both beginners and experienced (pay for profil débutant or selon l'expérience),no,B
+302,2056278,unspecified,confirmé(e) alone,no,B
+303,2080602,unspecified,confirmé(e) / expérimenté(e) alone,no,B
+304,2070288,unspecified,expérimentés alone,no,B
+305,2081740,unspecified,débutant(e) accepté(e) alone,no,B
+306,2081033,intern,stage PFE,no,B
+307,2050935,mid,expérience de 3 à 5 ans minimum,no,B
+308,2025655,junior,Comptable Junior,no,B
+309,2067566,junior,Débutant in title,no,B
+310,1727920,unspecified,no level word or years,no,B
+311,2068905,unspecified,débutante acceptée alone,no,B
+312,2074354,intern,stage PFE,no,B
+313,2076568,junior,minimum 1 à 2 ans,no,B
+314,2063693,senior,senior in title,no,B
+315,2080858,mid,3 ans d'expérience in title,no,B
+316,2081424,senior,Senior in title,no,B
+317,2083589,senior,consultant SAP senior,no,B
+318,2057199,junior,Junior in title,no,B
+319,2079964,mid,2 ans d'expérience in title,no,B
+320,2069863,junior,jeune diplômé(e),no,B
+321,2067967,senior,Senior; 5 ans minimum,no,B
+322,2070273,unspecified,expérimenté alone,no,B
+323,2050674,unspecified,débutants acceptés alone,no,B
+324,2051419,mid,2 ans d'expérience minimum,no,B
+325,2058985,junior,Junior (0 à 2 ans d'expérience),no,B
+326,1638743,unspecified,expérience confirmée alone,no,B
+327,2060535,unspecified,débutant accepté alone,no,B
+328,2055899,unspecified,expérimenté alone,no,B
+329,1991521,mid,expérience minimum de 3 ans,no,B
+330,2078407,unspecified,expérience confirmée alone,no,B
+331,2030285,junior,Junior in title,no,B
+332,2051053,unspecified,confirmé alone,no,B
+333,2063054,unspecified,expérience confirmée alone,no,B
+334,2076167,unspecified,expérimentés alone,no,B
+335,2059586,unspecified,expérimentés alone,no,B
+336,2053214,unspecified,expérimenté alone,no,B
+337,2072086,unspecified,expérimentés / expérience obligatoire alone,no,B
+338,2053271,mid,au moins 2 ans,no,B
+339,2056164,unspecified,no level word or years,no,B
+340,2080794,unspecified,débutant accepté alone,no,B
+341,2059884,unspecified,expérience confirmée alone,no,B
+342,2067545,junior,Comptable junior,no,B
+343,2054475,senior,Senior in title,no,B
+344,2062580,unspecified,no level word or years (gérer les stagiaires is a task),no,B
+345,2064248,unspecified,expérimenté alone,no,B
+346,2056543,unspecified,confirmé(e) alone,no,B
+347,2076938,mid,2 à 4 ans,no,B
+348,2065566,unspecified,expérimenté alone,no,B
+349,2065472,unspecified,expérimentés alone,no,B
+350,2071277,unspecified,expérimenté alone,no,B
+351,2064470,intern,stagiaire QA,no,B
+352,2075926,junior,première expérience souhaitée; jeunes diplômées encouragées (no years),yes,B
+353,2062091,unspecified,expérimenté(e) alone,no,B
+354,2078120,senior,au moins 10 ans (alternative path: expérience confirmée bancaire with no years),yes,B
+355,2082521,unspecified,confirmé(e) alone,no,B
+356,2003617,mid,expérience minimale de 03 ans,no,B
+357,2056553,unspecified,confirmé(e) alone,no,B
+358,2063032,unspecified,both beginners and experienced (débutant ou justifiant d'une expérience),no,B
+359,2058532,junior,fraîchement diplômé ou première expérience (1 an maximum),no,B
+360,2077965,intern,stage PFE,no,B
+361,2031939,unspecified,confirmé alone,no,B
+362,2062378,mid,minimum de 2 ans,no,B
+363,2082685,senior,10 ans d'expérience minimum,no,B
+364,2058861,junior,Débutant in title,no,B
+365,2080247,senior,minimum 10 ans,no,B
+366,2072111,unspecified,expérimenté alone,no,B
+367,2080427,unspecified,confirmé(e) alone,no,B
+368,2080477,unspecified,expérimenté alone; CDI ou CIVP selon profil,no,B
+369,2074692,mid,2 ans minimum,no,B
+370,2072646,unspecified,expérimenté alone,no,B
+371,2067432,unspecified,expérimenté(e)s alone,no,B
+372,2069609,unspecified,expérimenté alone,no,B
+373,2072386,unspecified,expérimenté(e) / confirmé(e) alone,no,B
+374,2082608,mid,2 à 3 ans d'expérience in title,no,B
+375,2081619,unspecified,no level word or years (alternance = alternate days),no,B
+376,2050542,unspecified,débutant motivé accepté alone,no,B
+377,2053007,unspecified,confirmé alone,no,B
+378,2076925,junior,débutant in title,no,B
+379,2072670,unspecified,expérimenté(e) alone,no,B
+380,2061357,unspecified,expérimenté(e) alone,no,B
+381,2076420,senior,15 ans d'expérience,no,B
+382,2071824,unspecified,no level word or years (25 à 40 ans is age),no,B
+383,2073061,senior,Senior; à partir de 5 ans,no,B
+384,2050977,junior,jeunes diplômés (contrat SIVP or stage also possible),yes,B
+385,2063358,mid,expérience de 4 ans,no,B
+386,2076177,intern,stagiaire PFE,no,B
+387,2056043,unspecified,no level word or years,no,B
+388,2068090,unspecified,expérimentée alone,no,B
+389,2053235,unspecified,expérimenté(e) alone,no,B
+390,2077625,unspecified,no level word or years (50 ans is company age),no,B
+391,2061820,unspecified,confirmé(e)s; première expérience asked with no years,yes,B
+392,2017202,junior,junior candidate,no,B
+393,2072188,junior,première expérience réussie (stages inclus) with no years,yes,B
+394,2054538,unspecified,expérimenté(e) alone,no,B
+395,2076199,junior,junior in title,no,B
+396,2057556,unspecified,expérimenté alone,no,B
+397,2072789,unspecified,no level word or years,no,B
+398,2035629,mid,minimum 2 à 3 ans,no,B
+399,2058874,senior,Senior in title,no,B
+400,2030919,junior,Junior in title; Agent Commercial Débutant,no,B
+401,2081667,junior,1 an d'expérience in title,no,B
+402,2081766,junior,Comptable junior,no,B
+403,2082039,senior,5 ans d'expérience in title,no,B
+404,2078359,unspecified,no level word or years,no,B
+405,2056980,unspecified,expérimenté alone,no,B
+406,2052506,unspecified,expérimenté(e) alone,no,B
+407,2080952,intern,stagiaire; stage de fin d'études,no,B
+408,2083005,unspecified,débutant accepté alone,no,B
+409,2065405,unspecified,expérimenté alone,no,B
+410,2072622,mid,minimum 3 ans d'expérience,no,B
+411,2078737,unspecified,expérimenté(e) alone,no,B
+412,2060124,unspecified,expérimentés alone,no,B
+413,2082844,mid,2 ans d'expérience in title,no,B
+414,2077321,unspecified,expérience confirmée alone,no,B
+415,2066224,senior,expérience minimale de 10 ans,no,B
+416,2068072,unspecified,expérimenté alone,no,B
+417,2064810,unspecified,expérimenté alone,no,B
+418,2020498,senior,Senior; 7 ans minimum,no,B
+419,2058363,unspecified,expérimenté(e) alone,no,B
+420,2078505,junior,Comptable Junior,no,B
+421,2063709,senior,plus de 7 ans d'expérience,no,B
+422,2075616,unspecified,expérience confirmée alone,no,B
+423,2082067,unspecified,expérimenté(e) alone,no,B
+424,2073972,mid,3 ans d'expérience in title,no,B
+425,2072671,mid,3 à 7 ans d'expérience,no,B
+426,2081734,senior,senior in title,no,B
+427,2060408,unspecified,expérimentés alone,no,B
+428,2059698,unspecified,expérimenté(e) alone,no,B
+429,2062624,unspecified,expérimenté(e) alone,no,B
+430,2067428,senior,Senior in title,no,B
+431,2071279,junior,expérience de 1 à 3 ans,no,B
+432,2072736,unspecified,expérimenté(e) alone,no,B
+433,2075708,junior,première expérience de 1 à 2 ans,no,B
+434,2061912,unspecified,expérimenté alone,no,B
+435,2072760,mid,3 ans d'expérience in title,no,B
+436,2074980,unspecified,expérimentés alone,no,B
+437,2059695,unspecified,Expérimenté(e) alone,no,B
+438,2049206,unspecified,no level word or years (15 ans is company age),no,B
+439,2073803,unspecified,no level word or years (30 ans is company savoir-faire),no,B
+440,2076340,unspecified,débutant accepté alone (SIVP contract hints at a first job),yes,B
+441,2044298,unspecified,both beginners and experienced (avec ou sans expérience),no,B
+442,2061860,unspecified,confirmé alone,no,B
+443,2050561,senior,Senior in title (but 3 à 5 ans would be mid),yes,B
+444,2073151,unspecified,expérimentés / expérience confirmée alone,no,B
+445,2080305,mid,3 ans d'expérience in title,no,B
+446,2074212,junior,première expérience de moins d'un an; jeunes diplômés,no,B
+447,2079141,unspecified,no level word or years (25 ans is company expertise),no,B
+448,2077573,unspecified,expérimenté alone,no,B
+449,2023536,unspecified,no level word or years (45 years is company age),no,B
+450,2065992,unspecified,capacité confirmée alone,no,B
+451,2051054,junior,Junior (0 à 3 ans); jeune diplômé,no,B
+452,2070555,unspecified,débutants acceptés / aucune expérience exigée / jeunes diplômés encouragés: opens to beginners only,yes,B
+453,2070761,junior,techniciens fraîchement diplômés,no,B
+454,2082065,mid,2 ans d'expérience in title,no,B
+455,2080911,senior,plus de 10 ans d'expérience,no,B
+456,2082842,intern,stagiaire; stage PFE,no,B
+457,2068608,unspecified,expérimentée alone,no,B
+458,2082585,unspecified,no level word or years (25 ans is company age),no,B
+459,2066960,mid,expérience de 2 ans minimum,no,B
+460,2082073,senior,5 ans d'expérience in title,no,B
+461,2080504,unspecified,expérimenté(e)s alone,no,B
+462,2073097,junior,cherche deux débutants(es),no,B
+463,2071180,unspecified,expérimenté alone,no,B
+464,2052949,unspecified,no level word or years (19 ans is company age),no,B
+465,2043791,unspecified,expérimentés alone,no,B
+466,2072834,unspecified,expérimenté alone,no,B
+467,2080467,junior,junior in title,no,B
+468,2070841,intern,stagiaire in title,no,B
+469,2081640,unspecified,débutant(e) accepté(e) alone,no,B
+470,2060566,unspecified,expérience confirmée alone,no,B
+471,2081097,unspecified,débutant(e) accepté(e) alone,no,B
+472,2070751,junior,techniciens fraîchement diplômés,no,B
+473,2080216,junior,junior in title (contract is stage PFE ou SIVP),yes,B
+474,2080215,junior,junior in title,no,B
+475,1094962,junior,expérience de 0 à 1 an,no,B
+476,2064515,unspecified,expérience confirmée alone,no,B
+477,2059219,unspecified,expérience confirmée alone,no,B
+478,2047029,unspecified,both beginners and experienced (avec ou sans expérience),no,B
+479,2061403,mid,minimum 3 ans d'expérience,no,B
+480,2081988,mid,2 à 5 ans d'expérience,no,B
+481,2068301,unspecified,confirmé alone,no,B
+482,2065442,junior,Junior in title,no,B
+483,2069533,unspecified,confirmé alone,no,B
+484,2052743,junior,Junior à 3 ans d'expérience,no,B
+485,2065539,mid,min. 2 ans d'expérience,no,B
+486,2000220,unspecified,expérimenté(e) alone,no,B
+487,2061382,unspecified,expérimenté alone,no,B
+488,2081658,mid,3 ans d'expérience in title,no,B
+489,2072317,senior,senior in title (but 4 ans would be mid),yes,B
+490,2050513,unspecified,expérimenté(e) alone,no,B
+491,1344843,mid,2 ans d'expérience in title,no,B
+492,2080514,senior,5 ans d'expérience; Senior Manager,no,B
+493,2058557,unspecified,expérimenté / expert alone,no,B
+494,2048201,mid,minimum 2 à 3 ans,no,B
+495,2070763,junior,techniciens fraîchement diplômés,no,B
+496,2022058,unspecified,confirmé(e) alone,no,B
+497,2049016,senior,expérience souhaitée de 5 ans,no,B
+498,2063594,unspecified,expérimenté(e) alone,no,B
+499,2066911,junior,Junior; jeune diplômé(e) ou première expérience,no,B
+500,2060515,unspecified,confirmé(e) / expérimenté(e) alone,no,B

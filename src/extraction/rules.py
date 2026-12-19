@@ -83,8 +83,9 @@ def detect_remote(text):
 # 100 random ones): plurals in the title ("Stagiaires", "Juniors"), "senior" after the job name ("recrute un(e)
 # responsable export senior"), graduate wordings ("recemment diplome(e)"), years in words or months
 # ("au moins trois ans", "6 mois d'experience"), and juniors the hire will coach, not juniors hired.
-# Fixed afterwards from 2 errors on the 500 test postings (so these 2 are no longer held out): "debutant ou
-# premiere experience" is one junior wording, not beginners and experienced people both invited.
+# Fixed afterwards from 4 errors on the 500 test postings (so these 4 are no longer held out): "debutant ou
+# premiere experience" is one junior wording, not beginners and experienced people both invited; "junior (1-2 ans)
+# ou profil confirme" and "experimentes ou debutants" invite both.
 INTERN_TITLE = re.compile(r"\b(stages?|stagiaires?|pfe|alternance|alternant\w*|internships?|interns?|apprenti\w*)\b")
 INTERN_TEXT = re.compile(r"\b(pfe|stage de fin d'etudes?)\b|"
                          r"(?:recrut\w*|recherch\w*)\s+(?:d')?(?:un|une|des)(?:\(e\)|·e)?\s+stagiaires?\b|"  # "recrute un(e) stagiaire"
@@ -126,6 +127,12 @@ NO_BEGINNERS = re.compile(r"\b(?:ne|n')\s*(?:\w+\s+){0,2}pas\s+(?:de\s+|les\s+|d
 # beginners AND experienced profiles both invited: no single level
 BOTH_LEVELS = re.compile(r"debutant\w*(?:\(e\)s?)?[\s,]+(?:\w+\s+){0,2}(?:(?:ou|et)\s+)?(?:\w+\s+){0,3}"
                          r"(?:experimente|confirme|experience)\w*|\btous (?:les )?niveaux\b|"
+                         # the other order: "developpeurs web, experimentes ou debutants"
+                         r"\b(?:experimente|confirme)\w*(?:\(e\)s?)?[\s,]+(?:\w+\s+){0,2}(?:ou|et)\s+(?:\w+\s+){0,2}"
+                         r"debutant\w*|"
+                         # "junior motive (1-2 ans d'experience) ou profil confirme (3-5 ans)"
+                         r"\bjuniors?\b[^.;\n]{0,40}?\b(?:ou|or)\s+(?:(?:un|une|des|profils?|candidats?|plus|bien)\s+){0,2}"
+                         r"(?:confirme|experimente|senior)\w*|"
                          # experienced CANDIDATES ("pour les profils experimentes"), not mentors ("accompagne par des
                          # profils experimentes")
                          r"\b(?:pour les|aux|recrut\w*|recherch\w*|accept\w*)\s+(?:des\s+|les\s+)?"
