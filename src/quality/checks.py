@@ -50,7 +50,8 @@ CHECKS = [
     ("Tanitjobs jobs waiting for extraction", "warning",
      "SELECT count(*) FROM core.fact_job f LEFT JOIN core.job_extraction e USING (job_pk) "
      "WHERE f.source_id = 1 AND NOT f.is_duplicate AND coalesce(f.desc_len, 0) >= 100 "
-     "AND e.job_pk IS NULL", "<=", 150, "Ollama was probably off for more than a day"),
+     "AND e.job_pk IS NULL", "<=", 150,
+     "Ollama was off or broken for more than a day (the extract line of the daily log says why)"),
     ("Extraction saved with rules only (%)", "warning",
      "SELECT round(100.0 * count(*) FILTER (WHERE parse_failed) / greatest(count(*), 1), 1) "
      "FROM core.job_extraction", "<=", 2, "the language model is failing on some jobs"),

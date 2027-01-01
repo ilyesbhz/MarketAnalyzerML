@@ -14,17 +14,15 @@
     0.00010219097449313229,
     0.00011241007194244708,
     0.00011678968513500916,
-    0.0001271709904803464,
-    0.00019075648572051268,
+    0.00015571958018001548,
     0.0002180074122520182,
+    0.0002688878797294375,
     0.00042111472112632553,
     0.0005495230407050328,
     0.0006812731632875515,
     0.0011199251742301155,
     0.0017386091127098323,
-    0.002158273381294964,
-    0.002487101228108423,
-    0.0028856914468425206,
+    0.002445624895432489,
     0.0031871561574269985,
     0.0032726043107375175,
     0.004364273200240645,
@@ -35,7 +33,7 @@
     0.028605137280549905,
     0.032367742169900425,
     0.04666440708344596,
-    0.07682214580105351
+    0.07682214580105357
    ],
    "cv_mean": [
     0.8793918918918919,
@@ -54,13 +52,11 @@
     0.8793918918918919,
     0.8793918918918919,
     0.8793918918918919,
-    0.8758043758043759,
-    0.8758043758043759,
-    0.8758043758043759,
-    0.8758043758043759,
-    0.8758043758043759,
-    0.8758043758043759,
-    0.874002574002574,
+    0.8793918918918919,
+    0.8793918918918919,
+    0.87759009009009,
+    0.87759009009009,
+    0.87759009009009,
     0.87759009009009,
     0.87759009009009,
     0.8829633204633204,
@@ -87,13 +83,11 @@
     0.04450179168884744,
     0.04450179168884744,
     0.04450179168884744,
-    0.042568430910016025,
-    0.042568430910016025,
-    0.042568430910016025,
-    0.042568430910016025,
-    0.042568430910016025,
-    0.042568430910016025,
-    0.04573546994865507,
+    0.04450179168884744,
+    0.04450179168884744,
+    0.04486959072761813,
+    0.04486959072761813,
+    0.04767598295475462,
     0.04767598295475462,
     0.04767598295475462,
     0.0467628977727071,
@@ -107,8 +101,8 @@
   },
   "test": {
    "rules": {
-    "accuracy": 0.93,
-    "macro_f1": 0.9417053504033802,
+    "accuracy": 0.934,
+    "macro_f1": 0.9443978746205681,
     "levels": {
      "intern": {
       "recall": 0.9285714285714286,
@@ -127,10 +121,10 @@
        0.936326753002038,
        0.9979202664122908
       ],
-      "precision": 0.7433628318584071,
+      "precision": 0.7567567567567568,
       "found": 84,
       "postings": 85,
-      "said": 113
+      "said": 111
      },
      "mid": {
       "recall": 0.9714285714285714,
@@ -155,21 +149,21 @@
       "said": 81
      },
      "unspecified": {
-      "recall": 0.8803418803418803,
+      "recall": 0.8888888888888888,
       "ci95": [
-       0.8324950969393744,
-       0.9159021556859023
+       0.8421760770485607,
+       0.923039091366048
       ],
-      "precision": 0.9716981132075472,
-      "found": 206,
+      "precision": 0.9719626168224299,
+      "found": 208,
       "postings": 234,
-      "said": 212
+      "said": 214
      }
     }
    },
    "unpruned tree": {
-    "accuracy": 0.878,
-    "macro_f1": 0.8864027759280558,
+    "accuracy": 0.882,
+    "macro_f1": 0.8889534692518495,
     "levels": {
      "intern": {
       "recall": 0.9285714285714286,
@@ -188,10 +182,10 @@
        0.8851610525649923,
        0.9815500377350471
       ],
-      "precision": 0.6694214876033058,
+      "precision": 0.680672268907563,
       "found": 81,
       "postings": 85,
-      "said": 121
+      "said": 119
      },
      "mid": {
       "recall": 0.9,
@@ -216,15 +210,15 @@
       "said": 79
      },
      "unspecified": {
-      "recall": 0.8333333333333334,
+      "recall": 0.8418803418803419,
       "ci95": [
-       0.7802806019598235,
-       0.8756181138241269
+       0.7896613974256661,
+       0.8830552341476163
       ],
-      "precision": 0.9558823529411765,
-      "found": 195,
+      "precision": 0.9563106796116505,
+      "found": 197,
       "postings": 234,
-      "said": 204
+      "said": 206
      }
     },
     "leaves": 38,
@@ -239,7 +233,7 @@
      -0.030000000000000027
     ],
     "same_answer_as_rules": 0.932,
-    "rules_text": "|--- years asked (-1 = none) <= -0.50\n|   |--- junior word <= 0.50\n|   |   |--- intern word in title <= 0.50\n|   |   |   |--- 'senior' in title <= 0.50\n|   |   |   |   |--- senior profile in text <= 0.50\n|   |   |   |   |   |--- beginners welcome <= 0.50\n|   |   |   |   |   |   |--- 'first experience' <= 0.50\n|   |   |   |   |   |   |   |--- internship in text <= 0.50\n|   |   |   |   |   |   |   |   |--- manager title <= 0.50\n|   |   |   |   |   |   |   |   |   |--- class: unspecified\n|   |   |   |   |   |   |   |   |--- manager title >  0.50\n|   |   |   |   |   |   |   |   |   |--- beginners and experienced invited <= 0.50\n|   |   |   |   |   |   |   |   |   |   |--- class: unspecified\n|   |   |   |   |   |   |   |   |   |--- beginners and experienced invited >  0.50\n|   |   |   |   |   |   |   |   |   |   |--- class: unspecified\n|   |   |   |   |   |   |   |--- internship in text >  0.50\n|   |   |   |   |   |   |   |   |--- class: junior\n|   |   |   |   |   |   |--- 'first experience' >  0.50\n|   |   |   |   |   |   |   |--- class: junior\n|   |   |   |   |   |--- beginners welcome >  0.50\n|   |   |   |   |   |   |--- junior word in title <= 0.50\n|   |   |   |   |   |   |   |--- 'first experience' <= 0.50\n|   |   |   |   |   |   |   |   |--- class: junior\n|   |   |   |   |   |   |   |--- 'first experience' >  0.50\n|   |   |   |   |   |   |   |   |--- class: unspecified\n|   |   |   |   |   |   |--- junior word in title >  0.50\n|   |   |   |   |   |   |   |--- class: unspecified\n|   |   |   |   |--- senior profile in text >  0.50\n|   |   |   |   |   |--- class: senior\n|   |   |   |--- 'senior' in title >  0.50\n|   |   |   |   |--- senior profile in text <= 0.50\n|   |   |   |   |   |--- manager title <= 0.50\n|   |   |   |   |   |   |--- class: senior\n|   |   |   |   |   |--- manager title >  0.50\n|   |   |   |   |   |   |--- class: unspecified\n|   |   |   |   |--- senior profile in text >  0.50\n|   |   |   |   |   |--- class: senior\n|   |   |--- intern word in title >  0.50\n|   |   |   |--- class: intern\n|   |--- junior word >  0.50\n|   |   |--- internship in text <= 0.50\n|   |   |   |--- beginners and experienced invited <= 0.50\n|   |   |   |   |--- intern word in title <= 0.50\n|   |   |   |   |   |--- beginners welcome <= 0.50\n|   |   |   |   |   |   |--- junior word in title <= 0.50\n|   |   |   |   |   |   |   |--- class: junior\n|   |   |   |   |   |   |--- junior word in title >  0.50\n|   |   |   |   |   |   |   |--- manager title <= 0.50\n|   |   |   |   |   |   |   |   |--- 'first experience' <= 0.50\n|   |   |   |   |   |   |   |   |   |--- class: junior\n|   |   |   |   |   |   |   |   |--- 'first experience' >  0.50\n|   |   |   |   |   |   |   |   |   |--- class: junior\n|   |   |   |   |   |   |   |--- manager title >  0.50\n|   |   |   |   |   |   |   |   |--- class: junior\n|   |   |   |   |   |--- beginners welcome >  0.50\n|   |   |   |   |   |   |--- class: junior\n|   |   |   |   |--- intern word in title >  0.50\n|   |   |   |   |   |--- class: unspecified\n|   |   |   |--- beginners and experienced invited >  0.50\n|   |   |   |   |--- beginners welcome <= 0.50\n|   |   |   |   |   |--- junior word in title <= 0.50\n|   |   |   |   |   |   |--- class: junior\n|   |   |   |   |   |--- junior word in title >  0.50\n|   |   |   |   |   |   |--- class: unspecified\n|   |   |   |   |--- beginners welcome >  0.50\n|   |   |   |   |   |--- class: unspecified\n|   |   |--- internship in text >  0.50\n|   |   |   |--- class: intern\n|--- years asked (-1 = none) >  -0.50\n|   |--- years asked (-1 = none) <= 3.50\n|   |   |--- years asked (-1 = none) <= 1.50\n|   |   |   |--- internship in text <= 0.50\n|   |   |   |   |--- junior word <= 0.50\n|   |   |   |   |   |--- 'first experience' <= 0.50\n|   |   |   |   |   |   |--- years asked (-1 = none) <= 0.50\n|   |   |   |   |   |   |   |--- class: junior\n|   |   |   |   |   |   |--- years asked (-1 = none) >  0.50\n|   |   |   |   |   |   |   |--- class: junior\n|   |   |   |   |   |--- 'first experience' >  0.50\n|   |   |   |   |   |   |--- class: junior\n|   |   |   |   |--- junior word >  0.50\n|   |   |   |   |   |--- class: junior\n|   |   |   |--- internship in text >  0.50\n|   |   |   |   |--- class: intern\n|   |   |--- years asked (-1 = none) >  1.50\n|   |   |   |--- 'senior' in title <= 0.50\n|   |   |   |   |--- years asked (-1 = none) <= 2.50\n|   |   |   |   |   |--- manager title <= 0.50\n|   |   |   |   |   |   |--- class: mid\n|   |   |   |   |   |--- manager title >  0.50\n|   |   |   |   |   |   |--- class: mid\n|   |   |   |   |--- years asked (-1 = none) >  2.50\n|   |   |   |   |   |--- 'first experience' <= 0.50\n|   |   |   |   |   |   |--- manager title <= 0.50\n|   |   |   |   |   |   |   |--- class: mid\n|   |   |   |   |   |   |--- manager title >  0.50\n|   |   |   |   |   |   |   |--- class: mid\n|   |   |   |   |   |--- 'first experience' >  0.50\n|   |   |   |   |   |   |--- class: mid\n|   |   |   |--- 'senior' in title >  0.50\n|   |   |   |   |--- class: mid\n|   |--- years asked (-1 = none) >  3.50\n|   |   |--- years asked (-1 = none) <= 6.00\n|   |   |   |--- 'senior' in title <= 0.50\n|   |   |   |   |--- manager title <= 0.50\n|   |   |   |   |   |--- class: senior\n|   |   |   |   |--- manager title >  0.50\n|   |   |   |   |   |--- class: senior\n|   |   |   |--- 'senior' in title >  0.50\n|   |   |   |   |--- class: senior\n|   |   |--- years asked (-1 = none) >  6.00\n|   |   |   |--- class: senior\n"
+    "rules_text": "|--- years asked (-1 = none) <= -0.50\n|   |--- junior word <= 0.50\n|   |   |--- intern word in title <= 0.50\n|   |   |   |--- 'senior' in title <= 0.50\n|   |   |   |   |--- senior profile in text <= 0.50\n|   |   |   |   |   |--- beginners welcome <= 0.50\n|   |   |   |   |   |   |--- 'first experience' <= 0.50\n|   |   |   |   |   |   |   |--- internship in text <= 0.50\n|   |   |   |   |   |   |   |   |--- manager title <= 0.50\n|   |   |   |   |   |   |   |   |   |--- class: unspecified\n|   |   |   |   |   |   |   |   |--- manager title >  0.50\n|   |   |   |   |   |   |   |   |   |--- beginners and experienced invited <= 0.50\n|   |   |   |   |   |   |   |   |   |   |--- class: unspecified\n|   |   |   |   |   |   |   |   |   |--- beginners and experienced invited >  0.50\n|   |   |   |   |   |   |   |   |   |   |--- class: unspecified\n|   |   |   |   |   |   |   |--- internship in text >  0.50\n|   |   |   |   |   |   |   |   |--- class: junior\n|   |   |   |   |   |   |--- 'first experience' >  0.50\n|   |   |   |   |   |   |   |--- class: junior\n|   |   |   |   |   |--- beginners welcome >  0.50\n|   |   |   |   |   |   |--- junior word in title <= 0.50\n|   |   |   |   |   |   |   |--- 'first experience' <= 0.50\n|   |   |   |   |   |   |   |   |--- class: junior\n|   |   |   |   |   |   |   |--- 'first experience' >  0.50\n|   |   |   |   |   |   |   |   |--- class: unspecified\n|   |   |   |   |   |   |--- junior word in title >  0.50\n|   |   |   |   |   |   |   |--- class: unspecified\n|   |   |   |   |--- senior profile in text >  0.50\n|   |   |   |   |   |--- class: senior\n|   |   |   |--- 'senior' in title >  0.50\n|   |   |   |   |--- senior profile in text <= 0.50\n|   |   |   |   |   |--- manager title <= 0.50\n|   |   |   |   |   |   |--- class: senior\n|   |   |   |   |   |--- manager title >  0.50\n|   |   |   |   |   |   |--- class: unspecified\n|   |   |   |   |--- senior profile in text >  0.50\n|   |   |   |   |   |--- class: senior\n|   |   |--- intern word in title >  0.50\n|   |   |   |--- class: intern\n|   |--- junior word >  0.50\n|   |   |--- internship in text <= 0.50\n|   |   |   |--- intern word in title <= 0.50\n|   |   |   |   |--- beginners and experienced invited <= 0.50\n|   |   |   |   |   |--- junior word in title <= 0.50\n|   |   |   |   |   |   |--- class: junior\n|   |   |   |   |   |--- junior word in title >  0.50\n|   |   |   |   |   |   |--- beginners welcome <= 0.50\n|   |   |   |   |   |   |   |--- manager title <= 0.50\n|   |   |   |   |   |   |   |   |--- 'first experience' <= 0.50\n|   |   |   |   |   |   |   |   |   |--- class: junior\n|   |   |   |   |   |   |   |   |--- 'first experience' >  0.50\n|   |   |   |   |   |   |   |   |   |--- class: junior\n|   |   |   |   |   |   |   |--- manager title >  0.50\n|   |   |   |   |   |   |   |   |--- class: junior\n|   |   |   |   |   |   |--- beginners welcome >  0.50\n|   |   |   |   |   |   |   |--- class: junior\n|   |   |   |   |--- beginners and experienced invited >  0.50\n|   |   |   |   |   |--- beginners welcome <= 0.50\n|   |   |   |   |   |   |--- junior word in title <= 0.50\n|   |   |   |   |   |   |   |--- class: junior\n|   |   |   |   |   |   |--- junior word in title >  0.50\n|   |   |   |   |   |   |   |--- class: unspecified\n|   |   |   |   |   |--- beginners welcome >  0.50\n|   |   |   |   |   |   |--- class: unspecified\n|   |   |   |--- intern word in title >  0.50\n|   |   |   |   |--- class: unspecified\n|   |   |--- internship in text >  0.50\n|   |   |   |--- class: intern\n|--- years asked (-1 = none) >  -0.50\n|   |--- years asked (-1 = none) <= 3.50\n|   |   |--- years asked (-1 = none) <= 1.50\n|   |   |   |--- internship in text <= 0.50\n|   |   |   |   |--- junior word <= 0.50\n|   |   |   |   |   |--- 'first experience' <= 0.50\n|   |   |   |   |   |   |--- years asked (-1 = none) <= 0.50\n|   |   |   |   |   |   |   |--- class: junior\n|   |   |   |   |   |   |--- years asked (-1 = none) >  0.50\n|   |   |   |   |   |   |   |--- class: junior\n|   |   |   |   |   |--- 'first experience' >  0.50\n|   |   |   |   |   |   |--- class: junior\n|   |   |   |   |--- junior word >  0.50\n|   |   |   |   |   |--- class: junior\n|   |   |   |--- internship in text >  0.50\n|   |   |   |   |--- class: intern\n|   |   |--- years asked (-1 = none) >  1.50\n|   |   |   |--- 'senior' in title <= 0.50\n|   |   |   |   |--- years asked (-1 = none) <= 2.50\n|   |   |   |   |   |--- manager title <= 0.50\n|   |   |   |   |   |   |--- class: mid\n|   |   |   |   |   |--- manager title >  0.50\n|   |   |   |   |   |   |--- class: mid\n|   |   |   |   |--- years asked (-1 = none) >  2.50\n|   |   |   |   |   |--- 'first experience' <= 0.50\n|   |   |   |   |   |   |--- manager title <= 0.50\n|   |   |   |   |   |   |   |--- class: mid\n|   |   |   |   |   |   |--- manager title >  0.50\n|   |   |   |   |   |   |   |--- class: mid\n|   |   |   |   |   |--- 'first experience' >  0.50\n|   |   |   |   |   |   |--- class: mid\n|   |   |   |--- 'senior' in title >  0.50\n|   |   |   |   |--- class: mid\n|   |--- years asked (-1 = none) >  3.50\n|   |   |--- years asked (-1 = none) <= 6.00\n|   |   |   |--- 'senior' in title <= 0.50\n|   |   |   |   |--- manager title <= 0.50\n|   |   |   |   |   |--- class: senior\n|   |   |   |   |--- manager title >  0.50\n|   |   |   |   |   |--- class: senior\n|   |   |   |--- 'senior' in title >  0.50\n|   |   |   |   |--- class: senior\n|   |   |--- years asked (-1 = none) >  6.00\n|   |   |   |--- class: senior\n"
    },
    "pruned, best CV accuracy": {
     "accuracy": 0.898,
@@ -309,10 +303,10 @@
      "std": 0.0467628977727071
     },
     "accuracy_minus_rules_ci95": [
-     -0.05399999999999994,
-     -0.01200000000000001
+     -0.05799999999999994,
+     -0.014000000000000012
     ],
-    "same_answer_as_rules": 0.942,
+    "same_answer_as_rules": 0.938,
     "rules_text": "|--- years asked (-1 = none) <= -0.50\n|   |--- junior word <= 0.50\n|   |   |--- intern word in title <= 0.50\n|   |   |   |--- 'senior' in title <= 0.50\n|   |   |   |   |--- class: unspecified\n|   |   |   |--- 'senior' in title >  0.50\n|   |   |   |   |--- class: senior\n|   |   |--- intern word in title >  0.50\n|   |   |   |--- class: intern\n|   |--- junior word >  0.50\n|   |   |--- class: junior\n|--- years asked (-1 = none) >  -0.50\n|   |--- years asked (-1 = none) <= 3.50\n|   |   |--- years asked (-1 = none) <= 1.50\n|   |   |   |--- class: junior\n|   |   |--- years asked (-1 = none) >  1.50\n|   |   |   |--- class: mid\n|   |--- years asked (-1 = none) >  3.50\n|   |   |--- class: senior\n"
    },
    "pruned, smallest within one std": {
@@ -383,10 +377,10 @@
      "std": 0.028931222857513296
     },
     "accuracy_minus_rules_ci95": [
-     -0.26,
-     -0.18200000000000005
+     -0.264,
+     -0.18600000000000005
     ],
-    "same_answer_as_rules": 0.754,
+    "same_answer_as_rules": 0.75,
     "rules_text": "|--- years asked (-1 = none) <= -0.50\n|   |--- junior word <= 0.50\n|   |   |--- intern word in title <= 0.50\n|   |   |   |--- class: unspecified\n|   |   |--- intern word in title >  0.50\n|   |   |   |--- class: intern\n|   |--- junior word >  0.50\n|   |   |--- class: junior\n|--- years asked (-1 = none) >  -0.50\n|   |--- class: mid\n"
    }
   },

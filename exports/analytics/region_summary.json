@@ -2,224 +2,224 @@
  {
   "country": "ca",
   "region": "Ontario",
-  "jobs": 3805,
-  "active_jobs": 2658,
-  "jobs_with_salary": 1174,
-  "median_salary_per_year": 56867,
-  "avg_pay_percentile": 52.4
+  "jobs": 6224,
+  "active_jobs": 2829,
+  "jobs_with_salary": 2046,
+  "median_salary_per_year": 56160,
+  "avg_pay_percentile": 51.7
  },
  {
   "country": "ca",
   "region": "Québec",
-  "jobs": 2031,
-  "active_jobs": 1467,
-  "jobs_with_salary": 445,
-  "median_salary_per_year": 52832,
-  "avg_pay_percentile": 47.2
+  "jobs": 2739,
+  "active_jobs": 873,
+  "jobs_with_salary": 580,
+  "median_salary_per_year": 52491,
+  "avg_pay_percentile": 46.6
  },
  {
   "country": "ca",
   "region": "British Columbia",
-  "jobs": 1436,
-  "active_jobs": 992,
-  "jobs_with_salary": 536,
-  "median_salary_per_year": 60970,
-  "avg_pay_percentile": 56.3
+  "jobs": 2352,
+  "active_jobs": 1045,
+  "jobs_with_salary": 898,
+  "median_salary_per_year": 59461,
+  "avg_pay_percentile": 54.6
  },
  {
   "country": "ca",
   "region": "Alberta",
-  "jobs": 1174,
-  "active_jobs": 835,
-  "jobs_with_salary": 283,
-  "median_salary_per_year": 47840,
-  "avg_pay_percentile": 42.8
- },
- {
-  "country": "ca",
-  "region": "Nova Scotia",
-  "jobs": 394,
-  "active_jobs": 284,
-  "jobs_with_salary": 119,
-  "median_salary_per_year": 44720,
-  "avg_pay_percentile": 38.1
+  "jobs": 1833,
+  "active_jobs": 805,
+  "jobs_with_salary": 441,
+  "median_salary_per_year": 49000,
+  "avg_pay_percentile": 43.6
  },
  {
   "country": "ca",
   "region": "Manitoba",
-  "jobs": 354,
-  "active_jobs": 265,
-  "jobs_with_salary": 101,
-  "median_salary_per_year": 46394,
+  "jobs": 520,
+  "active_jobs": 218,
+  "jobs_with_salary": 139,
+  "median_salary_per_year": 46488,
   "avg_pay_percentile": 36.9
  },
  {
   "country": "ca",
+  "region": "Nova Scotia",
+  "jobs": 517,
+  "active_jobs": 156,
+  "jobs_with_salary": 139,
+  "median_salary_per_year": 45000,
+  "avg_pay_percentile": 39
+ },
+ {
+  "country": "ca",
   "region": "Saskatchewan",
-  "jobs": 297,
-  "active_jobs": 210,
-  "jobs_with_salary": 79,
-  "median_salary_per_year": 48682,
-  "avg_pay_percentile": 43.7
+  "jobs": 475,
+  "active_jobs": 219,
+  "jobs_with_salary": 130,
+  "median_salary_per_year": 48000,
+  "avg_pay_percentile": 40.3
  },
  {
   "country": "ca",
   "region": "New Brunswick",
-  "jobs": 163,
-  "active_jobs": 126,
-  "jobs_with_salary": 58,
-  "median_salary_per_year": 39416,
-  "avg_pay_percentile": 27
+  "jobs": 255,
+  "active_jobs": 104,
+  "jobs_with_salary": 97,
+  "median_salary_per_year": 37440,
+  "avg_pay_percentile": 23.5
  },
  {
   "country": "ca",
   "region": "Prince Edward Island",
-  "jobs": 42,
-  "active_jobs": 37,
-  "jobs_with_salary": 26,
-  "median_salary_per_year": 39520,
-  "avg_pay_percentile": 29.6
+  "jobs": 61,
+  "active_jobs": 30,
+  "jobs_with_salary": 34,
+  "median_salary_per_year": 41990,
+  "avg_pay_percentile": 33.2
  },
  {
   "country": "ca",
   "region": "Newfoundland & Labrador",
-  "jobs": 31,
-  "active_jobs": 24,
-  "jobs_with_salary": 8,
-  "median_salary_per_year": 63253,
-  "avg_pay_percentile": null
+  "jobs": 56,
+  "active_jobs": 28,
+  "jobs_with_salary": 19,
+  "median_salary_per_year": 43389,
+  "avg_pay_percentile": 31.9
  },
  {
   "country": "ca",
   "region": "Yukon",
-  "jobs": 22,
-  "active_jobs": 16,
-  "jobs_with_salary": 9,
-  "median_salary_per_year": 43680,
-  "avg_pay_percentile": null
+  "jobs": 32,
+  "active_jobs": 12,
+  "jobs_with_salary": 16,
+  "median_salary_per_year": 68640,
+  "avg_pay_percentile": 55.9
  },
  {
   "country": "ca",
   "region": "Northwest Territories",
-  "jobs": 17,
-  "active_jobs": 13,
-  "jobs_with_salary": 9,
-  "median_salary_per_year": 67600,
-  "avg_pay_percentile": null
+  "jobs": 31,
+  "active_jobs": 15,
+  "jobs_with_salary": 15,
+  "median_salary_per_year": 62400,
+  "avg_pay_percentile": 59.6
  },
  {
   "country": "ca",
   "region": "Nunavut",
-  "jobs": 11,
-  "active_jobs": 11,
-  "jobs_with_salary": 2,
-  "median_salary_per_year": 99060,
+  "jobs": 13,
+  "active_jobs": 2,
+  "jobs_with_salary": 3,
+  "median_salary_per_year": 137027,
   "avg_pay_percentile": null
  },
  {
   "country": "de",
   "region": "Nordrhein-Westfalen",
-  "jobs": 1213,
-  "active_jobs": 823,
-  "jobs_with_salary": 60,
-  "median_salary_per_year": 53750,
-  "avg_pay_percentile": 57.4
+  "jobs": 1957,
+  "active_jobs": 859,
+  "jobs_with_salary": 77,
+  "median_salary_per_year": 50000,
+  "avg_pay_percentile": 57.2
  },
  {
   "country": "de",
   "region": "Bayern",
-  "jobs": 829,
-  "active_jobs": 557,
-  "jobs_with_salary": 41,
-  "median_salary_per_year": 57500,
-  "avg_pay_percentile": 56.3
+  "jobs": 1426,
+  "active_jobs": 653,
+  "jobs_with_salary": 62,
+  "median_salary_per_year": 58750,
+  "avg_pay_percentile": 59.5
  },
  {
   "country": "de",
   "region": "Baden-Württemberg",
-  "jobs": 765,
-  "active_jobs": 512,
-  "jobs_with_salary": 36,
-  "median_salary_per_year": 55875,
-  "avg_pay_percentile": 56.1
- },
- {
-  "country": "de",
-  "region": "Hessen",
-  "jobs": 474,
-  "active_jobs": 317,
-  "jobs_with_salary": 16,
-  "median_salary_per_year": 40400,
-  "avg_pay_percentile": 42.6
+  "jobs": 1292,
+  "active_jobs": 593,
+  "jobs_with_salary": 59,
+  "median_salary_per_year": 42640,
+  "avg_pay_percentile": 48
  },
  {
   "country": "de",
   "region": "Niedersachsen",
-  "jobs": 455,
-  "active_jobs": 329,
-  "jobs_with_salary": 18,
-  "median_salary_per_year": 68750,
-  "avg_pay_percentile": 67.7
+  "jobs": 767,
+  "active_jobs": 344,
+  "jobs_with_salary": 38,
+  "median_salary_per_year": 49960,
+  "avg_pay_percentile": 59.6
+ },
+ {
+  "country": "de",
+  "region": "Hessen",
+  "jobs": 760,
+  "active_jobs": 348,
+  "jobs_with_salary": 20,
+  "median_salary_per_year": 42640,
+  "avg_pay_percentile": 47.4
  },
  {
   "country": "de",
   "region": "Berlin",
-  "jobs": 396,
-  "active_jobs": 261,
-  "jobs_with_salary": 61,
-  "median_salary_per_year": 35360,
-  "avg_pay_percentile": 30.5
+  "jobs": 664,
+  "active_jobs": 297,
+  "jobs_with_salary": 107,
+  "median_salary_per_year": 34320,
+  "avg_pay_percentile": 30
  },
  {
   "country": "de",
   "region": "Hamburg",
-  "jobs": 239,
-  "active_jobs": 178,
-  "jobs_with_salary": 12,
+  "jobs": 446,
+  "active_jobs": 241,
+  "jobs_with_salary": 14,
   "median_salary_per_year": 48880,
   "avg_pay_percentile": null
  },
  {
   "country": "de",
-  "region": "Schleswig-Holstein",
-  "jobs": 183,
-  "active_jobs": 120,
-  "jobs_with_salary": 11,
-  "median_salary_per_year": 51000,
-  "avg_pay_percentile": null
- },
- {
-  "country": "de",
   "region": "Sachsen",
-  "jobs": 179,
-  "active_jobs": 123,
-  "jobs_with_salary": 5,
-  "median_salary_per_year": 40500,
+  "jobs": 313,
+  "active_jobs": 149,
+  "jobs_with_salary": 7,
+  "median_salary_per_year": 45000,
   "avg_pay_percentile": null
  },
  {
   "country": "de",
   "region": "Rheinland-Pfalz",
-  "jobs": 171,
-  "active_jobs": 112,
-  "jobs_with_salary": 8,
+  "jobs": 278,
+  "active_jobs": 125,
+  "jobs_with_salary": 13,
   "median_salary_per_year": 67500,
   "avg_pay_percentile": null
  },
  {
   "country": "de",
+  "region": "Schleswig-Holstein",
+  "jobs": 276,
+  "active_jobs": 102,
+  "jobs_with_salary": 12,
+  "median_salary_per_year": 50500,
+  "avg_pay_percentile": null
+ },
+ {
+  "country": "de",
   "region": "Sachsen-Anhalt",
-  "jobs": 118,
-  "active_jobs": 72,
-  "jobs_with_salary": 9,
+  "jobs": 167,
+  "active_jobs": 58,
+  "jobs_with_salary": 10,
   "median_salary_per_year": 37273,
   "avg_pay_percentile": null
  },
  {
   "country": "de",
   "region": "Thüringen",
-  "jobs": 105,
-  "active_jobs": 62,
+  "jobs": 157,
+  "active_jobs": 60,
   "jobs_with_salary": 5,
   "median_salary_per_year": 48000,
   "avg_pay_percentile": null
@@ -227,224 +227,224 @@
  {
   "country": "de",
   "region": "Brandenburg",
-  "jobs": 83,
-  "active_jobs": 53,
-  "jobs_with_salary": 4,
-  "median_salary_per_year": 43374,
+  "jobs": 136,
+  "active_jobs": 55,
+  "jobs_with_salary": 11,
+  "median_salary_per_year": 35360,
   "avg_pay_percentile": null
  },
  {
   "country": "de",
   "region": "Bremen",
-  "jobs": 77,
-  "active_jobs": 55,
-  "jobs_with_salary": 0,
-  "median_salary_per_year": null,
+  "jobs": 131,
+  "active_jobs": 71,
+  "jobs_with_salary": 6,
+  "median_salary_per_year": 44750,
   "avg_pay_percentile": null
  },
  {
   "country": "de",
   "region": "Mecklenburg-Vorpommern",
-  "jobs": 75,
-  "active_jobs": 54,
-  "jobs_with_salary": 1,
-  "median_salary_per_year": 31886,
+  "jobs": 119,
+  "active_jobs": 50,
+  "jobs_with_salary": 3,
+  "median_salary_per_year": 34320,
   "avg_pay_percentile": null
  },
  {
   "country": "de",
   "region": "Saarland",
-  "jobs": 33,
-  "active_jobs": 18,
-  "jobs_with_salary": 0,
-  "median_salary_per_year": null,
+  "jobs": 60,
+  "active_jobs": 28,
+  "jobs_with_salary": 1,
+  "median_salary_per_year": 67500,
   "avg_pay_percentile": null
  },
  {
   "country": "fr",
   "region": "Ile-de-France",
-  "jobs": 7827,
-  "active_jobs": 1505,
-  "jobs_with_salary": 2774,
-  "median_salary_per_year": 38000,
-  "avg_pay_percentile": 63.7
+  "jobs": 9027,
+  "active_jobs": 1448,
+  "jobs_with_salary": 3262,
+  "median_salary_per_year": 37500,
+  "avg_pay_percentile": 63.5
  },
  {
   "country": "fr",
   "region": "Auvergne-Rhône-Alpes",
-  "jobs": 4501,
-  "active_jobs": 829,
-  "jobs_with_salary": 2202,
-  "median_salary_per_year": 29310,
-  "avg_pay_percentile": 49.7
+  "jobs": 5253,
+  "active_jobs": 852,
+  "jobs_with_salary": 2585,
+  "median_salary_per_year": 29000,
+  "avg_pay_percentile": 49.8
  },
  {
   "country": "fr",
   "region": "Nouvelle-Aquitaine",
-  "jobs": 2903,
-  "active_jobs": 574,
-  "jobs_with_salary": 1566,
-  "median_salary_per_year": 25806,
-  "avg_pay_percentile": 44.2
- },
- {
-  "country": "fr",
-  "region": "Occitanie",
-  "jobs": 2476,
-  "active_jobs": 472,
-  "jobs_with_salary": 1192,
-  "median_salary_per_year": 27500,
-  "avg_pay_percentile": 47.5
+  "jobs": 3357,
+  "active_jobs": 513,
+  "jobs_with_salary": 1808,
+  "median_salary_per_year": 25480,
+  "avg_pay_percentile": 43.6
  },
  {
   "country": "fr",
   "region": "Provence-Alpes-Côte d'Azur",
-  "jobs": 2472,
-  "active_jobs": 454,
-  "jobs_with_salary": 1116,
+  "jobs": 2896,
+  "active_jobs": 479,
+  "jobs_with_salary": 1328,
   "median_salary_per_year": 29120,
-  "avg_pay_percentile": 50.7
+  "avg_pay_percentile": 50.9
+ },
+ {
+  "country": "fr",
+  "region": "Occitanie",
+  "jobs": 2891,
+  "active_jobs": 484,
+  "jobs_with_salary": 1385,
+  "median_salary_per_year": 27500,
+  "avg_pay_percentile": 47.9
  },
  {
   "country": "fr",
   "region": "Grand-Est",
-  "jobs": 2268,
-  "active_jobs": 432,
-  "jobs_with_salary": 1090,
+  "jobs": 2635,
+  "active_jobs": 433,
+  "jobs_with_salary": 1265,
   "median_salary_per_year": 25480,
-  "avg_pay_percentile": 42.5
+  "avg_pay_percentile": 42.3
  },
  {
   "country": "fr",
   "region": "Pays de la Loire",
-  "jobs": 2190,
-  "active_jobs": 482,
-  "jobs_with_salary": 1094,
-  "median_salary_per_year": 25480,
-  "avg_pay_percentile": 43.2
+  "jobs": 2555,
+  "active_jobs": 420,
+  "jobs_with_salary": 1301,
+  "median_salary_per_year": 25500,
+  "avg_pay_percentile": 43.8
  },
  {
   "country": "fr",
   "region": "Hauts-De-France",
-  "jobs": 1967,
-  "active_jobs": 357,
-  "jobs_with_salary": 870,
-  "median_salary_per_year": 28000,
-  "avg_pay_percentile": 47.6
+  "jobs": 2309,
+  "active_jobs": 388,
+  "jobs_with_salary": 1053,
+  "median_salary_per_year": 27500,
+  "avg_pay_percentile": 47.8
  },
  {
   "country": "fr",
   "region": "Bretagne",
-  "jobs": 1794,
-  "active_jobs": 368,
-  "jobs_with_salary": 901,
-  "median_salary_per_year": 24570,
-  "avg_pay_percentile": 40.7
+  "jobs": 2099,
+  "active_jobs": 363,
+  "jobs_with_salary": 1064,
+  "median_salary_per_year": 24845,
+  "avg_pay_percentile": 42.1
  },
  {
   "country": "fr",
   "region": "Normandie",
-  "jobs": 1379,
-  "active_jobs": 270,
-  "jobs_with_salary": 701,
-  "median_salary_per_year": 28614,
-  "avg_pay_percentile": 47.5
+  "jobs": 1585,
+  "active_jobs": 230,
+  "jobs_with_salary": 819,
+  "median_salary_per_year": 27500,
+  "avg_pay_percentile": 46.7
  },
  {
   "country": "fr",
   "region": "Bourgogne-Franche-Comté",
-  "jobs": 1270,
-  "active_jobs": 234,
-  "jobs_with_salary": 680,
+  "jobs": 1500,
+  "active_jobs": 255,
+  "jobs_with_salary": 816,
   "median_salary_per_year": 27000,
-  "avg_pay_percentile": 44
+  "avg_pay_percentile": 44.5
  },
  {
   "country": "fr",
   "region": "Centre",
-  "jobs": 1135,
-  "active_jobs": 189,
-  "jobs_with_salary": 573,
-  "median_salary_per_year": 27000,
-  "avg_pay_percentile": 47.2
+  "jobs": 1337,
+  "active_jobs": 236,
+  "jobs_with_salary": 691,
+  "median_salary_per_year": 26000,
+  "avg_pay_percentile": 44.9
  },
  {
   "country": "fr",
   "region": "DOM-TOM",
-  "jobs": 661,
-  "active_jobs": 137,
-  "jobs_with_salary": 124,
-  "median_salary_per_year": 27000,
-  "avg_pay_percentile": 46.9
+  "jobs": 849,
+  "active_jobs": 198,
+  "jobs_with_salary": 150,
+  "median_salary_per_year": 27072,
+  "avg_pay_percentile": 51.1
  },
  {
   "country": "fr",
   "region": "Pays-de-la-Loire",
-  "jobs": 95,
-  "active_jobs": 28,
-  "jobs_with_salary": 63,
+  "jobs": 116,
+  "active_jobs": 25,
+  "jobs_with_salary": 75,
   "median_salary_per_year": 23660,
-  "avg_pay_percentile": 33.3
+  "avg_pay_percentile": 31.3
  },
  {
   "country": "fr",
   "region": "Corse",
-  "jobs": 79,
-  "active_jobs": 16,
-  "jobs_with_salary": 22,
-  "median_salary_per_year": 30980,
-  "avg_pay_percentile": 60.8
+  "jobs": 86,
+  "active_jobs": 9,
+  "jobs_with_salary": 25,
+  "median_salary_per_year": 31020,
+  "avg_pay_percentile": 61.1
  },
  {
   "country": "fr",
   "region": "Centre-Val-de-Loire",
-  "jobs": 33,
-  "active_jobs": 8,
-  "jobs_with_salary": 10,
-  "median_salary_per_year": 31000,
+  "jobs": 37,
+  "active_jobs": 7,
+  "jobs_with_salary": 12,
+  "median_salary_per_year": 29880,
   "avg_pay_percentile": null
  },
  {
   "country": "fr",
   "region": "Paysde-la-Loire",
-  "jobs": 28,
-  "active_jobs": 2,
-  "jobs_with_salary": 22,
+  "jobs": 30,
+  "active_jobs": 3,
+  "jobs_with_salary": 24,
   "median_salary_per_year": 23660,
-  "avg_pay_percentile": 31.7
+  "avg_pay_percentile": 33.1
  },
  {
   "country": "fr",
   "region": "Centre-Val-De-Loire",
-  "jobs": 22,
-  "active_jobs": 1,
-  "jobs_with_salary": 11,
-  "median_salary_per_year": 24570,
+  "jobs": 29,
+  "active_jobs": 7,
+  "jobs_with_salary": 17,
+  "median_salary_per_year": 23660,
+  "avg_pay_percentile": 37.5
+ },
+ {
+  "country": "fr",
+  "region": "Provence-Alpes-Côte-d'Azur",
+  "jobs": 18,
+  "active_jobs": 7,
+  "jobs_with_salary": 7,
+  "median_salary_per_year": 44460,
   "avg_pay_percentile": null
  },
  {
   "country": "fr",
   "region": "Provence-Alpes-Cote d'Azur",
   "jobs": 15,
-  "active_jobs": 2,
+  "active_jobs": 0,
   "jobs_with_salary": 7,
   "median_salary_per_year": 23660,
   "avg_pay_percentile": null
  },
  {
   "country": "fr",
-  "region": "Provence-Alpes-Côte-d'Azur",
-  "jobs": 11,
-  "active_jobs": 2,
-  "jobs_with_salary": 6,
-  "median_salary_per_year": 40980,
-  "avg_pay_percentile": null
- },
- {
-  "country": "fr",
   "region": "Bourgogne-Franche-Comte",
-  "jobs": 4,
-  "active_jobs": 0,
+  "jobs": 5,
+  "active_jobs": 1,
   "jobs_with_salary": 4,
   "median_salary_per_year": 24570,
   "avg_pay_percentile": null
@@ -569,80 +569,80 @@
  {
   "country": "tn",
   "region": "Tunis",
-  "jobs": 3080,
-  "active_jobs": 832,
-  "jobs_with_salary": 711,
+  "jobs": 3422,
+  "active_jobs": 935,
+  "jobs_with_salary": 757,
   "median_salary_per_year": 15000,
-  "avg_pay_percentile": 55.8
+  "avg_pay_percentile": 55.2
  },
  {
   "country": "tn",
   "region": "Ariana",
-  "jobs": 1257,
-  "active_jobs": 391,
-  "jobs_with_salary": 308,
+  "jobs": 1405,
+  "active_jobs": 456,
+  "jobs_with_salary": 332,
   "median_salary_per_year": 9000,
-  "avg_pay_percentile": 43.4
+  "avg_pay_percentile": 44.1
  },
  {
   "country": "tn",
   "region": "Sousse",
-  "jobs": 1097,
-  "active_jobs": 347,
-  "jobs_with_salary": 239,
+  "jobs": 1246,
+  "active_jobs": 384,
+  "jobs_with_salary": 266,
   "median_salary_per_year": 15000,
   "avg_pay_percentile": 49.1
  },
  {
   "country": "tn",
   "region": "Ben Arous",
-  "jobs": 938,
-  "active_jobs": 264,
-  "jobs_with_salary": 151,
+  "jobs": 1074,
+  "active_jobs": 331,
+  "jobs_with_salary": 162,
   "median_salary_per_year": 9000,
-  "avg_pay_percentile": 44.2
+  "avg_pay_percentile": 44.1
  },
  {
   "country": "tn",
   "region": "Sfax",
-  "jobs": 866,
-  "active_jobs": 240,
-  "jobs_with_salary": 133,
+  "jobs": 933,
+  "active_jobs": 251,
+  "jobs_with_salary": 140,
   "median_salary_per_year": 9000,
-  "avg_pay_percentile": 38.2
+  "avg_pay_percentile": 38.8
  },
  {
   "country": "tn",
   "region": "Nabeul",
-  "jobs": 505,
-  "active_jobs": 154,
-  "jobs_with_salary": 85,
+  "jobs": 571,
+  "active_jobs": 168,
+  "jobs_with_salary": 92,
   "median_salary_per_year": 9000,
-  "avg_pay_percentile": 43.7
+  "avg_pay_percentile": 44
  },
  {
   "country": "tn",
   "region": "Monastir",
-  "jobs": 493,
-  "active_jobs": 155,
-  "jobs_with_salary": 76,
+  "jobs": 570,
+  "active_jobs": 179,
+  "jobs_with_salary": 93,
   "median_salary_per_year": 9000,
-  "avg_pay_percentile": 44.5
+  "avg_pay_percentile": 45.4
  },
  {
   "country": "tn",
   "region": "Zaghouan",
-  "jobs": 148,
-  "active_jobs": 41,
-  "jobs_with_salary": 16,
+  "jobs": 165,
+  "active_jobs": 56,
+  "jobs_with_salary": 17,
   "median_salary_per_year": 15000,
-  "avg_pay_percentile": 61
+  "avg_pay_percentile": 61.2
  },
  {
   "country": "tn",
   "region": "Bizerte",
-  "jobs": 142,
-  "active_jobs": 39,
+  "jobs": 158,
+  "active_jobs": 49,
   "jobs_with_salary": 22,
   "median_salary_per_year": 15000,
   "avg_pay_percentile": 54.8
@@ -650,91 +650,91 @@
  {
   "country": "tn",
   "region": "La Manouba",
-  "jobs": 126,
-  "active_jobs": 32,
-  "jobs_with_salary": 24,
+  "jobs": 140,
+  "active_jobs": 30,
+  "jobs_with_salary": 26,
   "median_salary_per_year": 9000,
-  "avg_pay_percentile": 36.2
+  "avg_pay_percentile": 35.4
  },
  {
   "country": "tn",
   "region": "Médenine",
-  "jobs": 84,
-  "active_jobs": 29,
-  "jobs_with_salary": 13,
+  "jobs": 99,
+  "active_jobs": 41,
+  "jobs_with_salary": 15,
   "median_salary_per_year": 15000,
-  "avg_pay_percentile": null
+  "avg_pay_percentile": 53.8
  },
  {
   "country": "tn",
   "region": "Kairouan",
-  "jobs": 69,
-  "active_jobs": 23,
-  "jobs_with_salary": 4,
+  "jobs": 84,
+  "active_jobs": 27,
+  "jobs_with_salary": 5,
   "median_salary_per_year": 15000,
   "avg_pay_percentile": null
  },
  {
   "country": "tn",
   "region": "Gabès",
-  "jobs": 68,
-  "active_jobs": 16,
-  "jobs_with_salary": 10,
+  "jobs": 75,
+  "active_jobs": 18,
+  "jobs_with_salary": 12,
   "median_salary_per_year": 15000,
   "avg_pay_percentile": null
  },
  {
   "country": "tn",
   "region": "Mahdia",
-  "jobs": 50,
-  "active_jobs": 21,
-  "jobs_with_salary": 9,
+  "jobs": 59,
+  "active_jobs": 23,
+  "jobs_with_salary": 10,
   "median_salary_per_year": 9000,
   "avg_pay_percentile": null
  },
  {
   "country": "tn",
   "region": "Béja",
-  "jobs": 46,
-  "active_jobs": 14,
-  "jobs_with_salary": 6,
+  "jobs": 52,
+  "active_jobs": 19,
+  "jobs_with_salary": 7,
   "median_salary_per_year": 15000,
+  "avg_pay_percentile": null
+ },
+ {
+  "country": "tn",
+  "region": "Kinshasa",
+  "jobs": 14,
+  "active_jobs": 6,
+  "jobs_with_salary": 5,
+  "median_salary_per_year": 36000,
+  "avg_pay_percentile": null
+ },
+ {
+  "country": "tn",
+  "region": "Gafsa",
+  "jobs": 11,
+  "active_jobs": 5,
+  "jobs_with_salary": 0,
+  "median_salary_per_year": null,
   "avg_pay_percentile": null
  },
  {
   "country": "tn",
   "region": "Siliana",
   "jobs": 11,
-  "active_jobs": 7,
+  "active_jobs": 5,
   "jobs_with_salary": 2,
   "median_salary_per_year": 19500,
   "avg_pay_percentile": null
  },
  {
   "country": "tn",
-  "region": "Kinshasa",
-  "jobs": 11,
-  "active_jobs": 2,
-  "jobs_with_salary": 4,
-  "median_salary_per_year": 36000,
-  "avg_pay_percentile": null
- },
- {
-  "country": "tn",
   "region": "Jendouba",
-  "jobs": 8,
-  "active_jobs": 2,
+  "jobs": 9,
+  "active_jobs": 3,
   "jobs_with_salary": 4,
   "median_salary_per_year": 12000,
-  "avg_pay_percentile": null
- },
- {
-  "country": "tn",
-  "region": "Gafsa",
-  "jobs": 8,
-  "active_jobs": 3,
-  "jobs_with_salary": 0,
-  "median_salary_per_year": null,
   "avg_pay_percentile": null
  },
  {
@@ -748,20 +748,56 @@
  },
  {
   "country": "tn",
-  "region": "Paris",
+  "region": "Kasserine",
+  "jobs": 6,
+  "active_jobs": 4,
+  "jobs_with_salary": 0,
+  "median_salary_per_year": null,
+  "avg_pay_percentile": null
+ },
+ {
+  "country": "tn",
+  "region": "Kébili",
+  "jobs": 6,
+  "active_jobs": 2,
+  "jobs_with_salary": 0,
+  "median_salary_per_year": null,
+  "avg_pay_percentile": null
+ },
+ {
+  "country": "tn",
+  "region": "Tataouine",
   "jobs": 5,
   "active_jobs": 4,
+  "jobs_with_salary": 1,
+  "median_salary_per_year": 15000,
+  "avg_pay_percentile": null
+ },
+ {
+  "country": "tn",
+  "region": "Paris",
+  "jobs": 5,
+  "active_jobs": 2,
   "jobs_with_salary": 5,
   "median_salary_per_year": 36000,
   "avg_pay_percentile": null
  },
  {
   "country": "tn",
-  "region": "Kébili",
+  "region": "Benghazi",
   "jobs": 4,
-  "active_jobs": 0,
-  "jobs_with_salary": 0,
-  "median_salary_per_year": null,
+  "active_jobs": 3,
+  "jobs_with_salary": 3,
+  "median_salary_per_year": 36000,
+  "avg_pay_percentile": null
+ },
+ {
+  "country": "tn",
+  "region": "Tozeur",
+  "jobs": 4,
+  "active_jobs": 1,
+  "jobs_with_salary": 2,
+  "median_salary_per_year": 28500,
   "avg_pay_percentile": null
  },
  {
@@ -775,56 +811,11 @@
  },
  {
   "country": "tn",
-  "region": "Doha",
-  "jobs": 3,
-  "active_jobs": 1,
-  "jobs_with_salary": 3,
-  "median_salary_per_year": 36000,
-  "avg_pay_percentile": null
- },
- {
-  "country": "tn",
-  "region": "Kasserine",
-  "jobs": 3,
-  "active_jobs": 2,
-  "jobs_with_salary": 0,
-  "median_salary_per_year": null,
-  "avg_pay_percentile": null
- },
- {
-  "country": "tn",
-  "region": "Nouakchott",
-  "jobs": 3,
-  "active_jobs": 3,
-  "jobs_with_salary": 0,
-  "median_salary_per_year": null,
-  "avg_pay_percentile": null
- },
- {
-  "country": "tn",
   "region": "Sidi Bouzid",
-  "jobs": 3,
+  "jobs": 4,
   "active_jobs": 1,
   "jobs_with_salary": 0,
   "median_salary_per_year": null,
-  "avg_pay_percentile": null
- },
- {
-  "country": "tn",
-  "region": "Tataouine",
-  "jobs": 3,
-  "active_jobs": 2,
-  "jobs_with_salary": 1,
-  "median_salary_per_year": 15000,
-  "avg_pay_percentile": null
- },
- {
-  "country": "tn",
-  "region": "Tozeur",
-  "jobs": 3,
-  "active_jobs": 1,
-  "jobs_with_salary": 2,
-  "median_salary_per_year": 28500,
   "avg_pay_percentile": null
  },
  {
@@ -838,9 +829,36 @@
  },
  {
   "country": "tn",
+  "region": "Doha",
+  "jobs": 3,
+  "active_jobs": 1,
+  "jobs_with_salary": 3,
+  "median_salary_per_year": 36000,
+  "avg_pay_percentile": null
+ },
+ {
+  "country": "tn",
+  "region": "Nouakchott",
+  "jobs": 3,
+  "active_jobs": 0,
+  "jobs_with_salary": 0,
+  "median_salary_per_year": null,
+  "avg_pay_percentile": null
+ },
+ {
+  "country": "tn",
   "region": "Tripoli / Libye",
   "jobs": 3,
   "active_jobs": 3,
+  "jobs_with_salary": 0,
+  "median_salary_per_year": null,
+  "avg_pay_percentile": null
+ },
+ {
+  "country": "tn",
+  "region": "RADES",
+  "jobs": 2,
+  "active_jobs": 0,
   "jobs_with_salary": 0,
   "median_salary_per_year": null,
   "avg_pay_percentile": null
@@ -856,20 +874,20 @@
  },
  {
   "country": "tn",
-  "region": "beirut",
-  "jobs": 2,
-  "active_jobs": 1,
-  "jobs_with_salary": 2,
-  "median_salary_per_year": 15000,
-  "avg_pay_percentile": null
- },
- {
-  "country": "tn",
   "region": "Carthage",
   "jobs": 2,
   "active_jobs": 0,
   "jobs_with_salary": 0,
   "median_salary_per_year": null,
+  "avg_pay_percentile": null
+ },
+ {
+  "country": "tn",
+  "region": "beirut",
+  "jobs": 2,
+  "active_jobs": 0,
+  "jobs_with_salary": 2,
+  "median_salary_per_year": 15000,
   "avg_pay_percentile": null
  },
  {
@@ -883,7 +901,7 @@
  },
  {
   "country": "tn",
-  "region": "RADES",
+  "region": "Manouba",
   "jobs": 2,
   "active_jobs": 0,
   "jobs_with_salary": 0,
@@ -901,29 +919,11 @@
  },
  {
   "country": "tn",
-  "region": "Manouba",
-  "jobs": 2,
-  "active_jobs": 0,
-  "jobs_with_salary": 0,
-  "median_salary_per_year": null,
-  "avg_pay_percentile": null
- },
- {
-  "country": "tn",
   "region": "4000 sousse",
   "jobs": 2,
   "active_jobs": 0,
   "jobs_with_salary": 0,
   "median_salary_per_year": null,
-  "avg_pay_percentile": null
- },
- {
-  "country": "tn",
-  "region": "Benghazi",
-  "jobs": 2,
-  "active_jobs": 2,
-  "jobs_with_salary": 2,
-  "median_salary_per_year": 36000,
   "avg_pay_percentile": null
  },
  {
@@ -946,7 +946,7 @@
  },
  {
   "country": "tn",
-  "region": "Beja",
+  "region": "LES BERGES DU LAC 1",
   "jobs": 1,
   "active_jobs": 0,
   "jobs_with_salary": 0,
@@ -964,9 +964,9 @@
  },
  {
   "country": "tn",
-  "region": "LES BERGES DU LAC 1",
+  "region": "Beja",
   "jobs": 1,
-  "active_jobs": 0,
+  "active_jobs": 1,
   "jobs_with_salary": 0,
   "median_salary_per_year": null,
   "avg_pay_percentile": null
@@ -991,11 +991,11 @@
  },
  {
   "country": "tn",
-  "region": "Belvédère, Tunis",
+  "region": "/ La Marsa",
   "jobs": 1,
   "active_jobs": 0,
   "jobs_with_salary": 1,
-  "median_salary_per_year": 30000,
+  "median_salary_per_year": 9000,
   "avg_pay_percentile": null
  },
  {
@@ -1018,11 +1018,11 @@
  },
  {
   "country": "tn",
-  "region": "/ La Marsa",
+  "region": "Belvédère, Tunis",
   "jobs": 1,
   "active_jobs": 0,
   "jobs_with_salary": 1,
-  "median_salary_per_year": 9000,
+  "median_salary_per_year": 30000,
   "avg_pay_percentile": null
  },
  {
@@ -1072,11 +1072,11 @@
  },
  {
   "country": "tn",
-  "region": "Cameroun",
+  "region": "Bou Mhel El Bassatine",
   "jobs": 1,
   "active_jobs": 0,
-  "jobs_with_salary": 0,
-  "median_salary_per_year": null,
+  "jobs_with_salary": 1,
+  "median_salary_per_year": 30000,
   "avg_pay_percentile": null
  },
  {
@@ -1090,11 +1090,11 @@
  },
  {
   "country": "tn",
-  "region": "Boumehal",
+  "region": "arian",
   "jobs": 1,
-  "active_jobs": 1,
-  "jobs_with_salary": 0,
-  "median_salary_per_year": null,
+  "active_jobs": 0,
+  "jobs_with_salary": 1,
+  "median_salary_per_year": 3000,
   "avg_pay_percentile": null
  },
  {
@@ -1119,18 +1119,18 @@
   "country": "tn",
   "region": "mghira fouchena",
   "jobs": 1,
-  "active_jobs": 0,
+  "active_jobs": 1,
   "jobs_with_salary": 0,
   "median_salary_per_year": null,
   "avg_pay_percentile": null
  },
  {
   "country": "tn",
-  "region": "Bou Mhel El Bassatine",
+  "region": "BEZIERS",
   "jobs": 1,
   "active_jobs": 0,
-  "jobs_with_salary": 1,
-  "median_salary_per_year": 30000,
+  "jobs_with_salary": 0,
+  "median_salary_per_year": null,
   "avg_pay_percentile": null
  },
  {
@@ -1173,18 +1173,9 @@
   "country": "tn",
   "region": "Muscat",
   "jobs": 1,
-  "active_jobs": 1,
+  "active_jobs": 0,
   "jobs_with_salary": 0,
   "median_salary_per_year": null,
-  "avg_pay_percentile": null
- },
- {
-  "country": "tn",
-  "region": "arian",
-  "jobs": 1,
-  "active_jobs": 0,
-  "jobs_with_salary": 1,
-  "median_salary_per_year": 3000,
   "avg_pay_percentile": null
  },
  {
@@ -1198,7 +1189,7 @@
  },
  {
   "country": "tn",
-  "region": "Oued ellil manouba",
+  "region": "Cameroun",
   "jobs": 1,
   "active_jobs": 0,
   "jobs_with_salary": 0,
@@ -1207,9 +1198,9 @@
  },
  {
   "country": "tn",
-  "region": "BEZIERS",
+  "region": "Pont-de-Poitte",
   "jobs": 1,
-  "active_jobs": 0,
+  "active_jobs": 1,
   "jobs_with_salary": 0,
   "median_salary_per_year": null,
   "avg_pay_percentile": null
@@ -1245,7 +1236,7 @@
   "country": "tn",
   "region": "sfax rte gabes",
   "jobs": 1,
-  "active_jobs": 1,
+  "active_jobs": 0,
   "jobs_with_salary": 0,
   "median_salary_per_year": null,
   "avg_pay_percentile": null
@@ -1253,15 +1244,6 @@
  {
   "country": "tn",
   "region": "SIDI ABDLAHMID",
-  "jobs": 1,
-  "active_jobs": 1,
-  "jobs_with_salary": 0,
-  "median_salary_per_year": null,
-  "avg_pay_percentile": null
- },
- {
-  "country": "tn",
-  "region": "TUNIS",
   "jobs": 1,
   "active_jobs": 0,
   "jobs_with_salary": 0,
@@ -1281,7 +1263,7 @@
   "country": "tn",
   "region": "Soliman , Tunisie",
   "jobs": 1,
-  "active_jobs": 0,
+  "active_jobs": 1,
   "jobs_with_salary": 0,
   "median_salary_per_year": null,
   "avg_pay_percentile": null
@@ -1297,7 +1279,25 @@
  },
  {
   "country": "tn",
-  "region": "TUNIS-la Charguia",
+  "region": "Toulouse",
+  "jobs": 1,
+  "active_jobs": 0,
+  "jobs_with_salary": 1,
+  "median_salary_per_year": 36000,
+  "avg_pay_percentile": null
+ },
+ {
+  "country": "tn",
+  "region": "tunis",
+  "jobs": 1,
+  "active_jobs": 1,
+  "jobs_with_salary": 0,
+  "median_salary_per_year": null,
+  "avg_pay_percentile": null
+ },
+ {
+  "country": "tn",
+  "region": "TUNIS",
   "jobs": 1,
   "active_jobs": 0,
   "jobs_with_salary": 0,
@@ -1306,11 +1306,11 @@
  },
  {
   "country": "tn",
-  "region": "Toulouse",
+  "region": "TUNIS-la Charguia",
   "jobs": 1,
   "active_jobs": 0,
-  "jobs_with_salary": 1,
-  "median_salary_per_year": 36000,
+  "jobs_with_salary": 0,
+  "median_salary_per_year": null,
   "avg_pay_percentile": null
  },
  {
@@ -1324,9 +1324,27 @@
  },
  {
   "country": "tn",
-  "region": "tunis",
+  "region": "Tunisie",
   "jobs": 1,
   "active_jobs": 1,
+  "jobs_with_salary": 0,
+  "median_salary_per_year": null,
+  "avg_pay_percentile": null
+ },
+ {
+  "country": "tn",
+  "region": "Boumehal",
+  "jobs": 1,
+  "active_jobs": 1,
+  "jobs_with_salary": 0,
+  "median_salary_per_year": null,
+  "avg_pay_percentile": null
+ },
+ {
+  "country": "tn",
+  "region": "Oued ellil manouba",
+  "jobs": 1,
+  "active_jobs": 0,
   "jobs_with_salary": 0,
   "median_salary_per_year": null,
   "avg_pay_percentile": null
@@ -1378,20 +1396,20 @@
  },
  {
   "country": "tn",
-  "region": "Franklin",
-  "jobs": 1,
-  "active_jobs": 0,
-  "jobs_with_salary": 1,
-  "median_salary_per_year": 36000,
-  "avg_pay_percentile": null
- },
- {
-  "country": "tn",
   "region": "EL MENZAH",
   "jobs": 1,
   "active_jobs": 0,
   "jobs_with_salary": 1,
   "median_salary_per_year": 30000,
+  "avg_pay_percentile": null
+ },
+ {
+  "country": "tn",
+  "region": "Franklin",
+  "jobs": 1,
+  "active_jobs": 0,
+  "jobs_with_salary": 1,
+  "median_salary_per_year": 36000,
   "avg_pay_percentile": null
  },
  {
@@ -1425,7 +1443,7 @@
   "country": "tn",
   "region": "Amiens",
   "jobs": 1,
-  "active_jobs": 1,
+  "active_jobs": 0,
   "jobs_with_salary": 0,
   "median_salary_per_year": null,
   "avg_pay_percentile": null
@@ -1434,7 +1452,7 @@
   "country": "tn",
   "region": "Ghana",
   "jobs": 1,
-  "active_jobs": 1,
+  "active_jobs": 0,
   "jobs_with_salary": 0,
   "median_salary_per_year": null,
   "avg_pay_percentile": null

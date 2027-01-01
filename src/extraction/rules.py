@@ -85,7 +85,9 @@ def detect_remote(text):
 # ("au moins trois ans", "6 mois d'experience"), and juniors the hire will coach, not juniors hired.
 # Fixed afterwards from 4 errors on the 500 test postings (so these 4 are no longer held out): "debutant ou
 # premiere experience" is one junior wording, not beginners and experienced people both invited; "junior (1-2 ans)
-# ou profil confirme" and "experimentes ou debutants" invite both.
+# ou profil confirme" and "experimentes ou debutants" invite both. Then, on request, from errors on the third test
+# set (level3, so those postings are no longer held out either): "avec ou sans experience" invites both levels, it
+# is not the junior wording "sans experience".
 INTERN_TITLE = re.compile(r"\b(stages?|stagiaires?|pfe|alternance|alternant\w*|internships?|interns?|apprenti\w*)\b")
 INTERN_TEXT = re.compile(r"\b(pfe|stage de fin d'etudes?)\b|"
                          r"(?:recrut\w*|recherch\w*)\s+(?:d')?(?:un|une|des)(?:\(e\)|·e)?\s+stagiaires?\b|"  # "recrute un(e) stagiaire"
@@ -133,6 +135,8 @@ BOTH_LEVELS = re.compile(r"debutant\w*(?:\(e\)s?)?[\s,]+(?:\w+\s+){0,2}(?:(?:ou|
                          # "junior motive (1-2 ans d'experience) ou profil confirme (3-5 ans)"
                          r"\bjuniors?\b[^.;\n]{0,40}?\b(?:ou|or)\s+(?:(?:un|une|des|profils?|candidats?|plus|bien)\s+){0,2}"
                          r"(?:confirme|experimente|senior)\w*|"
+                         # "avec ou sans experience (professionnelle)", "with or without experience"
+                         r"\b(?:avec ou sans|with or without)\s+(?:\w+\s+){0,2}(?:experiences?\b|first-job)|"
                          # experienced CANDIDATES ("pour les profils experimentes"), not mentors ("accompagne par des
                          # profils experimentes")
                          r"\b(?:pour les|aux|recrut\w*|recherch\w*|accept\w*)\s+(?:des\s+|les\s+)?"
@@ -177,6 +181,18 @@ def is_managerial(title):
     """True when the job TITLE announces a management or head-of role (reported separately from seniority)."""
     t = fold(title)
     return bool(MANAGER_TITLE.search(t)) and not NOT_MANAGER.search(t)
+
+
+def combine_managerial(title, seniority_llm, parse_failed):
+    """The stored management flag: the LLM's answer ('manager') when it answered, else the title rule.
+
+    On the 407 of 9,832 postings where the two disagree, the LLM is right about three times as often
+    (src/evaluation/make_management_sample.py, 28 December 2026): the title rule mostly flags a
+    'responsable' or 'chef' title for a job without a team. The rule stays as the fallback for postings
+    saved with rules only (Ollama down) or whose answer could not be parsed."""
+    if seniority_llm is not None and not parse_failed:
+        return seniority_llm == "manager"
+    return is_managerial(title)
 
 
 def years_of_experience(text):

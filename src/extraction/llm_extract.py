@@ -93,7 +93,7 @@ def ask(title, description, model=None, base_url=None):
     model = model or config.OLLAMA_MODEL
     body = {
         "model": model, "stream": False, "keep_alive": "30m",
-        "format": SCHEMA, "options": {"temperature": 0, "num_ctx": 4096},
+        "format": SCHEMA, "options": {"temperature": 0, "num_ctx": config.OLLAMA_NUM_CTX},
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": f"Title: {title}\n\nDescription:\n{(description or '')[:MAX_CHARS]}"},

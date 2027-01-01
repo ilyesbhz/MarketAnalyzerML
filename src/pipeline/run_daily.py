@@ -49,11 +49,31 @@ STEPS = [
 ]
 
 
-def ollama_up():
+def ollama_problem():
+    """None if Ollama can run the model, else a short reason. Asks the model for one token instead
+    of only pinging the server: after a failed Ollama update on 2026-12-26 the server still
+    answered /api/tags but could not run any model, and every job of the extract step failed."""
     try:
-        return requests.get(f"{config.OLLAMA_URL}/api/tags", timeout=3).status_code == 200
+        requests.get(f"{config.OLLAMA_URL}/api/tags", timeout=3).raise_for_status()
     except requests.RequestException:
-        return False
+        return "Ollama is not running"
+    body = {"model": config.OLLAMA_MODEL, "stream": False, "keep_alive": "30m",
+            "messages": [{"role": "user", "content": "Reply with: ok"}],
+            "options": {"num_predict": 1, "num_ctx": config.OLLAMA_NUM_CTX}}
+    if config.OLLAMA_MODEL.startswith("qwen3"):     # same as llm_extract.ask: no thinking step
+        body["think"] = False
+    try:
+        # long timeout: the first request loads the model into memory
+        r = requests.post(f"{config.OLLAMA_URL}/api/chat", json=body, timeout=300)
+    except requests.RequestException as e:
+        return f"Ollama test request failed ({type(e).__name__})"
+    if r.status_code != 200:
+        try:
+            msg = r.json().get("error", "")
+        except ValueError:
+            msg = r.text
+        return f"Ollama cannot run {config.OLLAMA_MODEL} (HTTP {r.status_code}: {msg[:160]})"
+    return None
 
 
 def log_run(step, status, seconds, note=""):
@@ -114,8 +134,8 @@ def main():
             t0 = time.time()
             if branch in broken:
                 status, note = "skipped", f"skipped: an earlier {branch} step failed"
-            elif name == "extract" and not ollama_up():
-                status, note = "skipped", "skipped: Ollama is not running (jobs are extracted at the next run)"
+            elif name == "extract" and (problem := ollama_problem()):
+                status, note = "skipped", f"skipped: {problem} (jobs are extracted at the next run)"
             else:
                 logfile.write(f"\n--- {name} ({module}) ---\n")
                 code, tail = run_module(module, extra, logfile)
@@ -123,6 +143,8 @@ def main():
                 note = tail if code == 0 else f"exit code {code}: {tail}"
                 if code != 0:
                     broken.add(branch)
+            if status == "skipped":     # the console output of the scheduled task is lost: keep the reason
+                logfile.write(f"\n--- {name} ({module}) {note} ---\n")
             secs = time.time() - t0
             results.append((name, status))
             log_run(name, status, secs, note if status != "ok" else "")

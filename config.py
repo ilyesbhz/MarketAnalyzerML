@@ -64,6 +64,7 @@ ADZUNA_DELAY = 3               # seconds between calls
 # --- LLM extraction (Ollama) ---
 OLLAMA_URL = "http://localhost:11434"
 OLLAMA_MODEL = "qwen3.5:4b"
+OLLAMA_NUM_CTX = 4096          # context size; the pipeline's test request uses it too, so the model is not reloaded
 GOLD_LABELS_CSV = GOLD_DIR / "gold_labels.csv"
 
 # --- trained models ---

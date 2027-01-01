@@ -1,0 +1,11 @@
+{
+  "created": "2026-12-28",
+  "seed": 2030,
+  "llm_model": "qwen3.5:4b",
+  "postings_compared": 9832,
+  "disagreements": 407,
+  "rule_only": 282,
+  "llm_only": 125,
+  "seen_before": 101,
+  "overlap": 50
+}

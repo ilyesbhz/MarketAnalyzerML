@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "created": "2026-12-28",
+    "seed": 2030,
+    "llm_model": "qwen3.5:4b",
+    "postings_compared": 9832,
+    "disagreements": 407,
+    "rule_only": 282,
+    "llm_only": 125,
+    "seen_before": 101,
+    "overlap": 50
+  },
+  "label_counts": {
+    "yes": 162,
+    "no": 160,
+    "unclear": 85
+  },
+  "scenarios": {
+    "unclear left out": {
+      "all": {
+        "postings": 322,
+        "managers_found_by_rule_only": 64,
+        "false_alarms_of_rule_only": 139,
+        "managers_found_by_llm_only": 98,
+        "false_alarms_of_llm_only": 21,
+        "rule_right": 85,
+        "llm_right": 237,
+        "mcnemar_exact_p": 9.442941587186101e-18,
+        "accuracy_gain_of_llm_over_whole_db": 0.015459723352318959
+      },
+      "never seen before": {
+        "postings": 241,
+        "managers_found_by_rule_only": 49,
+        "false_alarms_of_rule_only": 96,
+        "managers_found_by_llm_only": 82,
+        "false_alarms_of_llm_only": 14,
+        "rule_right": 63,
+        "llm_right": 178,
+        "mcnemar_exact_p": 6.884603044489224e-14,
+        "accuracy_gain_of_llm_over_whole_db": 0.011696501220504476
+      }
+    },
+    "unclear counted as yes": {
+      "all": {
+        "postings": 407,
+        "managers_found_by_rule_only": 143,
+        "false_alarms_of_rule_only": 139,
+        "managers_found_by_llm_only": 104,
+        "false_alarms_of_llm_only": 21,
+        "rule_right": 164,
+        "llm_right": 243,
+        "mcnemar_exact_p": 0.0001055321265181016,
+        "accuracy_gain_of_llm_over_whole_db": 0.008034987794955248
+      },
+      "never seen before": {
+        "postings": 306,
+        "managers_found_by_rule_only": 110,
+        "false_alarms_of_rule_only": 96,
+        "managers_found_by_llm_only": 86,
+        "false_alarms_of_llm_only": 14,
+        "rule_right": 124,
+        "llm_right": 182,
+        "mcnemar_exact_p": 0.0010864940092992629,
+        "accuracy_gain_of_llm_over_whole_db": 0.0058991049633848654
+      }
+    },
+    "unclear counted as no": {
+      "all": {
+        "postings": 407,
+        "managers_found_by_rule_only": 64,
+        "false_alarms_of_rule_only": 218,
+        "managers_found_by_llm_only": 98,
+        "false_alarms_of_llm_only": 27,
+        "rule_right": 91,
+        "llm_right": 316,
+        "mcnemar_exact_p": 3.425768965954018e-30,
+        "accuracy_gain_of_llm_over_whole_db": 0.02288445890968267
+      },
+      "never seen before": {
+        "postings": 306,
+        "managers_found_by_rule_only": 49,
+        "false_alarms_of_rule_only": 157,
+        "managers_found_by_llm_only": 82,
+        "false_alarms_of_llm_only": 18,
+        "rule_right": 67,
+        "llm_right": 239,
+        "mcnemar_exact_p": 8.211361174052173e-24,
+        "accuracy_gain_of_llm_over_whole_db": 0.017493897477624084
+      }
+    }
+  }
+}
